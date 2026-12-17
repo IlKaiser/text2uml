@@ -19,7 +19,8 @@ Experimental results are publicly available on **[Zenodo](https://zenodo.org/rec
 
 ```
 text2uml/
-├── dataset/            # 45 domain scenarios (description.md + reference UML per case)
+├── dataset/            # 45 domain scenarios (description.md + reference UML per case,
+│                       #   plus description_level_*.md complexity variants)
 ├── notebook/           # Jupyter notebooks for each prompting technique and evaluation
 ├── src/
 │   ├── run.py          # Unified runner: generates PlantUML outputs for all configured models
@@ -31,6 +32,7 @@ text2uml/
 ├── experiments/levels/  # Complexity-levels vs. F1 experiment (see below)
 ├── text_output/        # Level-tagged generation results (result_<technique>_<level>_<model>.txt)
 ├── results/            # Aggregated evaluation CSVs
+├── tests/              # pytest suite (levels report, rewrite loops)
 ├── run_logs/           # Execution logs produced by run.py
 ├── grammar.ebnf        # EBNF grammar used by eval.py to parse PlantUML
 ├── images/             # Architecture diagram and generated charts
@@ -143,6 +145,21 @@ Optional flags:
 
 Output is written to `dataset/crash_evaluation_results_llm.csv` (configurable) and charts are saved to `graph/`. Aggregated results are also available in `results/`.
 
+Each generated diagram is scored against the gold PlantUML on five metric
+families: **F1 Class**, **F1 Association**, **Cardinality Score**
+(`score_rel / max_score`), **F1 Attributes**, and **F1 Inheritance**
+(`f1_inh`, parent→child pairs from `<|--` / `--|>` edges). Per-model figures
+weight each case by its gold-element count (`n_classes`, `n_rel`, `n_attrs`,
+`n_inh`, `max_score`), and the aggregated F1 is the mean of all five. Charts
+include the per-metric bars (`data_class.svg`, `data_rel.svg`,
+`data_attr.svg`, `data_inh.svg`, `data_score_relative.svg`), the per-case
+bubble chart, and the best-overall vs best-open-source bubble chart
+(`bubble_chart_best_models.svg`); bubble charts use the Okabe-Ito
+colorblind-safe palette.
+
+`notebook/Eval.ipynb` mirrors these plots (including `plot_data_inh` and the
+inheritance series in the per-case bubble chart) for interactive use.
+
 
 # Complexity-Levels Experiment (`experiments/levels/`)
 
@@ -224,8 +241,22 @@ python -m experiments.levels.case_pipeline --case Menso --provider anthropic --m
   ("signal") versus narrative elaboration that never surfaces in it ("noise").
 - [`html_report.py`](experiments/levels/html_report.py) — renders a standalone,
   interactive L0-vs-L3 F1 comparison (`python -m experiments.levels.html_report`).
+- [`report_l0_alt_gemma.py`](experiments/levels/report_l0_alt_gemma.py) —
+  standalone report comparing gemma4:e4b-mlx's L0-alt rewrite against the
+  original L0 and L3, with qualitative UML samples (including invalid
+  PlantUML from the local model). Template in `report_assets/`; run
+  `python -m experiments.levels.report_l0_alt_gemma [--out PATH]`.
 
 Outputs (CSVs + `svg`/`png` figures, organized into `case_metrics/`,
 `levels_bars/`, and `corpus[_<model>]/` subfolders) are written to
 `experiments/levels/output/`. Complexity scoring reuses the metrics package
 documented in [`text/README.md`](text/README.md).
+
+
+# Tests
+
+Unit tests live under `tests/` (levels HTML report, rewrite-pipeline loops):
+
+```sh
+python -m pytest tests/
+```
