@@ -1,0 +1,135 @@
+<title>L0-Alt (Gemma Rewrite) vs L0 vs L3: UML Generation F1</title>
+<style>
+  .viz-root {
+    --surface-1:      #fcfcfb;
+    --surface-2:      #f3f2ef;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #82807a;
+    --border:         #e3e1db;
+    --series-l0:      #2a78d6;
+    --series-l0alt:   #b8860b;
+    --series-l3:      #1baf7a;
+    --bad:            #d03b3b;
+    --good:           #0ca30c;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      --surface-1: #1a1a19; --surface-2: #232321; --text-primary: #ffffff;
+      --text-secondary: #c3c2b7; --text-muted: #8f8d85; --border: #38372f;
+      --series-l0: #3987e5; --series-l0alt: #d9a441; --series-l3: #199e70;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    --surface-1: #1a1a19; --surface-2: #232321; --text-primary: #ffffff;
+    --text-secondary: #c3c2b7; --text-muted: #8f8d85; --border: #38372f;
+    --series-l0: #3987e5; --series-l0alt: #d9a441; --series-l3: #199e70;
+  }
+  :root[data-theme="light"] .viz-root {
+    --surface-1: #fcfcfb; --surface-2: #f3f2ef; --text-primary: #0b0b0b;
+    --text-secondary: #52514e; --text-muted: #82807a; --border: #e3e1db;
+    --series-l0: #2a78d6; --series-l0alt: #b8860b; --series-l3: #1baf7a;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-1); color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .viz-root { max-width: 960px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2.section-title { font-size: 1rem; margin: 36px 0 12px; border-top: 1px solid var(--border); padding-top: 20px; }
+  .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 24px; }
+
+  table.stats { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 8px 0 4px; }
+  table.stats caption { text-align: left; color: var(--text-muted); font-size: 0.78rem; margin-bottom: 6px; }
+  table.stats th, table.stats td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+  table.stats th:first-child, table.stats td:first-child { text-align: left; }
+  table.stats th { color: var(--text-secondary); font-weight: 600; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+  .swatch.l0 { background: var(--series-l0); }
+  .swatch.l0alt { background: var(--series-l0alt); }
+  .swatch.l3 { background: var(--series-l3); }
+
+  .coverage { background: var(--surface-2); border-radius: 8px; padding: 14px 18px; font-size: 0.85rem;
+    color: var(--text-secondary); line-height: 1.6; }
+  .coverage strong { color: var(--text-primary); }
+  .fail-list { color: var(--text-muted); font-size: 0.78rem; margin-top: 6px; }
+
+  .findings { background: var(--surface-2); border-radius: 8px; padding: 16px 20px; font-size: 0.85rem;
+    color: var(--text-secondary); line-height: 1.55; margin: 8px 0 4px; }
+  .findings strong { color: var(--text-primary); }
+
+  .case-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+  .case-title { font-size: 0.88rem; font-weight: 600; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+  .case-f1 { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; color: #fff; }
+  .case-f1.good { background: var(--good); }
+  .case-f1.bad { background: var(--bad); }
+  .case-note { color: var(--text-secondary); font-size: 0.8rem; margin: 4px 0 10px; }
+  .case-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 700px) { .case-cols { grid-template-columns: 1fr; } }
+  .case-cols h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em;
+    color: var(--text-muted); margin: 0 0 6px; }
+  pre { background: var(--surface-2); border-radius: 8px; padding: 10px 14px; margin: 0; overflow-x: auto;
+    font-size: 0.72rem; line-height: 1.5; color: var(--text-secondary); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .flag { color: var(--bad); }
+
+  .provenance { margin-top: 28px; border-top: 1px solid var(--border); padding-top: 20px; }
+  .provenance h2 { font-size: 0.95rem; margin: 0 0 10px; }
+  .provenance-block { margin-bottom: 16px; }
+  .provenance-label { font-size: 0.78rem; color: var(--text-muted); margin: 0 0 4px; }
+  code.inline { background: var(--surface-2); border-radius: 4px; padding: 1px 5px; font-size: 0.85em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+
+<div class="viz-root">
+  <h1>L0-Alt (Gemma Rewrite) vs L0 vs L3: global F1</h1>
+  <p class="subtitle">__SUBTITLE__</p>
+
+  <h2 class="section-title">Rewrite coverage</h2>
+  <div class="coverage">
+    __COVERAGE_TEXT__
+    <div class="fail-list">Failed (no candidate ever improved on the source after 5 iterations): __FAILED_LIST__</div>
+  </div>
+
+  <h2 class="section-title">F1 by level (gemma4:e4b-mlx)</h2>
+  <table class="stats">
+    <caption><span class="swatch l0"></span>L0 = Claude-authored minimal description &nbsp;
+      <span class="swatch l0alt"></span>L0-alt = this gemma4:e4b-mlx rewrite &nbsp;
+      <span class="swatch l3"></span>L3 = real spec</caption>
+    <thead>
+      <tr><th>Technique</th><th>Level</th><th>n</th><th>F1 global</th><th>avg gen time/case</th></tr>
+    </thead>
+    <tbody>
+      __STATS_ROWS__
+    </tbody>
+  </table>
+
+  <div class="findings">
+    __FINDINGS__
+  </div>
+
+  <h2 class="section-title">Observing the UML outcome</h2>
+  __CASE_CARDS__
+
+  <div class="provenance">
+    <h2>Data &amp; reproducibility</h2>
+    <div class="provenance-block">
+      <p class="provenance-label">L0-alt rewrite (structural-notes genre, gemma4:e4b-mlx via Ollama)</p>
+      <pre>text/rewrite/run.py --provider ollama --model gemma4:e4b-mlx --levels zero --output-suffix _gemma4e4bmlx
+dataset/&lt;case&gt;/description_level_zero_gemma4e4bmlx.md</pre>
+    </div>
+    <div class="provenance-block">
+      <p class="provenance-label">UML generation (level=zeroalt) and scoring</p>
+      <pre>python -m experiments.levels.run --provider ollama --model gemma4:e4b-mlx --technique zero_shot --levels zeroalt --stage generate evaluate
+python -m experiments.levels.run --provider ollama --model gemma4:e4b-mlx --technique few_shot  --levels zeroalt --stage generate evaluate
+text_output/&lt;case&gt;/result_{zeroshot,few}_zeroalt_gemma4_e4b-mlx.txt</pre>
+    </div>
+    <div class="provenance-block">
+      <p class="provenance-label">Scored CSVs</p>
+      <pre>__SCORED_CSVS__</pre>
+    </div>
+    <div class="provenance-block">
+      <p class="provenance-label">Report generator (new file, does not modify the existing l0_vs_l3 report)</p>
+      <pre>python -m experiments.levels.report_l0_alt_gemma</pre>
+    </div>
+  </div>
+</div>
