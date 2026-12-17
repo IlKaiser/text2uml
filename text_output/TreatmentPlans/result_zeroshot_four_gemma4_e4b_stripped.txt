@@ -1,0 +1,28 @@
+@startuml
+class Hospital{ String ID, String Name }
+class Doctor{ String ID, String Name }
+class Patient{ String ID, String Name }
+class Problem{ String Description }
+class Diagnosis{ Date, String Findings }
+class ExaminationType{ String Name, String Description }
+class Permission{ GrantedDate }
+class TreatmentPlan{ String PlanID, String Notes }
+class ActualTreatment{ String Details }
+class Examination{ String ExamID, String Result, Date PerformedDate }
+
+Doctor "1" -- "1" Hospital: works at
+Patient "1" -- "1" Problem: has
+Doctor "1" -- "0..*" Diagnosis: poses for
+Diagnosis "1" -- "1" Patient: concerns
+Problem "1" -- "0..*" TreatmentPlan: requires
+
+TreatmentPlan "1" -- "0..*" ExaminationType: advises
+Hospital "1" -- "0..*" Permission: grants
+Permission "1" -- "1" ExaminationType: covers
+
+Doctor "1" -- "0..*" ActualTreatment: defines
+ActualTreatment "0..1" -- "1" TreatmentPlan: based on
+ActualTreatment "1..*" -- "0..*" Examination: consists of
+
+Examination "0..*" -- "1" Hospital: performed at
+@enduml

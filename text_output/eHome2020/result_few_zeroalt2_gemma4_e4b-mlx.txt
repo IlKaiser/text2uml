@@ -1,0 +1,48 @@
+@startuml
+abstract class Sensor {
+    String VendorId
+    String Description
+    String Unit
+}
+class TemperatureSensor extends Sensor {
+    Float MinValue
+    Float MaxValue
+}
+class PowerSensor extends Sensor {
+    Double CounterReading
+}
+class Apartment {
+    String Address
+}
+class Inhabitant {
+    String LoginID
+}
+class Room {
+    String Description
+}
+class Value {
+    Date Timestamp
+    Float Value
+}
+class EMonitor {
+}
+
+Apartment "1" -- "0..*" Inhabitant
+Inhabitant "1" -- "1" Apartment
+
+Apartment "1" -- "0..*" Room
+Room "1" -- "1" Apartment
+
+Room "1" -- "0..*" Sensor
+Sensor "1" -- "1" Room
+
+Sensor "1" -- "0..*" Value
+Value "1" -- "1" Sensor
+
+EMonitor "1" -- "0..*" Sensor
+Sensor "1" -- "0..*" EMonitor
+
+Inhabitant "1" -- "0..*" Sensor
+Sensor "1" -- "0..*" Inhabitant
+
+@enduml

@@ -1,0 +1,31 @@
+### Classes
+- Smart Home Automation System (SHAS) — automation task management, infrastructure map updates, activity log and rule trigger recording
+- Owner — alert setup, automation rule creation, editing, activation, deactivation
+- Smart Home — physical address location, room containment, activity log maintenance
+- Room — sensor device and actuator device containment
+- Sensor Device — unique device identifier, type specification, activation state tracking, periodic sensor reading provision
+- Actuator Device — unique device identifier, type specification, activation state tracking, control command reception
+- Sensor Reading — measured value recording, timestamp capture, periodic generation
+- Control Command — timestamp inclusion, status tracking, predefined type specification, sequential action formation
+- Activity Log — sensor reading and control command storage
+- Automation Rule — precondition definition, action specification, edit restriction to deactivated states, dependency or conflict linkage, trigger recording
+- Precondition — Boolean expression construction, relational term connection via AND, OR, NOT operators
+- Action — control command sequence specification
+- Relational Term — atomic reference to rooms, sensors, actuators, sensor readings, control commands
+- Rule Trigger Record — timestamp capture upon active rule activation
+
+### Relationships
+- Smart Home Automation System (SHAS) -> Smart Home (1 -> 0..*), automation task management, infrastructure map updates upon device activation or deactivation, activity log and rule trigger recording, managing automation tasks for users.
+- Smart Home -> Room (1 -> 0..*), physical address location, (sensor device and actuator device containment within it).
+- Room -> Sensor Device (1 -> 0..*), unique device identifier assignment, (type specification, activation state tracking), periodic sensor reading provision by it.
+- Room -> Actuator Device (1 -> 0..*), unique device identifier assignment, (type specification, activation state tracking), control command reception by it.
+- Sensor Device -> Sensor Reading (1 -> 0..*), measured value recording, (timestamp capture), periodic generation from it.
+- Actuator Device -> Control Command (1 -> 0..*), timestamp inclusion, (status tracking, predefined type specification), transmission to it.
+- Smart Home -> Activity Log (1 -> 1), sensor reading and control command storage for it.
+- Owner -> Automation Rule (1 -> 0..*), alert setup, (creation, editing, activation, deactivation), edit restriction to deactivated states only for them.
+- Automation Rule -> Precondition (1 -> 1), Boolean expression definition, (relational term connection via AND, OR, NOT operators within it).
+- Automation Rule -> Action (1 -> 1), control command sequence specification for it.
+- Precondition -> Relational Term (1 -> 0..*), atomic reference to rooms, sensors, actuators, sensor readings, control commands by it.
+- Action -> Control Command (1 -> 0..*), sequential ordering of them.
+- Automation Rule -> Automation Rule (0..* -> 0..*), dependency or conflict linkage, (complex hierarchy formation among them).
+- SHAS -> Rule Trigger Record (1 -> 0..*), timestamp capture upon active rule activation by it.

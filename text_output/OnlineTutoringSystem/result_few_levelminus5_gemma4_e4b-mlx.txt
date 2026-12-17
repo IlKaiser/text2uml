@@ -1,0 +1,40 @@
+@startuml
+class OTS{}
+class Tutor{ String name, String emailAddress, String bankAccount }
+class Student{ String name, String emailAddress }
+class Subject{ String type}
+class TutoringOffer{ String expertiseLevel, Double hourlyPrice}
+class Availability{ String weekly, String day, Time startTime, Time endTime}
+class TutoringRequest{ String tutoringLevel, Date targetDate, Time targetTime}
+class TutoringSession{ DateTime agreedTime, Double price, Boolean isFollowUp, Boolean isCancellable}
+class Payment{ Double amount, Date paymentDate}
+class CreditCard{ String cardNumber}
+class WireTransfer{ String bankDetails}
+class TutorOfMonthAward{ Int month, String subjectName}
+
+OTS "1" -- "0..*" Student
+OTS "1" -- "0..*" Tutor
+
+Tutor "1" -- "0..*" TutoringOffer
+Tutor "1" -- "0..*" Availability
+Tutor "0..*" -- "0..*" TutoringSession
+
+Student "1" -- "0..*" TutoringOffer
+Student "1" -- "0..*" TutoringRequest
+Student "1" -- "0..*" TutoringSession
+Student "1" -- "1" Payment
+
+TutoringOffer "0..*" -- "1" Subject
+TutoringOffer "0..*" -- "0..*" TutoringSession
+
+TutoringRequest "1" -- "1" TutoringSession
+
+TutorOfMonthAward "0..*" -- "1" Subject
+TutorOfMonthAward "0..*" -- "1" Tutor
+
+TutoringSession "1" -- "0..*" TutoringSession
+
+Payment "0..1" -- "1" CreditCard
+Payment "0..1" -- "1" WireTransfer
+
+@enduml

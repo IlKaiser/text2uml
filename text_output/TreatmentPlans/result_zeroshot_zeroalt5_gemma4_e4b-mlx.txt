@@ -1,0 +1,44 @@
+@startuml
+class Hospital{ String Affiliation, String RegistrationCapability }
+class Doctor{ String DiagnosisRole, String PrescriptionAbility }
+class Patient{ String VisitContext, String ProblemStatus }
+class Problem{ String TargetDiagnosis, String Type}
+class ProblemType{ String TreatmentPlanBasisRole}
+class Diagnosis{ String PosedResult, String Context}
+class TreatmentPlan{ String StandardPlanRole, String AdvisedExaminationTypes}
+class ActualTreatment{ String ExistingPlanBasis, String DeviationMonitorStatus }
+class Examination{ String SingleActDetails, String PerformanceHospital, String PermissionControlledPerformance}
+class ExaminationType{ String Examples, String PlanAdviceTarget}
+class MedicalAction{ String FreelyChosenItemRole}
+class Permission{ String AuthorizationForType, String Prerequisite}
+class RegisteredInformation{ String TreatmentContent, String EnforcementSupport}
+
+Doctor "1" -- "0..*" Examination
+Patient "1" -- "0..*" Examination
+Examination "0..*" -- "1" ExaminationType
+Hospital "1" -- "0..*" Permission
+Permission "0..*" -- "1" ExaminationType
+Hospital "1" -- "0..*" Examination
+
+Patient "0..*" -- "0..*" Hospital
+Doctor "0..*" -- "0..*" Hospital
+
+Patient "1" -- "0..*" Problem
+Problem "0..*" -- "1" ProblemType
+ProblemType "1" -- "1" TreatmentPlan
+TreatmentPlan "1" -- "0..*" ExaminationType
+
+Diagnosis "0..*" -- "1" Doctor
+Diagnosis "0..*" -- "1" Patient
+Diagnosis "1" -- "1" Problem
+
+Doctor "1" -- "0..*" ActualTreatment
+ActualTreatment "0..*" -- "1" Patient
+ActualTreatment "0..*" -- "1" Problem
+ActualTreatment "0..*" -- "1" TreatmentPlan
+ActualTreatment "1" -- "0..*" Examination
+ActualTreatment "1" -- "0..*" MedicalAction
+
+Hospital "1" -- "0..*" RegisteredInformation
+
+@enduml

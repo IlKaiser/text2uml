@@ -1,0 +1,19 @@
+@startuml
+class User{ String ID, String name, String email, Date dateOfBirth }
+class Account{ String accountNumber }
+class BusinessAccount{ String companyName, Double monthlyFee, String marketingCampaigns }
+class PersonalAccount{}
+class Page{ String pageName, Int numberOfVisits}
+class AdvertisementPage{ Double bounceRate, Double clickThroughRate, Double conversionRate}
+
+User "1" -- "1" Account
+Account <|-- BusinessAccount
+Account <|-- PersonalAccount
+Page <|-- AdvertisementPage
+
+' Relationship: Account administers Page (exactly 1 account per page)
+Page "1" -- "1" Account
+
+' Relationship: Business account creates Advertisement page
+BusinessAccount "1" -- "0..*" AdvertisementPage
+@enduml

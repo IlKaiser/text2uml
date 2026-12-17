@@ -1,0 +1,26 @@
+@startuml
+class Hospital{ String Name, String Location }
+class Doctor{ String ID, String Specialization }
+class Patient{ String Name, Date BirthDate }
+abstract class Examination{ String Description }
+class CardiologicTest extends Examination
+class Echography extends Examination
+class Radiology extends Examination
+class Scanner extends Examination
+class NMR extends Examination
+class Permission{ String ApprovalDate }
+class Problem{ String Severity, String Symptoms }
+class TreatmentPlan{ String PlanDetails }
+class ActualTreatment{ String CompletionDate }
+class MedicalAction{ String ActionType, String Dosage }
+
+Doctor "1" -- "0..*" Patient : prescribes
+Doctor "0..*" -- "0..*" Hospital : visits/affiliated
+Doctor "1" -- "0..*" Problem : diagnoses
+Problem "1" -- "1..*" TreatmentPlan : requires
+TreatmentPlan "1" -- "0..1" ActualTreatment : results_in
+ActualTreatment "1" -- "1..*" Examination : involves
+ActualTreatment "1" -- "0..*" MedicalAction : includes
+Examination "1" -- "1..*" Permission : performed_per
+
+@enduml

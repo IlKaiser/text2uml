@@ -1,0 +1,27 @@
+@startuml
+class WebPortal{ String versionNumber, String urlAddress }
+class Building{ Integer id, String name, String energyClass, String address, Integer yearOfConstruction }
+class Entry{ String name, Boolean isPublic }
+class textualentry{ String textualInformation }
+class numericentry{ Float value, String unit }
+class Image{ String fileName, Boolean isProfilePhoto }
+class User{ String username, String emailAddress, String password }
+class Administrator{ String idCardNumber }
+class Comment{}
+class Visitor{}
+
+' Inheritance relationships (Generalization)
+Entry <|-- textualentry
+Entry <|-- numericentry
+User <|-- Administrator
+User <|-- Visitor
+
+' Association relationships
+WebPortal "1" -- "0..*" Building : provides catalog of
+Building "1" -- "0..*" Entry : has
+Building "0..1" -- "1" User : owned by
+Image "0..*" -- "1" Building : is profile photo of
+User "1" -- "0..*" Comment : comments
+Comment "0..*" -- "1" Building : relates to
+
+@enduml

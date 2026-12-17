@@ -1,0 +1,32 @@
+@startuml
+class Company{
+}
+class AirlineCompany{
+}
+class Boeing{
+}
+class Salesperson{
+}
+class Contract{
+String deliveryConditions, String legalAspects
+}
+class Acquisition{
+String chosenModel, String negotiatedPrice, String chosenOptionsAndCustomizations, Date deliveryDate
+}
+class Airplane{
+}
+
+Company <|-- AirlineCompany
+
+// Boeing sells airplane to airline company (Implied relationship via contract)
+// Contract with airline company; contract has several acquisition
+AirlineCompany "1" -- "0..*" Contract
+Contract "1" -- "1..*" Acquisition
+
+// acquisition of airplane
+Acquisition "1" -- "1..*" Airplane
+
+// salesperson manages contract (1 salesperson : many contracts)
+Salesperson "1" -- "0..*" Contract
+
+@enduml

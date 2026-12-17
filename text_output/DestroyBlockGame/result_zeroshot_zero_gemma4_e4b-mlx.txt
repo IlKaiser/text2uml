@@ -1,0 +1,31 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class User{ String username, String password }
+class Player {
+}
+class Admin {
+}
+class Game{ String name, boolean publicationStatus, double minSpeed, double speedIncreaseFactor, int maxLength, int minLength }
+class HallOfFame{ double totalScores, double highScores }
+class Block{ String color, int points }
+class Level{ int levelNumber, boolean randomFlag, int fixedBlockCount }
+class GridCell{ String position }
+class Ball{ double speed, double direction }
+class Paddle{ int maxLength, int minLength }
+
+User <|-- Player
+User <|-- Admin
+
+Admin "1" -- "0..*" Game : creates
+Game "1" -- "1" HallOfFame : has
+Admin "1" -- "1..*" Block : defines
+Game "1" -- "1..*" Level : contains
+Level "1" -- "1..*" Block : starts_with
+Block "1" -- "1" GridCell : sits_in
+Game "1" -- "1" Ball : centers
+Player "0..*" -- "0..*" Game : plays
+Player "1" -- "1" Paddle : controls
+Ball "1" -- "0..*" Block : hits
+
+@enduml

@@ -1,0 +1,61 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Facepage{ }
+class Manager{ }
+class User{ String ID, String name, String email, Date dateOfBirth, String AccountTypePreference }
+class Form{ String ID, String name, String email, Date dateOfBirth }
+class DatabaseSystem{ }
+class TermsOfUse{ }
+
+abstract class Account {
+    String accountNumber
+}
+class BusinessAccount {
+    String companyName
+    double monthlyFee
+}
+class PersonalAccount {
+}
+account --|> BusinessAccount
+account --|> PersonalAccount
+
+abstract class Page {
+    String pageName
+    int numberOfVisits
+    List<String> loggedFields
+}
+class AdvertisementPage {
+    double bounceRate
+    double clickThroughRate
+    double conversionRate
+}
+page --|> AdvertisementPage
+
+class Company{ String name }
+class FriendRequest{ String requestAction }
+class Privilege{ String accessGrantDetails }
+
+' Relations
+Facepage "1" -- "1..*" Manager
+Facepage "1" -- "0..*" User
+Facepage "1" -- "1" TermsOfUse
+
+User "1" -- "1" Form
+User "1" -- "1" Account
+Account "1" -- "1" User ' Owner relationship (R6)
+
+DatabaseSystem "1" -- "0..*" Account
+
+BusinessAccount "1" -- "1" Company
+
+PersonalAccount "1" -- "0..*" FriendRequest
+PersonalAccount "1" -- "0..*" User ' Keep-in-touch role
+
+Account "1" -- "0..*" Page
+
+Privilege "0..*" -- "1" Page
+
+BusinessAccount "1" -- "0..*" AdvertisementPage
+
+@enduml

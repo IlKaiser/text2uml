@@ -1,0 +1,36 @@
+@startuml
+
+class Kinepolis { String Name }
+class Cinema { String Name, String Town }
+class Theatre { int Capacity }
+class Show { DateTime StartTime, DateTime EndTime, Boolean IsCancelled }
+class Movie { String Title, Duration Length }
+class Copy { int CopyNumber }
+class Program { Date PublicationDate, Date WeekStart, Date WeekEnd }
+class Reservation { DateTime ReservationTime, Boolean IsCancelled, String CreditCardNumber, Boolean IsDebited }
+class Customer { String Name, String Address, String CreditCardNumber }
+class Ticket { String SeatNumber, Boolean IsAnonymous }
+class Offer { DateTime ExpirationTime, Boolean IsAccepted, Boolean IsDeclined }
+class FreeTicket { String SeatNumber, String DeliveryAddress }
+class Seat { String SeatNumber }
+
+Kinepolis "1..1" -- "1..*" Cinema
+Cinema "1..1" -- "1..*" Theatre
+Theatre "1..1" -- "0..*" Show
+Show "0..*" -- "1..1" Movie
+Cinema "1..1" -- "1..*" Copy
+Copy "0..*" -- "1..1" Movie
+Show "0..*" -- "1..1" Copy
+Program "1..1" -- "1..*" Show
+Reservation "0..*" -- "1..1" Show
+Reservation "0..*" -- "1..1" Customer
+Reservation "0..*" -- "1..1" Seat
+Ticket "0..*" -- "1..1" Show
+Ticket "0..*" -- "1..1" Seat
+Offer "0..*" -- "1..1" Customer
+Offer "0..1" -- "1..1" Show
+Offer "0..1" -- "1..1" Reservation
+FreeTicket "0..*" -- "1..1" Customer
+Theatre "1..1" -- "1..*" Seat
+
+@enduml

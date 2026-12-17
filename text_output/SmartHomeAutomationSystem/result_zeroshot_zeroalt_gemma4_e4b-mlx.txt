@@ -1,0 +1,32 @@
+@startuml
+class SmartHome{ String physicalAddress }
+class Room{}
+class SensorDevice{ String uniqueDeviceId }
+class ActuatorDevice{ String uniqueDeviceId }
+class Fuel{}
+class GasStation{}
+class DailyPrice{ Date date, double pricePerLiter }
+class SensorReading{ double measuredValue, DateTime timestamp }
+class ControlCommand{ DateTime timestamp, String status }
+class ActivityLog{}
+class Alert{}
+class Owner{}
+class AutomationRule{}
+class Precondition{ boolean value }
+class Action{}
+class RelationalTerm{}
+
+SmartHome "1" -- "1..*" Room
+Room "0..*" -- "0..*" SensorDevice
+Room "0..*" -- "0..*" ActuatorDevice
+SensorDevice "1" -- "1..*" SensorReading
+ActuatorDevice "0..*" -- "0..*" ControlCommand
+SmartHome "1" -- "1..*" ActivityLog
+Owner "1" -- "1..*" AutomationRule
+AutomationRule "1" -- "1" Precondition
+AutomationRule "1" -- "1" Action
+Precondition "1" -- "1..*" RelationalTerm
+Action "1" -- "1..*" ControlCommand
+SmartHome "0..*" -- "0..*" Alert
+
+@enduml

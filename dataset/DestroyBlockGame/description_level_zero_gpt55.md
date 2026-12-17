@@ -1,0 +1,57 @@
+## Classes
+
+- DestroyBlockApplication — design phase before play phase, login mode choice, initial play-area setup, save/resume support.
+- User — unique username, one password across its roles.
+- Player — mandatory role for it, game play, paddle control, pause/resume, hall-of-fame competition.
+- Admin — optional role for it, game creation, design, publication.
+- Game — unique name, its own hall of fame, publication state, same initial block count across its levels, minimum ball speed, speed increase factor, maximum paddle length, minimum paddle length.
+- HallOfFame — its score board, high-score competition.
+- HallOfFameEntry — total score display, its player entry.
+- Block — color, points 1..1000, disappearance after hit.
+- Level — number 1..99, random flag, start arrangement.
+- GridSystem — coordinate grid, top-left 1/1, right neighbor 2/1, lower neighbor 1/2, x/y continuation.
+- GridCell — x/y position, one-block capacity.
+- BlockPlacement — level-specific block-cell assignment, top-of-play-area start.
+- GameSession — one play attempt, current level, total score, 3 initial lives, saved state, paused state, resumable state, end triggers: all three lives lost or last level complete.
+- PlayArea — top block area, center ball start, bottom-middle paddle start, top/right/left/bottom walls.
+- Ball — speed, direction, center start, straight downward initial drop, bounce behavior.
+- Paddle — length, bottom position, right/left movement.
+- Wall — top/right/left/bottom boundary roles.
+
+## Relationships
+
+- DestroyBlockApplication — User, 1 -> 0..*, it offers login to them with admin mode or play mode.
+- DestroyBlockApplication — Admin, 1 -> 0..*, it grants design-game access before play-game access.
+- DestroyBlockApplication — Player, 1 -> 0..*, it grants play-game access and hall-of-fame competition.
+- User — Player, 1 -> 1, every one has it as mandatory role with the same password.
+- User — Admin, 1 -> 0..1, one may have the latter as optional role with the same password.
+- User — Game, 0..* -> 0..*, per pair: player xor admin; across different ones: role mix allowed.
+- Admin — Game, 1 -> 0..*, it may create/design/publish many of them; each of them has exactly one such role; only it may create one.
+- Game — HallOfFame, 1 -> 1, it owns its own one.
+- Game — Block, 1 -> 0..*, it has an admin-defined set of them.
+- Admin — Block, 1 -> 0..*, it specifies each one’s color and point value (1..1000) via its game.
+- Game — Level, 1 -> several (max 99), it has them numbered 1..99 from Level 1 (admin-defined, same initial block count for each).
+- Admin — Level, 1 -> 0..*, it specifies random flag and start arrangement for them via its game.
+- Level — BlockPlacement, 1 -> 0..*, it has placements for its start arrangement at top of play area.
+- BlockPlacement — Block, 1 -> 1, it references one from its game’s set.
+- BlockPlacement — GridCell, 1 -> 1, it puts one block in one of them.
+- GridSystem — GridCell, 1 -> 0..*, it contains them with x/y numbering from top-left 1/1.
+- Level — Block, 1 -> 0..*, random option: top blocks use random selection from its game’s set.
+- Game — GameSession, 1 -> 0..*, same one may have multiple play attempts.
+- Player — Game, 0..* -> 0..*, it may play different ones and the same one multiple times (publication by its admin required).
+- Player — GameSession, 1 -> 0..*, it may have many attempts; active attempt per it -> 0..1 at any point; no parallel play.
+- DestroyBlockApplication — GameSession, 1 -> 0..*, start of game or level => it places blocks per design, ball center, paddle bottom middle.
+- GameSession — Level, 1 -> 1 current, next one starts only upon player confirmation.
+- GameSession — PlayArea, 1 -> 1, start of game or level: blocks top, ball center, paddle bottom middle.
+- GameSession — Ball, 1 -> 1, its speed starts at game minimum and increases by game speed increase factor per level.
+- GameSession — Paddle, 1 -> 1, its length reduces gradually from game maximum to game minimum per level.
+- Player — Paddle, 1 -> 1 per active attempt, the former moves the latter right/left at bottom of play area.
+- Paddle — Ball, 1 -> 0..*, it bounces it toward blocks.
+- Ball — Wall, 1 -> 0..*, top/right/left contacts => bounce; bottom contact => out-of-bounds plus one life lost.
+- Ball — Block, 1 -> 0..*, hit => its bounce, their disappearance, player scores their points.
+- Ball — Level, 1 -> 0..*, last block hit => player advance to next one.
+- GameSession — HallOfFameEntry, 1 -> 0..1, game end => total score display in its game’s hall of fame.
+- HallOfFame — HallOfFameEntry, 1 -> 0..*, it stores them for high-score competition.
+- Player — HallOfFameEntry, 1 -> 0..*, it receives entries from its ended play attempts.
+- Player — HallOfFame, 0..* -> 0..*, they compete against each other for high score in it.
+- GameSession — Player, 1 -> 1, level end or player pause => save; paused attempt resumable by it.

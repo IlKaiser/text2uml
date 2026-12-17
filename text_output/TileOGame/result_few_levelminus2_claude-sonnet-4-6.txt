@@ -1,0 +1,52 @@
+@startuml
+
+class Game {
+    String Objective
+}
+class Designer {
+    String Name
+}
+class Player {
+    Int Order
+    Boolean HasTurn
+}
+class PlayingPiece {
+    String Color
+}
+class Board {
+    String Layout
+}
+class Tile {
+    String Color
+    String Type
+    Int RevertTurns
+    Boolean IsHidden
+}
+class ConnectionPiece {
+    Int SpareCount
+}
+class Die {
+    Int Value
+}
+class Deck {
+    Int CardCount
+}
+class ActionCard {
+    String Instructions
+    Int Type
+}
+
+Designer "1..1" -- "0..*" Game
+Game "2..4" -- "1..1" Player
+Player "1..1" -- "1..1" PlayingPiece
+Game "1..1" -- "1..1" Board
+Game "1..1" -- "1..1" Deck
+Game "1..1" -- "1..1" Die
+Board "1..1" -- "1..*" Tile
+Tile "0..4" -- "0..4" Tile
+Tile "0..1" -- "0..*" ConnectionPiece
+Deck "1..1" -- "1..32" ActionCard
+Designer "1..1" -- "1..1" Board
+Designer "1..1" -- "1..1" Deck
+
+@enduml

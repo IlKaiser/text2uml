@@ -1,0 +1,31 @@
+@startuml
+class GameBoard{
+  String BoardLayout
+}
+class Tile{
+  String Color
+  Boolean IsHiddenTile
+  Boolean IsActionTile
+  ConnectionPiece RightSideConnection
+  ConnectionPiece LeftSideConnection
+  ConnectionPiece TopSideConnection
+  ConnectionPiece BottomSideConnection
+}
+class Player{
+  Integer PlayerID
+  String PlayingPieceColor
+}
+class ConnectionPiece{}
+class ActionCard{
+  String EffectDescription
+}
+class CardDeck{
+  int Capacity = 32
+}
+
+GameBoard "1" -- "*" Tile : contains >
+Player "2..4" -- "1" GameBoard : plays on >
+ConnectionPiece "0..*" -- "1" Tile : connects to >
+CardDeck "1" -- "*" ActionCard : holds >
+
+@enduml

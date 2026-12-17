@@ -1,0 +1,31 @@
+@startuml
+class Hospital{}
+class Doctor{ }
+class Patient{ }
+class TypeOfExamination{ String typeName}
+class Examination {
+    String specificType
+}
+note right of Examination
+inherits from TypeOfExamination
+end note
+
+class Permission{ }
+class Problem{ }
+class TreatmentPlan{ }
+class ActualTreatment{ }
+class MedicalAction{ }
+
+Doctor "1" -- "1" Hospital
+Patient "0..*" -- "1" Hospital
+Doctor "1..*" -- "0..*" Patient
+Doctor "1..*" -- "0..*" Problem
+Problem "1" -- "1" TreatmentPlan
+TreatmentPlan "1" -- "0..*" ActualTreatment
+ActualTreatment "0..*" -- "1" TreatmentPlan
+
+Examination "1..*" -- "1" Permission
+TreatmentPlan "0..*" -- "0..*" Examination
+TreatmentPlan "0..*" -- "0..*" MedicalAction
+
+@enduml

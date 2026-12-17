@@ -1,0 +1,46 @@
+@startuml
+class Aircraft{ String name, String type, Integer yearOfManufacture, Date nextInspectionDate }
+class Flight{ String flightNumber, Date date }
+class Passenger{ String name, String passportNumber }
+class Ticket{ String ticketNumber, Double price, Boolean upgradeDesired }
+class PassengerAircraft{ Integer numberOfSeats}
+class SeatCategory{ String designation, Boolean entertainmentProgram, Integer seatCount}
+class Airline{ String name}
+class FlightAttendant{ String name, Date dateOfEmployment, Boolean chiefStewardOrStewardess }
+class Pilot{ String name, Date dateOfEmployment, String license}
+class Airport{ String name, String address, Integer numberOfRunways}
+
+PassengerAircraft --|> Aircraft
+
+' R2: Aircraft to Flight (1 -> 1..*)
+Aircraft "1" -- "1..*" Flight
+
+' R3/R4/R5/R7: Ticket links Passenger, Flight, SeatCategory
+Ticket "1" -- "1" Passenger
+Ticket "1" -- "1" Flight
+Ticket "1" -- "1" SeatCategory
+
+' R6: PassengerAircraft to SeatCategory (1 -> 0..*)
+PassengerAircraft "1" -- "0..*" SeatCategory
+
+' R8: Aircraft to Airline (1 -> 0..1)
+Aircraft "1" -- "0..1" Airline
+
+' R9: Airline to FlightAttendant (1 -> 1..*)
+Airline "1" -- "1..*" FlightAttendant
+
+' R10: Airline to Pilot (1 -> 1..*)
+Airline "1" -- "1..*" Pilot
+
+' R11: Flight to FlightAttendant (1 -> 1..*)
+Flight "1" -- "1..*" FlightAttendant
+
+' R12: Flight to Pilot (Minimum requirement of 2 pilots)
+Flight "1" -- "2..3" Pilot
+
+' R13: Aircraft to Airport (1 -> 0..1)
+Aircraft "1" -- "0..1" Airport
+
+' R14/R15: Flight to Airport (Departure and Destination)
+Flight "1" -- "1" Airport
+@enduml

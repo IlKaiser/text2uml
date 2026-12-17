@@ -1,0 +1,33 @@
+@startuml
+class TileO{}
+class Game{ mode}
+class Designer{}
+class Player{ currentplayer, currentcard}
+class PlayingPiece{ color}
+class Board{}
+class Tile{ color, hasbeenvisited, sides_right, sides_left, sides_top, sides_bottom}
+class ActionTile{ location, turnsuntilactive}
+class HiddenTile{}
+class ConnectionPiece{ currentconnectionpieces, spareconnectionpieces}
+class Die{}
+class Deck{ numberofactioncards}
+class ActionCard{ rolldieactioncard, connecttilesactioncard, removeconnectionactioncard, teleportactioncard, loseturnactioncard}
+
+Designer "1" -- "0..*" Game
+Designer "1" -- "0..*" Board
+Designer "1" -- "0..*" Deck
+Designer "1" -- "0..*" Tile
+Designer "1" -- "0..*" ConnectionPiece
+Designer "1" -- "0..*" HiddenTile
+Designer "0..*" -- "0..*" ActionTile
+
+Board "1" -- "1..*" Tile
+Tile "0..1" -- "0..1" ConnectionPiece
+
+Player "1" -- "0..*" PlayingPiece
+Player "0..*" -- "0..*" Die
+Player "0..*" -- "0..*" Tile
+ActionTile "0..*" -- "1..*" ActionCard
+Deck "1" -- "1..*" ActionCard
+
+@enduml

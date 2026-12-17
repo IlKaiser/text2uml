@@ -1,0 +1,35 @@
+@startuml
+class HBMS{}
+class Traveller{String name, String billingInformation, String preferences, String creditCardInformation, Double reliabilityRating}
+class Search{String city, Date arrivalDate, Date departureDate, Int numRooms, String roomType, Double minHotelRating, Double tentativeBudget, String preferences}
+class Offer{String city, Date datePeriod, String roomType, Double rating, Double price}
+class Booking{Date travelPeriod, Int rooms, Date cancellationDeadline, String type, String status, String paymentType}
+class PreliminaryBooking{Double price, String cityArea, Double hotelRating, String keyPreferences, String uniqueBookingIdentifier}
+class SpecialOffer{}
+class Hotel{String address}
+class HotelChain{}
+class City{}
+class CreditCard{}
+class RoomType{String type}
+
+PreliminaryBooking --|> Booking
+
+Traveller "1" -- "1" HBMS
+Traveller "1" -- "0..*" Search
+Search "1" -- "0..*" Offer
+Traveller "1" -- "0..*" Booking
+Booking "1" -- "0..1" PreliminaryBooking
+HBMS "1" -- "0..*" Hotel
+Hotel "1" -- "0..*" SpecialOffer
+HBMS "1" -- "5" SpecialOffer
+Traveller "1" -- "0..1" SpecialOffer
+Booking "1" -- "1" CreditCard
+Hotel "1" -- "0..*" Booking
+HBMS "1" -- "0..*" Booking
+Booking "1" -- "1" Traveller
+Hotel "1" -- "0..*" Traveller
+Hotel "1" -- "1" City
+Hotel "0..*" -- "0..1" HotelChain
+Hotel "1" -- "0..*" RoomType
+
+@enduml

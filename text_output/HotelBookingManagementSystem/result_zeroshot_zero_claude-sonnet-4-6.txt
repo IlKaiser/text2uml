@@ -1,0 +1,34 @@
+@startuml
+
+class HBMS {}
+class Traveller { String Name, String BillingInfo, String CompanyName, String CompanyAddress, String TravelPreferences, Float ReliabilityRating }
+class Search { String City, Date ArrivalDate, Date DepartureDate, Int NumberOfRooms, String RoomType, Int MinHotelRating, Float TentativeBudget, String FurtherPreferences }
+class Offer { String City, Date StartDate, Date EndDate, String RoomType, Int Rating, Float Price }
+class Booking { Date TravelPeriodStart, Date TravelPeriodEnd, Int Rooms, Date CancellationDeadline, Boolean Preliminary, Boolean Finalized, String PaymentType }
+class PreliminaryBooking { Float Price, String CityArea, Int HotelRating, String KeyPreferences, String UniqueBookingIdentifier }
+class SpecialOffer { String Details, Date SubmissionTime }
+class Hotel { String Name, String Address }
+class HotelChain { String Name }
+class City { String Name }
+class CreditCard { String CardNumber, String CardHolder, Date ExpiryDate, String CVV }
+class RoomType { String Type, Boolean Available }
+
+Traveller "1..1" -- "1..1" HBMS
+Traveller "1..1" -- "0..*" Search
+Search "1..1" -- "0..*" Offer
+Traveller "1..1" -- "0..*" Booking
+Booking "1..1" -- "0..1" PreliminaryBooking
+HBMS "1..1" -- "0..*" Hotel
+Hotel "1..1" -- "0..*" SpecialOffer
+HBMS "1..1" -- "5..5" SpecialOffer
+Traveller "1..1" -- "0..1" SpecialOffer
+Booking "1..1" -- "1..1" CreditCard
+Hotel "1..1" -- "0..*" Booking
+HBMS "1..1" -- "0..*" Booking
+Booking "1..1" -- "1..1" Traveller
+Hotel "1..1" -- "0..*" Traveller
+Hotel "1..1" -- "1..1" City
+Hotel "0..*" -- "0..1" HotelChain
+Hotel "1..1" -- "0..*" RoomType
+
+@enduml

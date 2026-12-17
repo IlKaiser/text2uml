@@ -1,0 +1,44 @@
+@startuml
+' 1 & 2: Extract Classes and Attributes
+class Employee{ String name, String socialSecurityNumber }
+abstract class CreativeEmployee {
+}
+class Director{ String assistantName, Boolean hasOscar }
+class Actor{ String education, Boolean hasOscar }
+class Technician{ String fieldOfActivity }
+class FilmSet{ String location }
+class Film{ String title, Integer yearOfRelease, Set<String> genre }
+class Screenwriter{ String name, String mostSuccessfulFilm }
+class Screenplay{ String title, String version, Date date, Integer numberOfScenes, String plot }
+class Novel{ String title, String author }
+class Concept{}
+
+' 3 & 4: Extract Relations and Inheritance (Generalization)
+Employee <|-- Technician
+CreativeEmployee <|-- Director
+CreativeEmployee <|-- Actor
+
+' 5: Assign Cardinality to Relations
+' Employee works on film set
+Employee "0..*" -- "0..*" FilmSet
+
+' film set used for several Films; Film shot at several film sets
+Film "1..*" -- "1..*" FilmSet
+
+' Screenwriter creates Screenplays; Screenplay from exactly one Screenwriter
+Screenwriter "1" -- "1..*" Screenplay
+
+' Screenplay based on Novel or Concept (Treating as optional relationships)
+Screenplay "0..1" -- "0..1" Novel
+Screenplay "0..1" -- "1" Concept
+
+' Film based on Screenplay; Screenplay written for exactly one Film
+Film "1" -- "1..*" Screenplay
+
+' Actor prepares for roles reading Screenplay
+Actor "0..*" -- "0..*" Screenplay
+
+' Director implements Screenplay
+Director "0..*" -- "0..*" Screenplay
+
+@enduml

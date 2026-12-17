@@ -1,0 +1,76 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Item{ String Weight, String Dimensions }
+class Article {
+    + RFIDTag
+    + Description
+}
+Item <|-- Article
+
+class Food {
+}
+
+class Resident{
+    String Name
+    String PhoneNumber
+    String EmailAddress
+    String Description
+}
+
+class Building{
+    String Address
+}
+
+class StreetAddress{}
+
+class Pickup{
+    String RequestDetails
+}
+
+class Vehicle{
+}
+
+class PickupRoute{
+    String Schedule
+}
+
+class VolunteerDriver{
+}
+
+class DistributionCenter{}
+
+class Employee{
+}
+
+class Category{
+    String Name
+}
+
+class Client{
+    String HomeAddress
+}
+
+class Delivery{
+    String RequestDetails
+}
+
+' Relations
+Resident "1" -- "0..*" Pickup
+StreetAddress "1" -- "1..*" Pickup
+Building "1" -- "1..*" Resident
+
+Item "1" -- "1..*" Pickup
+Article "1" -- "0..*" Employee
+Category "1" -- "1..*" Article
+
+H2S "1" -- "0..*" DistributionCenter
+Vehicle "1" -- "0..*" PickupRoute
+VolunteerDriver "1" -- "0..*" Vehicle
+PickupRoute "1" -- "1..*" VolunteerDriver
+
+Employee "1" -- "0..*" Client
+Client "1" -- "0..*" Delivery
+Article "1" -- "0..*" Delivery
+
+@enduml

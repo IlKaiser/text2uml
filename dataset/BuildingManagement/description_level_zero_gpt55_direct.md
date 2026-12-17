@@ -1,0 +1,52 @@
+## Classes
+
+- WebPortal — versionNumber, urlAddress (example: `http://www.ebuntu-nrw.org`), building-energy catalog.
+- Catalog — building list, energy information.
+- Building — uniqueID, name, energyClass (A, B, C, D), address, yearOfConstruction, owner, additional entries, images, profile photo.
+- AdditionalEntry — name, optional publicRelease.
+- TextualEntry — textualInformation, exclusive subtype role.
+- NumericEntry — floatingPointNumber, unitText (freely definable text), exclusive subtype role.
+- Image — fileName.
+- Visitor — site access, non-registered public access, registration actor role, full-text search actor role.
+- User — uniqueUserName, emailAddress, password, activation state, login actor role, building owner role.
+- Administrator — special User role, idCardNumber, user-account setup role, comment-deletion role.
+- Comment — author, target building, other-owner constraint.
+- Registration — user-name uniqueness check, email-address correctness check, confirmation-link step, administrator setup step, activation email step.
+- ConfirmationLink — email-address confirmation role.
+- System — registration checks, confirmation-link email, automatic activation email, full-text search support.
+- FullTextSearch — building search function.
+- UseCaseModel — actor assignments, generalization use, meaningful inter-use-case relationships, 10 meaningful use cases sufficient for evaluation.
+- UseCase — register, search buildings, log in, create building, add additional entry, manage entries, release entry publicly, comment on other users’ buildings, set up user accounts, delete comments.
+
+## Relationships
+
+- It (WebPortal) — it (Catalog), 1 -> 1, its building-energy catalog.
+- It (Catalog) — them (Building), 1 -> 0..*, its list, their energy information.
+- It (WebPortal) — them (User), 1 -> 0..*, its registered accounts.
+- It (WebPortal) — them (Visitor), 1 -> 0..*, its site access, non-registered public included.
+- They (Visitor) — it (Registration), 1 -> 0..*, their portal registration as a user.
+- It (Registration) — it (WebPortal), 1 -> 1, its target portal.
+- It (Registration) — they (User), 1 -> 1, its account data (uniqueUserName, emailAddress, password, pre-activation state).
+- It (System) — it (Registration), 1 -> 0..*, its user-name uniqueness check, email-address correctness check, confirmation-link email, activation email trigger.
+- It (Registration) — it (ConfirmationLink), 1 -> 1, its email-address correctness check via link.
+- It (System) — they (User), 1 -> 0..*, its automatic activation email, activated-status notice, login availability, completed checks plus administrator setup.
+- They (Administrator) — they (User), 1 -> 0..*, their user-account setup in registration.
+- They (Administrator) — they (User), 1 -> 1, generalization, special user type, extra idCardNumber.
+- They (User) — them (Building), 1 -> 0..*, owner role, inverse 1 -> 1 owner, create action post-login.
+- They (Building) — them (AdditionalEntry), 1 -> 0..*, its additional entries.
+- They (User) — them (AdditionalEntry), 1 -> 0..*, owner actions (add, manage, optional public release per entry, own-building entries only).
+- They (AdditionalEntry) — them (Visitor), 0..1 publicRelease -> 0..*, public visibility, non-registered public included, respective portal.
+- It (TextualEntry) — it (AdditionalEntry), 1 -> 1, generalization, exclusive alternative to numeric form.
+- It (NumericEntry) — it (AdditionalEntry), 1 -> 1, generalization, exclusive alternative to textual form, floatingPointNumber plus freely definable unitText.
+- They (Building) — them (Image), 1 -> 1..*, its image set.
+- They (Building) — it (Image), 1 -> 1, its profile-photo role, member of its image set.
+- They (User) — them (Comment), 1 -> 0..*, logged-in comment action, other users’ buildings only.
+- They (Building) — them (Comment), 1 -> 0..*, their comments.
+- They (Administrator) — them (Comment), 1 -> 0..*, their delete action.
+- They (Visitor) — it (FullTextSearch), 1 -> 0..*, full-text building search, all site visitors.
+- It (FullTextSearch) — them (Building), 1 -> 0..*, its search results in the system.
+- They (User) — them (UseCase), 1 -> 0..*, assigned actions (log in after activation, create buildings, add/manage entries for own buildings, release entries publicly, comment on other users’ buildings).
+- They (Visitor) — them (UseCase), 1 -> 0..*, assigned actions (register, full-text building search).
+- They (Administrator) — them (UseCase), 1 -> 0..*, assigned actions (set up user accounts, delete comments).
+- It (UseCaseModel) — them (UseCase), 1 -> 0..*, 10 meaningful ones sufficient for evaluation.
+- They (UseCase) — them (UseCase), 0..* -> 0..*, generalization plus meaningful inter-use-case relationships possible.

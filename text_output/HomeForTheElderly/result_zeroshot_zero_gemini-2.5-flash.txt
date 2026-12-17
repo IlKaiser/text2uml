@@ -1,0 +1,39 @@
+@startuml
+
+class Home{}
+class Department{}
+class Room{}
+class Bed{}
+class Category{ String Type, BigDecimal Price }
+class Inhabitant{}
+class Stay{ String State, Date IntakeDate }
+class Person{ String RegistrationData, Date RegistrationDate, String AssessedAbilities }
+class Registration{ String BasicIdentificationData }
+class Assessment{ String Questions, String Results }
+class WaitingList{}
+class Proposal{ String State }
+class Invoice{ BigDecimal OutstandingAmount, BigDecimal RemainingAmount, String State, boolean ReSent, boolean Correctable }
+class Payment{ BigDecimal AmountPaid, Date PaymentDate }
+class CreditNote{ BigDecimal Amount, Date CreationDate }
+
+Home "1" -- "0..*" Department
+Department "1" -- "0..*" Room
+Room "1" -- "0..*" Bed
+Bed "0..*" -- "1" Category
+Inhabitant "1" -- "1..*" Stay
+Bed "0..*" -- "1" Stay
+Stay "0..*" -- "1" Category
+Person "1" -- "1" Registration
+Person "1" -- "1..*" Assessment
+Person "0..*" -- "0..*" WaitingList
+WaitingList "1" -- "1" Category
+WaitingList "1" -- "0..*" Proposal
+Proposal "0..*" -- "1" Person
+Stay "1" -- "0..*" Invoice
+Invoice "1" -- "0..*" Payment
+Invoice "1" -- "0..1" CreditNote
+Inhabitant --|> Person
+Inhabitant "1" -- "0..1" Person : representative
+Invoice "0..*" -- "1" Person
+
+@enduml

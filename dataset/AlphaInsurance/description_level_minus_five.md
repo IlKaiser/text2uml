@@ -1,0 +1,46 @@
+## Classes
+- Alpha Insurance: insurance company
+- customer/client: profile, trustworthy, coverage
+- account
+- broker: registered, first account manager
+- insurance policy: type
+- insurance product: price
+- contract: preliminary, signed by both parties, invoice frequency (monthly/yearly)
+- offer: in person/email
+- invoice
+- help desk
+- head office
+- claim: for compensation
+- claim case: approved (e.g. material damage, physical damage)
+- case file: complete
+- estimator: area of expertise
+- report: stored ≥1 year after payment (legal)
+- compensation decision: eligible costs
+- compensation: sum calculated
+
+## Relationships
+- Alpha Insurance 1 — provides — customer many
+- Alpha Insurance 1 — offers — insurance policy many
+- broker 1 — follows file of — customer 1
+- help desk 1 — traces via contract — broker 1
+- customer 1 — indicates/signs — insurance policy 1..*
+- broker 1 — assesses profile / sends file to — head office 1
+- broker 1 — makes — offer 1
+- offer 1 — extended to — customer 1
+- offer 1 — on — insurance product 1
+- customer 1 — signs — contract 1
+- contract 1 — on — insurance product 1
+- contract 1 — generates — offer 1
+- customer 1 — enjoys — coverage 1
+- customer 1 — invoiced by — invoice 0..*
+- invoice 0..* — priced by — insurance product 1
+- customer 1 — sends — claim 1
+- claim 1 — opens — claim case 1..*
+- claim case 1 — has — case file 1
+- claim case 1 — assessed by — estimator 1..*
+- estimator 1..* — issues — report 1..*
+- report 1..* — approve — claim case 1
+- claim case 1 — registers — compensation decision 1
+- compensation decision 1 — stipulates — compensation 1
+- compensation 1 — paid to — account 1
+- account 1 — of — customer 1

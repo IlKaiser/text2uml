@@ -1,0 +1,19 @@
+@startuml
+class Customer{ String Name, String VATNumber }
+class Address{ String Street, String City, String PostalCode }
+class Product{ String Name, String Description, Real StockLevel }
+class Order{ Date OrderDate, Real TotalAmount, Enum PaymentStatus }
+class Invoice{ Date InvoiceDate, Date DueDate, Real Amount }
+class OrderLine{ Integer QuantityOrdered, Real PriceAtTimeOfOrder }
+class DeliveryGroup{ Enum Status, Date ShipDate, Date DeliveryDate }
+
+Customer "1" -- "0..*" Order
+Customer "1" -- "0..*" Address : (Head Office)
+Order "1" -- "1..*" OrderLine
+Product "1" -- "0..*" OrderLine
+Order "1" -- "1..*" DeliveryGroup
+Order "1" -- "0..1" Invoice
+
+DeliveryGroup "1..*" -- "0..*" OrderLine
+
+@enduml

@@ -1,0 +1,154 @@
+@startuml
+
+class Traveller {
+    String Name
+    Double ReliabilityRating
+}
+
+class BillingInformation {
+    String CompanyName
+    String Address
+}
+
+class TravelPreference {
+    String Name
+    String Description
+}
+
+class SearchRequest {
+    String City
+    Date ArrivalDate
+    Date DepartureDate
+    Int NumberOfRooms
+    String RoomType
+    Int MinimumHotelRating
+    Double MaxCostPerNight
+}
+
+class Hotel {
+    String Name
+    String City
+    String Address
+    Int Rating
+    Boolean Participating
+}
+
+class HotelChain {
+    String Name
+}
+
+class RoomAvailability {
+    String RoomType
+    Date StartDate
+    Date EndDate
+    Int AvailableRooms
+    Boolean FullyBooked
+}
+
+class Offer {
+    String OfferIdentifier
+    Double PricePerNight
+    String CityArea
+    Int HotelRating
+    Date StartDate
+    Date EndDate
+}
+
+class SpecialOffer {
+    String OfferIdentifier
+    Double PricePerNight
+    String CityArea
+    Int HotelRating
+    Date OfferDate
+    Date ValidUntil
+}
+
+class PreliminaryBooking {
+    String BookingIdentifier
+    Date ArrivalDate
+    Date DepartureDate
+    Int NumberOfRooms
+    String RoomType
+    Double Price
+    String CityArea
+    Int HotelRating
+    Date CreationDate
+    Date CompetitionDeadline
+    String Status
+}
+
+class Booking {
+    String BookingIdentifier
+    Date ArrivalDate
+    Date DepartureDate
+    Int NumberOfRooms
+    String RoomType
+    Double TotalPrice
+    String PaymentMode
+    Boolean Reimbursable
+    Date CancellationDeadline
+    String Status
+}
+
+class CreditCard {
+    String CardHolderName
+    String CardNumber
+    Date ExpiryDate
+}
+
+class Confirmation {
+    Date ConfirmationDate
+    String Status
+}
+
+class Cancellation {
+    Date CancellationDate
+    String CancelledBy
+    Double ChargeAmount
+}
+
+class Payment {
+    Double Amount
+    Date PaymentDate
+    String PaymentType
+    String Status
+}
+
+class Compensation {
+    Double Amount
+    Date OfferDate
+    String Status
+}
+
+Traveller "1..1" -- "1..1" BillingInformation
+Traveller "0..*" -- "0..*" TravelPreference
+Traveller "1..1" -- "0..*" SearchRequest
+Traveller "1..1" -- "0..*" PreliminaryBooking
+Traveller "1..1" -- "0..*" Booking
+Traveller "1..1" -- "0..*" CreditCard
+SearchRequest "0..*" -- "0..*" TravelPreference
+SearchRequest "1..1" -- "0..1" PreliminaryBooking
+SearchRequest "0..1" -- "0..1" Booking
+SearchRequest "0..*" -- "0..*" Offer
+HotelChain "0..1" -- "0..*" Hotel
+Hotel "1..1" -- "0..*" RoomAvailability
+Hotel "1..1" -- "0..*" Offer
+Hotel "1..1" -- "0..*" SpecialOffer
+Hotel "1..1" -- "0..*" Booking
+Hotel "0..*" -- "0..*" PreliminaryBooking
+Offer "1..1" -- "0..*" PreliminaryBooking
+Offer "0..1" -- "0..*" Booking
+Offer "0..*" -- "0..*" TravelPreference
+PreliminaryBooking "1..1" -- "0..*" SpecialOffer
+PreliminaryBooking "0..*" -- "0..*" TravelPreference
+SpecialOffer "0..*" -- "0..*" TravelPreference
+SpecialOffer "0..1" -- "0..1" Booking
+CreditCard "1..1" -- "0..*" Booking
+Booking "1..1" -- "0..1" Confirmation
+Hotel "1..1" -- "0..*" Confirmation
+Booking "1..1" -- "0..1" Cancellation
+Booking "1..1" -- "0..*" Payment
+Booking "1..1" -- "0..1" Compensation
+Hotel "1..1" -- "0..*" Compensation
+
+@enduml

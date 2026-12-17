@@ -1,0 +1,19 @@
+@startuml
+
+class Company{}
+class Customer{ String address, String VATNumber, String headOfficeAddress, String deliveryAddress }
+class Product{ Int currentStock, Boolean exclusiveAvailable }
+class Order{ Date datePaid, Date dateShipped, Enum paidInFull, Enum shipmentStatus }
+class OrderLine{ Int quantity, Enum shippedStatus }
+class Invoice{ Boolean payDirectly, Boolean afterDelivery}
+class Shipment{ Enum packedStatus, Enum shippedStatus, Enum receivedStatus}
+class Delivery{ Enum status, Enum missingDamaged, Enum partial}
+
+Customer "1" -- "0..*" Order
+Order "1" -- "1..*" OrderLine
+Product "1" -- "0..*" OrderLine
+Shipment "1" -- "1..*" Delivery
+OrderLine "1" -- "0..*" Delivery
+Order "1" -- "0..*" Invoice
+
+@enduml

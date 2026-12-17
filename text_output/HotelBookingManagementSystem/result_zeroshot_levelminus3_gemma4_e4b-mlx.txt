@@ -1,0 +1,76 @@
+@startuml
+' Step 1 & 2: Extract Classes and Attributes
+class HMBS{
+}
+class Traveller{
+    String name
+    String companyName
+    String address
+    boolean breakfastIncluded
+    boolean freeWifi
+    boolean twentyFourSevenFrontDesk
+    float reliabilityRating
+    String creditCardInformation
+}
+class Search{
+    String city
+    Date dateOfArrival
+    Date dateOfDeparture
+    int neededRooms
+    int rooms
+    String roomType
+    int minHotelRating
+    float budget
+    boolean breakfastIncluded
+    boolean freeWifi
+    boolean twentyFourSevenFrontDesk
+}
+class Offer{
+    boolean available
+    Date travelPeriodStart
+    Date travelPeriodEnd
+}
+class SpecialOffer{
+}
+class Booking{
+    String bookingIdentifier
+    float price
+    String cityArea
+    int hotelRating
+    boolean isPreliminary
+    Date cancellationDeadline
+}
+class Hotel{
+    String city
+    String address
+    String roomTypesPeriod
+    boolean fullyBooked
+}
+class HotelChain{
+}
+class Confirmation{}
+
+' Step 3, 4 & 5: Extract Relations and Assign Cardinality
+' Inheritance (SpecialOffer is a type of Offer)
+SpecialOffer --|> Offer
+
+' Traveller registers to HBMS / HMBS manages data
+Traveller "1" -- "0..*" HMBS : uses
+
+' Search results in Offers for Hotels
+Search "1" -- "0..*" Offer : generates
+
+' Hotel belongs to HotelChain (Many hotels, one chain)
+Hotel "0..*" -- "1..*" HotelChain : belongsTo
+
+' Booking is created by Traveller and relates to a specific Hotel
+Traveller "1" -- "0..*" Booking : creates
+Booking "1" -- "1..1" Hotel : for
+
+' Offers relate to Hotels (A hotel has many offers)
+Hotel "1" -- "0..*" Offer : provides
+
+' SpecialOffers are provided by Hotels and link back to the booking process
+SpecialOffer "0..*" -- "0..*" Booking : influences
+
+@enduml

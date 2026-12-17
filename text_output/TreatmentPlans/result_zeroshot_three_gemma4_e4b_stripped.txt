@@ -1,0 +1,24 @@
+@startuml
+class Patient{ String PatientID }
+class Doctor{ String DoctorID }
+class Hospital{ String HospitalName }
+class ExamType{ String TypeName }
+class Problem{ String ProblemCode }
+class TreatmentPlan{ Date PlanDate }
+class Examination{ String ExamInstanceID, Date ExamDate }
+class ActualTreatment{ String TreatmentRecordID }
+
+Doctor "1" -- "1" Hospital: affiliated with
+Patient "0..*" -- "0..*" Doctor: seen by
+Problem "1" -- "1..*" TreatmentPlan: defined for
+Hospital "1..*" -- "0..*" ExamType: has permission for
+
+TreatmentPlan "1..*" -- "0..*" ExamType: advises type of
+
+Patient "1" -- "0..*" Problem: diagnosed with
+Doctor "1" -- "0..*" ActualTreatment: defines
+Problem "1" -- "1" ActualTreatment: treats
+
+ActualTreatment "1..*" -- "0..*" Examination: consists of
+
+@enduml

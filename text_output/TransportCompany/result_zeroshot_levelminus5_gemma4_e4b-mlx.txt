@@ -1,0 +1,35 @@
+@startuml
+class employee{ name, social security number }
+class driver
+class planner{ username, password }
+class administrative staff{ username, password, field of activity }
+class customer{ name, billing address }
+class vehicle{ license plate number, mileage }
+class refrigerated truck
+class small van
+class loading platform
+class box truck
+class repair{ duration, cost}
+class repair shop{ name, address }
+class order{ comment, pick-up address, delivery address, start, finish }
+class partner company{ name, address }
+
+driver --|> employee
+planner --|> employee
+administrative staff --|> employee
+refrigerated truck --|> vehicle
+small van --|> vehicle
+loading platform --|> vehicle
+box truck --|> vehicle
+
+employee "1" -- "0..*" order : assigned/completed
+order "1" -- "1" vehicle : completed with
+planner "1" -- "0..*" order : assigns to
+vehicle "1" -- "0..*" repair : repaired/inspected
+repair "0..*" -- "1" repair shop
+repair "0..*" -- "1" employee
+order "0..*" -- "1" customer : client
+order "0..*" -- "0..1" administrative staff : placed with
+order "0..*" -- "0..1" partner company : placed with
+
+@enduml

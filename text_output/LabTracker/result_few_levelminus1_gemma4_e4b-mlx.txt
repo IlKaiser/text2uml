@@ -1,0 +1,70 @@
+@startuml
+class Person {
+    String firstname
+    String lastname
+    Date dateofbirth
+    String address
+    String phonenumber
+    String idnumber
+}
+class Doctor {
+    Int practitionernumber
+    String signature
+}
+class Patient {
+    String healthnumber
+}
+class Requisition {
+    Date effectivedate
+    Int repetitioncount
+    Enum repetitioninterval
+}
+class Test {
+    String testtype
+    String specifictest
+    Double duration
+    Double durationadditive
+    String group
+    String access
+}
+class TestResult {
+    Boolean negative_positive
+    String report
+}
+class Appointment {
+    String confirmationnumber
+    Date date
+    Time starttime
+    Time endtime
+    Double changecancelfee
+}
+class Lab {
+    String name
+    String registrationnumber
+    String address
+    Double fee
+}
+class BusinessHour {
+    Enum dayofweek
+    Time starttime
+    Time endtime
+}
+class LabNetwork {}
+
+Person <|-- Doctor
+Person <|-- Patient
+
+Doctor "0..*" -- "1..*" Requisition : creates
+Patient "0..*" -- "1..*" Requisition : has
+
+Requisition "1" -- "1..*" Test : combines
+Test "1" -- "0..*" TestResult : yields
+
+Lab "1" -- "1..*" BusinessHour : sets_hours
+LabNetwork "1" -- "0..*" Test : defines_duration
+
+Patient "1" -- "0..*" Appointment : books
+Requisition "1" -- "0..*" Appointment : requires
+Lab "1" -- "0..*" Appointment : location
+
+@enduml

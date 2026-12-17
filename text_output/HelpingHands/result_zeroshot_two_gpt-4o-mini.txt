@@ -1,0 +1,26 @@
+@startuml
+
+class HelpingHandsStore{ String Name, String Website }
+class Resident{ String Name, String StreetAddress, String PhoneNumber, String Email, String Description }
+class PickupVehicle{ String Identifier, int StorageSpace }
+class VolunteerDriver{ String Name, String AvailableDays }
+class Pickup{ Date ScheduledDate, Time ScheduledTime }
+class DistributionCenter{ String Location }
+class Employee{ String Name }
+class Article{ String Description, String RFIDTag, String Category }
+class FoodBank{ String Location }
+class Client{ String Name, String HomeAddress }
+class DeliveryService{ }
+
+HelpingHandsStore "1..1" -- "0..*" Resident
+Resident "1..*" -- "1..*" Pickup
+Pickup "1..1" -- "1..1" PickupVehicle
+PickupVehicle "0..*" -- "0..*" VolunteerDriver
+PickupVehicle "0..*" -- "1..1" DistributionCenter
+DistributionCenter "1..1" -- "0..*" Employee
+Employee "1..1" -- "0..*" Article
+Article "1..1" -- "1..1" FoodBank
+FoodBank "1..1" -- "0..*" Client
+Client "0..*" -- "0..*" DeliveryService
+
+@enduml

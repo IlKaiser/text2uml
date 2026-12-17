@@ -1,0 +1,46 @@
+@startuml
+class Person{
+  String name,
+  String contactInfo
+}
+
+class Car{
+  String vin,
+  Boolean isSelfDriving
+}
+
+class RideHailingService{
+  DateTime pickupTime,
+  DateTime dropoffTime,
+  String pickupLocation,
+  String dropoffLocation,
+  Time rideDuration,
+  Double distance,
+  Integer numPassengers,
+  Currency fee,
+  RequestType requestType,
+  Person leadCustomerName
+}
+
+class RideSharingService{
+  DateTime pickupTime,
+  DateTime dropoffTime,
+  String pickupLocation,
+  String dropoffLocation,
+  Time rideDuration,
+  Double distance,
+  Currency negotiatedFee
+}
+
+class Accident{
+  Date accidentDate,
+  String location,
+  Double damageAmount
+}
+
+Person "1" -- "*" Car : owns >
+Car "1" -- "*" RideHailingService : used in >
+Car "1" -- "*" Accident : involved in >
+Person "0..*" -- "1..*" RideSharingService : participates in >
+
+@enduml

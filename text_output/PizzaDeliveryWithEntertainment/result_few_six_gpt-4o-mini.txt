@@ -1,0 +1,55 @@
+```plantuml
+@startuml
+
+class User {
+    String Name
+    String Birthday
+    String Address
+}
+class BusinessOwner {
+    String LinkedInAccount
+}
+class PizzaRestaurant {
+    String ZipCode
+    String Address
+    String PhoneNumber
+    String Website
+    String OpeningHours
+}
+class Pizza {
+    String Name
+    String CrustStructure
+    Double Price
+}
+class HungryCustomer {
+    String DeliveryAddress
+}
+class Order {
+    String OrderID
+    DateTime OrderDate
+    String LatestDeliveryTime
+    Int NumberOfPeople
+}
+class EntertainmentOrder {
+    String TypeOfEntertainment
+    Int Duration
+}
+class Entertainer {
+    String StageName
+    String Bio
+    Double PricePer30Minutes
+}
+
+User <|-- BusinessOwner
+User <|-- HungryCustomer
+User <|-- Entertainer
+BusinessOwner "1" -- "0..*" PizzaRestaurant
+PizzaRestaurant "1" -- "0..*" Pizza
+HungryCustomer "1" -- "0..*" Order
+Order "1" -- "1..*" Pizza
+Order "0..1" -- "0..1" EntertainmentOrder
+EntertainmentOrder "1" -- "1" Entertainer
+Entertainer "0..*" -- "0..*" PizzaRestaurant
+
+@enduml
+```

@@ -1,0 +1,22 @@
+@startuml
+class OilCompany{ String Name }
+class GasStation{ String Location }
+class Customer{ State State, Double Turnover }
+class RefuelCard{ Boolean Blocked }
+class RefuelTurn{ Date TurnDate, String PaymentMethod }
+class MonthlyInvoice{ Double Amount, Boolean DiscountApplied, String Status }
+class Payment{ Date PaymentDate, Double AmountPaid }
+class Pump{ String GasolineType, Boolean IsInUse, Boolean AutoBlocked, Boolean TempBlocked }
+class Reservoir{ Double ReorderingLevel, Double CriticalLevel, Double CurrentLevel, Double QuantityToOrder }
+
+OilCompany "1" -- "0..*" GasStation
+GasStation "1" -- "0..*" Pump
+Pump "1" -- "1" Reservoir
+Customer "1" -- "0..1" RefuelCard
+Customer "1" -- "0..*" MonthlyInvoice
+MonthlyInvoice "1" -- "0..*" RefuelTurn
+RefuelTurn "1" -- "1" Pump
+Customer "1" -- "0..*" Payment
+MonthlyInvoice "1" -- "0..*" Payment
+
+@enduml

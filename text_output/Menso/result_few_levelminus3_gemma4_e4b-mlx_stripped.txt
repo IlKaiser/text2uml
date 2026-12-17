@@ -1,0 +1,28 @@
+@startuml
+class DeLijn{}
+class Bus{ lineNumber }
+class BusLine{ category, destinations, routes }
+class Trajectory{ approvalStatus, section }
+class TownAuthorities{}
+class SeasonTicketMENSO{ validOneYear, pricePerTrip }
+class TicketMachine{ registersTime, registersDate, registersLine }
+class MENSOCard{}
+class Trip{ time, date, line }
+class Invoice{ monthly, invoiceAmount, discountPercentage }
+class Payment{}
+class Customer{ homeAddress, officeAddress, workingHours, travellingHabitsPatterns }
+
+DeLijn "1" -- "0..*" Bus
+DeLijn "1" -- "0..*" Trajectory
+DeLijn "1" -- "0..*" BusLine
+Trajectory "0..*" -- "0..*" TownAuthorities
+Bus "1" -- "0..*" Trajectory
+BusLine "1" -- "0..*" Trajectory
+Customer "1" -- "0..*" SeasonTicketMENSO
+Customer "1" -- "0..*" MENSOCard
+Customer "0..*" -- "0..*" BusLine
+TicketMachine "1" -- "0..*" Trip
+Trip "0..*" -- "1" Invoice
+Invoice "1" -- "0..*" Payment
+
+@enduml

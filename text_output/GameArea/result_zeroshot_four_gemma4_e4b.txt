@@ -1,0 +1,43 @@
+@startuml
+class GameArea{
+    String name
+}
+
+class GameElement{
+    protected long xValue
+    private long yValue
+}
+
+class Shape {
+}
+
+class Object {
+}
+
+class Opponent {
+}
+
+class Enemies {
+    protected int lives
+}
+
+' Inheritance relationships (Game Element is a specialized type of the others)
+Shape <|-- GameElement
+Object <|-- GameElement
+Opponent <|-- GameElement
+
+' Specific specialization
+Opponent <|-- Enemies
+
+
+' Relations
+' 1. Game Area to Game Element (General composition/existence)
+GameArea "1" -- "1..*" GameElement : has_element
+
+' 2. Game Area to Opponent (The boss relationship)
+GameArea "1" -- "1" Opponent : knows_boss
+
+' 3. Shape self-association (Connection between shapes)
+Shape "*" -- "*" Shape : connects_to
+
+@enduml

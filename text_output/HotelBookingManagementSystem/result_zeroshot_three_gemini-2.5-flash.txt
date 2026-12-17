@@ -1,0 +1,81 @@
+@startuml
+
+class Traveller{
+    String Name
+    String CompanyName
+    String CompanyAddress
+    Float ReliabilityRating
+}
+
+abstract class Booking{
+    String BookingIdentifier
+    Date ArrivalDate
+    Date DepartureDate
+    Integer NumberOfRooms
+    Float TentativeBudget
+}
+
+class PreliminaryBooking{
+    Float Price
+    String CityArea
+    Integer HotelRating
+}
+
+class FinalizedBooking{
+    Boolean PrePaid
+    Boolean PaidAtHotel
+    Boolean ConfirmedByHotel
+    Date CancellationDeadline
+    Float FinancialCompensationAmount
+}
+
+class Hotel{
+    String Name
+    String Address
+    Integer Rating
+}
+
+class City{
+    String Name
+}
+
+class TravelPreference{
+    String Description
+}
+
+class RoomType{
+    String Type
+}
+
+class HotelChain{
+    String Name
+}
+
+class CreditCardInformation{
+    String CardNumber
+    Date ExpiryDate
+    String CardHolderName
+    String CVV
+}
+
+class SpecialOffer{
+    Float Price
+    String Description
+    Date ValidityPeriodEndDate
+}
+
+Booking <|-- PreliminaryBooking
+Booking <|-- FinalizedBooking
+
+Traveller "1" -- "0..*" TravelPreference
+Traveller "1" -- "0..*" Booking
+Booking "0..*" -- "1" Hotel
+Hotel "1" -- "1" City
+Hotel "0..*" -- "0..1" HotelChain
+Hotel "1" -- "1..*" RoomType
+PreliminaryBooking "1" -- "0..*" SpecialOffer
+SpecialOffer "0..*" -- "1" Hotel
+FinalizedBooking "1" -- "1" CreditCardInformation
+Booking "0..*" -- "0..*" TravelPreference
+
+@enduml

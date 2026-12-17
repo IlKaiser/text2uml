@@ -1,0 +1,48 @@
+@startuml
+abstract class Room{
+}
+class Classroom {
+  String Name
+  Integer Capacity
+}
+class Gym {
+  String Name
+  Float Size
+}
+
+class School{
+  String Name
+}
+class Teacher{
+  String FirstName
+  String LastName
+  String EmailAddress
+}
+class Principal {
+  // Inherits from Teacher
+}
+class Student{
+  String FirstName
+  String LastName
+}
+class ClassGroup{
+  String Name
+}
+
+' Relations
+School "1" -- "0..*" Room : has
+Room "0..*" -- "0..*" Room : contains (Self-reference)
+
+Teacher "0..*" -- "0..3" School : teaches at
+Principal "0..1" -- "1" School : is principal of
+
+Student "1" -- "1..*" ClassGroup : joins
+ClassGroup "1" -- "1" Classroom : uses
+Classroom "1" -- "1" ClassGroup : holds
+
+' Inheritance
+Teacher <|-- Principal
+Room <|-- Classroom
+Room <|-- Gym
+
+@enduml

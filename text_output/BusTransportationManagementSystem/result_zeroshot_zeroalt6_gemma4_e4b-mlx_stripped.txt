@@ -1,0 +1,30 @@
+@startuml
+
+class City{}
+class BTMS{}
+class CityStaff{}
+class Driver{ String name, ID uniqueID, Boolean sickLeaveStatus }
+class BusRoute{ int uniqueNumber}
+class Bus{ String licensePlate, Boolean repairShopStatus}
+class Schedule{}
+class Shift{ Enum type {Morning, Afternoon, Night}, Date date}
+class Overview{}
+
+City "1" -- "1" BTMS
+BTMS "1" -- "0..*" Driver
+BTMS "1" -- "0..*" Bus
+CityStaff "1" -- "0..*" BusRoute
+CityStaff "1" -- "0..*" Schedule
+CityStaff "1" -- "0..*" Driver
+CityStaff "1" -- "0..*" Shift
+CityStaff "1" -- "0..*" Bus
+
+BusRoute "1" -- "0..*" Bus
+Driver "1" -- "0..*" Shift
+
+Overview "1" -- "0..*" BusRoute
+Overview "1" -- "0..*" Bus
+Overview "1" -- "0..*" Shift
+Overview "1" -- "0..*" Driver
+
+@enduml

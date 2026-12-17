@@ -1,0 +1,17 @@
+@startuml
+class GasStationChain{}
+class GasStation{ String uniqueID, String address }
+class FuelPump{ Integer pumpNumberIdentifier, Boolean selfServiceFlag }
+class Fuel{ String uniqueName, Float octaneRating }
+class DailyPrice{ Date date, Float pricePerLiter }
+class FuelPurchase{ String uniqueID, Float litersDispensed }
+
+GasStationChain "1" -- "0..*" GasStation
+GasStation "1" -- "0..12" FuelPump
+FuelPump "0..*" -- "0..*" Fuel
+GasStation "1" -- "0..*" DailyPrice
+Fuel "1" -- "0..*" DailyPrice
+FuelPump "1" -- "0..*" FuelPurchase
+Fuel "1" -- "0..*" FuelPurchase
+DailyPrice "1" -- "0..*" FuelPurchase
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+
+class HelpingHandsStore{ location, independent }
+class Resident{ name, streetAddress, phoneNumber, emailAddress, description }
+class Item{ dimensions, weights }
+class ScheduledPickup{ date, weekday, pickupTime, frontDoor }
+class SecondHandArticle{ description, quality, RFIDDevice, category }
+class NonPerishableFood{}
+class Category{ list, code }
+class Fleet{}
+class PickupVehicle{ storageSpace }
+class VolunteerDriver{ availableDays }
+class PickupRoute{}
+class H2SEmployee{}
+class DistributionCenter{}
+class FoodBank{}
+class Client{ homeAddress, neededCategories }
+
+Resident "1" -- "0..*" ScheduledPickup
+ScheduledPickup "1" -- "0..*" Item
+Fleet "1" -- "0..*" PickupVehicle
+VolunteerDriver "1" -- "0..*" PickupRoute
+VolunteerDriver "1" -- "0..*" PickupVehicle
+PickupRoute "1" -- "0..*" Item
+
+SecondHandArticle "1" -- "1" DistributionCenter
+NonPerishableFood "1" -- "1" FoodBank
+
+H2SEmployee "1" -- "0..*" SecondHandArticle
+SecondHandArticle "1" -- "1" Category
+
+Client "1" -- "0..*" Category
+VolunteerDriver "1" -- "0..*" SecondHandArticle
+SecondHandArticle "1" -- "1" Client
+
+@enduml

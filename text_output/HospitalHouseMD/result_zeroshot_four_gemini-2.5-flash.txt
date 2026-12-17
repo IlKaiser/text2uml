@@ -1,0 +1,87 @@
+@startuml
+
+class HospitalHouseMD{
+  String Name
+}
+
+class Patient{
+  String Name
+  Date BirthDate
+  boolean hasGivenConsentForUpgrade
+}
+
+class Symptom{
+  String Description
+  boolean isUnexplainable
+}
+
+class Doctor{
+  String Name
+  String Specialization
+}
+
+class HeadDoctor{
+}
+
+class Diagnosis{
+  String Description
+  Date DiagnosisDate
+  boolean isApproved
+}
+
+class Database{
+  String Name
+}
+
+class Treatment{
+  String Name
+  String Description
+  int Stage
+  String FollowUpRequirement
+}
+
+class Illness{
+  String Name
+  String PriorityScore
+}
+
+class Consent{
+  Date DateGiven
+  boolean isRetracted
+}
+
+class ConsentForm{
+  String FormID
+  String Content
+}
+
+class Nurse{
+  String Name
+  String Specialization
+}
+
+class Outbreak{
+  String Name
+  Date StartDate
+  String Cause
+}
+
+HospitalHouseMD "1" -- "0..*" Patient
+Patient "1" -- "1..*" Symptom
+Patient "1..*" -- "1..*" Doctor
+Doctor "1..*" -- "1" Diagnosis
+Diagnosis "1" -- "1" Patient
+HospitalHouseMD "1" -- "1" Database
+Database "1" -- "0..*" Treatment
+Database "1" -- "0..*" Illness
+Illness "1" -- "0..*" Treatment
+Diagnosis "1" -- "0..*" Treatment
+Doctor <|-- HeadDoctor
+HeadDoctor "1" -- "1..*" Diagnosis
+Patient "1" -- "0..1" Consent
+Consent "1" -- "1" ConsentForm
+Patient "1..*" -- "0..*" Nurse
+Doctor "1..*" -- "0..*" Treatment
+Illness "1" -- "0..*" Outbreak
+
+@enduml

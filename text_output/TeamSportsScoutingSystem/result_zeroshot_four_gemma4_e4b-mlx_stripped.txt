@@ -1,0 +1,29 @@
+@startuml
+abstract class Employee{ String employeeID, String name }
+class HeadCoach {
+}
+class Director {
+}
+class Scout {
+}
+class PlayerProfile{ String targetPosition, List<Attribute> attributes }
+class Position{ String abbreviation }
+class Attribute{ String name, String value }
+class Player{ String playerID, String name }
+class ScoutingAssignment{ Date assignmentDate, String objective }
+class ScoutingReport{ Date reportDate, String finalRecommendation }
+class OfficialOffer{ Date offerDate, String terms }
+
+PlayerProfile "1..*" -- "0..*" Position
+PlayerProfile "1..*" -- "0..*" Attribute
+Scout "0..*" -- "0..*" Player
+ScoutingAssignment "1..*" -- "0..*" Player
+ScoutingReport "1..1" -- "0..*" Player
+Scout "0..*" -- "0..*" ScoutingAssignment
+OfficialOffer "1..1" -- "0..*" Player
+
+Employee <|-- HeadCoach
+Employee <|-- Director
+Employee <|-- Scout
+
+@enduml

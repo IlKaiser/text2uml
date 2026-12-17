@@ -1,0 +1,72 @@
+## Classes
+
+- ProjectManager — successful implementation responsibility for E-Home-2020; first five exam tasks, step-by-step specification production.
+- SoftwareCompany — medium-sized company, location Aachen.
+- HomeTec — small customer company, building-engineering domain, location Aachen, sensor manufacturer.
+- Project — goal: Prototype development.
+- Prototype — specific TargetPlatform, specific Environment, essential functionality.
+- TargetPlatform — specific prototype platform.
+- Environment — specific prototype environment.
+- EssentialFunctionality — prototype functionality scope.
+- ExamTask — first five tasks.
+- Specification — step-by-step exam artifact.
+- E-Home-2020 — infrastructure and software platform/system, private-home energy-consumption data capture, alert-message channel.
+- PrivateHome — sensor installation context, energy-consumption data context.
+- SensorController — connected controller, Apartment/Inhabitant information store, login endpoint, sensor-value query endpoint.
+- Apartment — address, optional email address.
+- Inhabitant — username, password, optional administrative rights; log on, query sensor values, specify thresholds, configure sensors.
+- AdministrativeRight — sensor configuration permission, room reassignment, description change.
+- E-Monitor — external system, automatic threshold checker, alert sender.
+- Threshold — sensor threshold, automatically checked value.
+- AlertMessage — alert sent via E-Home-2020.
+- Sensor — unique vendor-id, description, Unit, Room assignment, measured values, direct last value.
+- TemperatureSensor — Sensor type, valid value range (min, max).
+- PowerSensor — Sensor type, plug-and-play position between PowerSocket and Appliance, total power consumption counter reading.
+- Unit — enum values CELSIUS, WATT.
+- Room — description.
+- MeasuredValue — timestamp, floating-point value.
+- PowerSocket — PowerSensor placement endpoint.
+- Appliance — respective PowerSensor placement endpoint.
+
+## Relationships
+
+- ProjectManager — SoftwareCompany, 1 -> 1 (role at medium-sized company, Aachen).
+- SoftwareCompany — HomeTec, 1 -> 1 (customer relation, both Aachen).
+- ProjectManager — E-Home-2020, 1 -> 1 (successful implementation responsibility).
+- ProjectManager — ExamTask, 1 -> 5 (first five tasks, step-by-step specification production).
+- ExamTask — Specification, 5 -> 1 (step-by-step production).
+- Project — Prototype, 1 -> 1 (project goal: development).
+- Prototype — TargetPlatform, 1 -> 1 (specific platform).
+- Prototype — Environment, 1 -> 1 (specific environment).
+- Prototype — EssentialFunctionality, 1 -> 1 (essential functionality provision).
+- E-Home-2020 — PrivateHome, 1 -> 0..* (energy-consumption data capture context).
+- HomeTec — Sensor, 1 -> 0..* (manufactures sensors, private-home installation context).
+- HomeTec — TemperatureSensor, 1 -> 0..* (currently manufactured type).
+- HomeTec — PowerSensor, 1 -> 0..* (currently manufactured type).
+- E-Home-2020 — Sensor, 1 -> 2..* (set of multiple sensors).
+- E-Home-2020 — SensorController, 1 -> 1 (connected controller).
+- Sensor — SensorController, 2..* -> 1 (values reported to it).
+- SensorController — Apartment, 1 -> 1 (stored Apartment information).
+- SensorController — Inhabitant, 1 -> 1..* (stored Inhabitant information).
+- Apartment — Inhabitant, 1 -> 1..* (its inhabitants).
+- Inhabitant — SensorController, 0..* -> 1 (logon via username/password).
+- Inhabitant — Sensor, 0..* -> 0..* (value query for each installed Sensor).
+- Inhabitant — Threshold, 0..* -> 0..* (threshold specification for each Sensor).
+- Threshold — Sensor, 0..* -> 1 (all thresholds per Sensor).
+- E-Monitor — E-Home-2020, 1 -> 1 (external system attached to it).
+- E-Monitor — Threshold, 1 -> 0..* (automatic checks, all thresholds for each Sensor).
+- E-Monitor — AlertMessage, 1 -> 0..* (send action, threshold exceeded + Apartment email address specified).
+- AlertMessage — E-Home-2020, 0..* -> 1 (sent via it).
+- Apartment — AlertMessage, 1 -> 0..* (email-address condition: specified).
+- Inhabitant — AdministrativeRight, 0..* -> 0..1 (some inhabitants have it).
+- AdministrativeRight — Sensor, 0..* -> 0..* (configuration permission: assign Sensor to new Room, change Sensor description).
+- TemperatureSensor — Sensor, 1 -> 1 (is-a).
+- PowerSensor — Sensor, 1 -> 1 (is-a).
+- Sensor — Unit, 0..* -> 1 (possible values CELSIUS, WATT).
+- Apartment — Room, 1 -> 2..* (at least two Rooms).
+- Room — Sensor, 1 -> 0..* (each Sensor exactly one Room).
+- Sensor — MeasuredValue, 1 -> 0..* (respective measured values, queryable).
+- E-Home-2020 — MeasuredValue, 1 -> 0..* (stored values).
+- Sensor — MeasuredValue, 1 -> 0..1 (direct last value for quick access).
+- PowerSensor — PowerSocket, 1 -> 1 (plug-and-play position endpoint).
+- PowerSensor — Appliance, 1 -> 1 (respective appliance endpoint).

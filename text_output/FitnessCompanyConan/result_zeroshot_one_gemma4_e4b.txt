@@ -1,0 +1,28 @@
+@startuml
+class Person{ String FirstName, String FamilyName, Date BirthDate }
+class Member
+class Trainer{ String Diploma }
+class Center{ String Name, String Address }
+class Room{ String RoomNumber, Int Capacity }
+class Session{ Date Date, Time StartingHour }
+class GroupSession
+class IndividualSession
+
+Person <|-- Member
+Person <|-- Trainer
+
+Center "1" -- "1..*" Room : has
+
+Room "1" -- "0..*" Session : hosts
+
+' Specialization of Session
+Session <|-- GroupSession
+Session <|-- IndividualSession
+
+' Relationships
+GroupSession "1" -- "1" Trainer : supervised by
+
+' Participation (Many-to-many relationship between Person and Session)
+Person "*" -- "*" Session : participates in/is trained for
+
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+class Sober{ String CompanyName }
+class Car{ }
+class CarOwner{ }
+class Customer{ String Customernumber, String CustomerName }
+class TaxiService{ TimeOfPickup, TimeOfDropoff, LocationOfPickup, LocationOfDropoff, Rideduration, Distance, Fee }
+class RideHailing{ Integer NumberOfPassengers, String TypeOfRequest, Integer MaxCapacity, String LeadCustomerNumber }
+class RideSharing{ Integer MaxCapacity, String NegotiatedFee }
+class SoberApp{ String EstimatedWaitTime, String ArrivalNotification }
+class ImageRecognition{ }
+class Accident{ Date AccidentDate, String AccidentLocation, Double DamageAmount }
+
+Sober "1" -- "0..*" CarOwner
+CarOwner "1" -- "0..*" Car
+Sober "1" -- "0..*" TaxiService
+Car "1" -- "0..*" TaxiService
+TaxiService "1" -- "1..*" Customer
+RideHailing "1" -- "1" Customer
+RideSharing "1" -- "1..*" Customer
+Accident "1" -- "1..*" Car
+
+' Note: The relationships 'TaxiService-RideHailing: type' and 'TaxiService-RideSharing: type' are interpreted as associations due to lack of a common superclass in the specification.
+@enduml

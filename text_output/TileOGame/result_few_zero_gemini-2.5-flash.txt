@@ -1,0 +1,50 @@
+@startuml
+
+class Game {
+    String Objective
+    Boolean EndsOnHiddenTile
+}
+class Designer {
+}
+class Player {
+    Int PlayerNumber
+}
+class PlayingPiece {
+    String Color
+}
+class Board {
+}
+class Tile {
+    String Color
+    Boolean ConnectableRight
+    Boolean ConnectableLeft
+    Boolean ConnectableTop
+    Boolean ConnectableBottom
+}
+class ActionTile {
+    Int RevertTurns
+    Boolean IsIdentityHidden
+}
+class ConnectionPiece {
+}
+class Deck {
+    Int Size
+}
+class ActionCard {
+    String Instruction
+}
+class Die {
+}
+
+Tile <|-- ActionTile
+
+Game "1" -- "2..4" Player
+Designer "1" -- "1" Game
+Player "1" -- "1" PlayingPiece
+Board "1" -- "1..*" Tile
+Tile "0..4" -- "2" ConnectionPiece
+Board "1" -- "0..*" ActionTile
+Deck "1" -- "32" ActionCard
+Player "1" -- "1" Die
+
+@enduml

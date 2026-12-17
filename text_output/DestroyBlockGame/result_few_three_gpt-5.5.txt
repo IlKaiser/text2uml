@@ -1,0 +1,71 @@
+@startuml
+
+class User {
+    String Username
+    String Password
+}
+class Game {
+    String Name
+    Boolean Published
+    Int NumberOfBlocksPerLevel
+    Double MinimumBallSpeed
+    Double SpeedIncreaseFactor
+    Int MaximumPaddleLength
+    Int MinimumPaddleLength
+}
+class HallOfFame {}
+class HallOfFameEntry {
+    Int Score
+    Date EntryDate
+}
+class Block {
+    String Color
+    Int Points
+}
+class Level {
+    Int Number
+    Boolean Random
+}
+class BlockAssignment {
+    Int GridX
+    Int GridY
+}
+class PlayedGame {
+    Int Score
+    Int Lives
+    String Status
+}
+class PlayedBlock {
+    Int GridX
+    Int GridY
+    Boolean Destroyed
+}
+class Ball {
+    Double X
+    Double Y
+    Double Speed
+    String Direction
+}
+class Paddle {
+    Double X
+    Double Y
+    Int Length
+}
+
+User "1" -- "0..*" Game
+Game "1" -- "1" HallOfFame
+HallOfFame "1" -- "0..*" HallOfFameEntry
+User "1" -- "0..*" HallOfFameEntry
+PlayedGame "1" -- "0..1" HallOfFameEntry
+Game "1" -- "0..*" Block
+Game "1" -- "1..99" Level
+Level "1" -- "0..*" BlockAssignment
+Block "1" -- "0..*" BlockAssignment
+User "1" -- "0..*" PlayedGame
+Game "1" -- "0..*" PlayedGame
+PlayedGame "1" -- "0..*" PlayedBlock
+Block "1" -- "0..*" PlayedBlock
+PlayedGame "1" -- "1" Ball
+PlayedGame "1" -- "1" Paddle
+
+@enduml

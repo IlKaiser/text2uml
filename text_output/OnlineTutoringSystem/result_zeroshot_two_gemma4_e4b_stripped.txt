@@ -1,0 +1,67 @@
+@startuml
+abstract class Person{
+  String name
+  String emailAddress
+}
+
+class Student{
+}
+
+class Tutor{
+}
+
+class Subject{
+  String subjectName
+}
+
+class TutoringOffer{
+  String levelOfExpertise
+  Float hourlyPrice
+}
+
+class Availability{
+  String weeklySchedule
+}
+
+class TutoringRequest{
+  Date targetDate
+  Time targetTime
+  String requestedLevel
+}
+
+class TutoringSession{
+  // Status: Confirmed, Cancelled, Completed
+}
+
+class Payment{
+  Float amountPaid
+  String paymentMethod
+}
+
+' Inheritance relationships
+Person <|-- Student
+Person <|-- Tutor
+
+' Association/Composition relationships
+Tutor "1" -- "*" Availability : has >
+
+' A tutor offers expertise in a subject (Association Class)
+Tutor "1..*" -- "1..*" TutoringOffer
+Subject "1..*" -- "1..*" TutoringOffer
+
+' Student initiates the request
+Student "1" -- "0..*" TutoringRequest
+Tutor "1" -- "0..*" TutoringRequest : receives >
+
+' Request leads to a session (optional)
+TutoringRequest "1" -- "0..1" TutoringSession
+
+' Session involves both parties
+Tutor "1" -- "0..*" TutoringSession
+Student "1" -- "0..*" TutoringSession
+
+' Payment happens after the session
+TutoringSession "0..1" -- "1" Payment
+Student "1" -- "0..*" Payment
+
+@enduml

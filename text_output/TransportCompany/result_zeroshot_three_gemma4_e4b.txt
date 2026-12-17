@@ -1,0 +1,42 @@
+@startuml
+class Person{ String name, String socialSecurityNumber }
+
+class Employee{
+  + username : String
+  + password : String
+}
+
+Person <|-- Employee
+Employee <|-- Driver
+Employee <|-- StaffMember
+
+class Customer{ String name, String billingAddress }
+class PartnerCompany{ String name, String address }
+class Vehicle{ String licensePlateNumber, Integer mileage }
+class RepairShop{ String name, String address }
+class Order{
+  String comment
+  Date startTime
+  Date finishTime
+  String packageSize
+  String pickupAddress
+  String deliveryAddress
+}
+class ServiceRecord{
+  Float duration
+  Float cost
+}
+
+' Relations for Staff/Personnel
+Employee "1" -- "0..*" Order : assigned by
+
+' Relations for Orders (Client and Source)
+Customer "1" -- "1" Order : client
+PartnerCompany "1" -- "0..*" Order : placed by
+
+' Relations for Vehicle Maintenance
+Vehicle "1" -- "0..*" ServiceRecord
+RepairShop "1" -- "0..*" ServiceRecord
+Employee "1" -- "0..*" ServiceRecord : managed repair of
+
+@enduml

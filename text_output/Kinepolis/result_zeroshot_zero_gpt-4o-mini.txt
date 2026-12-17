@@ -1,0 +1,35 @@
+@startuml
+
+class Kinepolis{ String Owner, String Publisher }
+class Cinema{ String Town }
+class Theatre{ Integer NumberOfSeats }
+class Show{ Date ProgrammedDate, Time StartingTime }
+class Movie{ String Title }
+class Copy{ String Instance }
+class Program{ Date PublicationDate }
+class Reservation{ String SeatNumber, Boolean Cancellable, Date MadeDateTime }
+class CreditCard{ String CardDetails }
+class Offer{ Boolean Acceptable }
+class Ticket{ String SeatNumber, Boolean Anonymous, Boolean NonCancellable, Boolean NonRefundable }
+class Customer{ String Name }
+class Display{ String AvailableSeats }
+
+Kinepolis "1" -- "1..*" Cinema
+Cinema "1" -- "1..*" Theatre
+Theatre "1" -- "0..*" Show
+Cinema "1" -- "1..*" Copy
+Movie "1" -- "0..*" Copy
+Copy "0..*" -- "1" Cinema
+Kinepolis "1" -- "1" Program
+Program "1" -- "0..*" Show
+Show "1" -- "0..*" Reservation
+Customer "1" -- "0..*" Reservation
+Reservation "0..*" -- "1" CreditCard
+Kinepolis "1" -- "0..*" Show
+Reservation "1" -- "0..1" Offer
+Customer "1" -- "0..*" Offer
+Customer "1" -- "0..1" Ticket
+Customer "1" -- "0..*" Ticket
+Show "1" -- "1" Display
+
+@enduml

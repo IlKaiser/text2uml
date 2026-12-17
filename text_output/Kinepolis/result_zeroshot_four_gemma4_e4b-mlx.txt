@@ -1,0 +1,35 @@
+@startuml
+class Town{ String Name }
+class Cinema{ String ID, String Name }
+class Theatre{ int Capacity, String ID }
+class Seat{ int Number }
+class Movie{ String Title, String Genre }
+class Copy{ String ID, Date ProductionDate }
+class Program{ Date StartWeek, Date EndWeek }
+class Show{ DateTime StartTime }
+class Customer{ String Name, String ContactInfo }
+class Reservation{ DateTime BookingTime, Status }
+class CreditCard{ String Number, String ExpiryDate }
+class Offer{ Date ExpirationTime }
+class OnlineReservationTicket{ int SeatNumber }
+class EntranceTicket{ int SeatNumber }
+
+Town "1" -- "0..*" Cinema
+Cinema "1" -- "1..*" Theatre
+Cinema "1" -- "0..*" Copy
+Theatre "1" -- "1..*" Show
+Copy "1" -- "0..*" Show
+Program "1" -- "0..*" Show
+
+Customer "1" -- "0..*" Reservation
+Reservation "1" -- "1..1" CreditCard
+Show "1" -- "0..*" Seat
+Theatre "1" -- "1..*" Seat
+
+Show "0..*" -- "0..*" Offer
+Customer "0..*" -- "0..*" Offer
+
+Reservation "1" -- "0..1" OnlineReservationTicket
+EntranceTicket "1" -- "1..1" Seat
+
+@enduml

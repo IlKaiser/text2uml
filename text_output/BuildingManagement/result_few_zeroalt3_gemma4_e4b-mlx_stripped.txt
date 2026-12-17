@@ -1,0 +1,25 @@
+@startuml
+class WebPortal{ String version number, String URL address, String catalog provider }
+class Building{ String unique ID, String name, String energy class, String address, Int year of construction, String catalog item }
+class User{ String unique user name, String email address, String password, String account holder }
+class Entry{ String name, String content type, Boolean public release flag, String building attribute }
+class Image{ String file name, String profile photo designation, String building attachment }
+class Administrator{ String ID card number, String user account setter, String comment deleter }
+class Comment{ String building reference, String user author, String deletable record }
+class Visitor{ String site searcher, String potential registrant }
+
+WebPortal "1" -- "0..*" Building
+Building "1" -- "1" User
+User "1" -- "0..*" Entry
+Building "1" -- "0..*" Entry
+Building "1" -- "0..*" Image
+Visitor "1" -- "1" User
+Administrator "1" -- "0..*" User
+User "1" -- "1" WebPortal
+Visitor "1" -- "0..*" Building
+User "1" -- "0..*" Comment
+Administrator "1" -- "0..*" Comment
+
+Administrator --|> User
+
+@enduml

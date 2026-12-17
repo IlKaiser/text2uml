@@ -1,0 +1,27 @@
+@startuml
+class OilCompany{}
+class GasStation{}
+class Pump{ typeOfGasoline, blockedStatus, availableStatus }
+class Reservoir{ quantityOfGasoline, currentLevel, reorderingLevel, criticalLevel, quantityToOrder }
+class Customer{ state, turnover }
+class CreditCard{}
+class RefuelCard{ blockedStatus }
+class RefuelTurn{}
+class MonthlyInvoice{ month, amounts, discount, sentStatus, paidStatus }
+class Payment{}
+class DailyReport{}
+
+OilCompany "1" -- "0..*" GasStation
+GasStation "1" -- "0..*" Pump
+Pump "1" -- "1..1" Reservoir
+Customer "1" -- "0..*" Pump
+Customer "1" -- "0..1" RefuelCard
+Customer "1" -- "0..1" CreditCard
+Customer "1" -- "0..*" RefuelTurn
+RefuelCard "1" -- "0..*" RefuelTurn
+MonthlyInvoice "1" -- "0..*" RefuelTurn
+Customer "1" -- "0..*" MonthlyInvoice
+MonthlyInvoice "1" -- "0..*" Payment
+DailyReport "1" -- "0..*" Pump
+
+@enduml

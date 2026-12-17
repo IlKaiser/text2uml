@@ -1,0 +1,79 @@
+@startuml
+
+class Museum {
+    String Name
+    String City
+}
+class Room {
+    String RoomNumber
+}
+class Exhibition {
+    String Title
+    Date OpeningDate
+    String AdvancementStatus
+}
+class PlanningPhase {
+    Date StartDate
+}
+abstract class Employee {
+    String Name
+    String EmployeeID
+}
+class Coordinator {
+}
+class Location {
+    String Name
+    String DescriptionOfPhysicalExtent
+}
+abstract class DesiredExhibitionItem {
+    String Description
+    String Period
+}
+class Drawing {
+    String Medium
+}
+class Painting {
+    String Subject
+}
+class Piece {
+    String UniqueID
+    boolean IsRequested
+}
+class Collector {
+    String Name
+    String ContactInfo
+}
+class JuniorEmployee {
+}
+class SeniorEmployee {
+}
+
+Museum "1" -- "0..*" Room
+Museum "1" -- "0..*" Exhibition
+Museum "1" -- "0..*" Employee
+Museum "1" -- "0..*" Location
+
+Exhibition "1" -- "1" PlanningPhase
+Exhibition "0..*" -- "0..*" Room
+Location "1" -- "0..*" Exhibition
+Coordinator "0..*" -- "1" Exhibition
+Exhibition "1" -- "0..*" DesiredExhibitionItem
+
+DesiredExhibitionItem "1" -- "0..*" Piece
+
+Collector "0..*" -- "1" Piece
+
+Employee "0..*" -- "0..*" Exhibition
+Employee "0..*" -- "0..*" DesiredExhibitionItem
+Employee "0..*" -- "0..*" Piece
+
+SeniorEmployee "0..*" -- "1" JuniorEmployee
+
+Employee <|-- Coordinator
+Employee <|-- JuniorEmployee
+Employee <|-- SeniorEmployee
+
+DesiredExhibitionItem <|-- Drawing
+DesiredExhibitionItem <|-- Painting
+
+@enduml

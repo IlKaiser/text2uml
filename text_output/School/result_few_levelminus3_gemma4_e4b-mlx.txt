@@ -1,0 +1,32 @@
+@startuml
+class Person{String firstName, String lastName}
+class School{String name}
+class Teacher{String emailAddress}
+class Student{}
+class Room{String name}
+class Classroom{Int capacity}
+class OtherRoom{Double sizeM2}
+class ClassGroup{String name}
+
+' Inheritance relationships (Generalization)
+Room <|-- Classroom
+Room <|-- OtherRoom
+
+' Relationships
+' R4: School consists of many Room
+School "1" -- "1..*" Room
+
+' R3: School has 1 Principal (Teacher); Teacher principal <=1 School
+School "1" -- "0..1" Teacher
+
+' R2: Student attends 1 School
+Student "1" -- "1" School
+
+' R5/R6: ClassGroup and Student (ClassGroup has 10..31 Students; Student in 1 ClassGroup)
+ClassGroup "1" -- "10..31" Student
+Student "1" -- "1" ClassGroup
+
+' R7: class group <-> Classroom 1-to-1
+ClassGroup "1" -- "1" Classroom
+
+@enduml

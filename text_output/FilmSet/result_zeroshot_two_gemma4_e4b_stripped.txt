@@ -1,0 +1,65 @@
+@startuml
+class Employee{
+  String name
+  String ssn
+}
+
+class Director{
+  String assistantName
+  Boolean hasOscar
+}
+
+class Actor{
+  String education
+  Boolean hasOscar
+}
+
+class Technician{
+  String fieldOfActivity
+}
+
+class Screenwriter{
+  String mostSuccessfulFilmTitle
+}
+
+class FilmSet{
+  String location
+}
+
+class Genre{
+  enum Type {Thriller, Action, Horror, Comedy}
+}
+
+class Film{
+  String title
+  Integer yearOfRelease
+  Genre genre
+}
+
+class Novel{
+  String title
+  String author
+}
+
+class Screenplay{
+  String title
+  String version
+  Date date
+  Integer numberOfScenes
+  String plot
+}
+
+' Inheritance relationships (Employee is generalized)
+Employee <|-- Director
+Employee <|-- Actor
+Employee <|-- Technician
+Employee <|-- Screenwriter
+
+' Association relationships
+FilmSet "1..*" -- "0..*" Film : used for
+Genre "1" -- "1..*" Film : belongs to
+
+Screenwriter "1" -- "0..*" Screenplay : creates
+Novel "0..1" -- "1..1" Screenplay : based on
+
+@enduml

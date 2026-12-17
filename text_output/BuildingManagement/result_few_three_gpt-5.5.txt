@@ -1,0 +1,71 @@
+@startuml
+
+class WebPortal {
+    String VersionNumber
+    String URL
+}
+
+class Building {
+    String UniqueID
+    String Name
+    String EnergyClass
+    String Address
+    Int YearOfConstruction
+}
+
+class User {
+    String UserName
+    String EmailAddress
+    String Password
+    Boolean Activated
+}
+
+class Administrator {
+    String IDCardNumber
+}
+
+class AdditionalEntry {
+    String Name
+    Boolean PubliclyReleased
+}
+
+class TextualEntry {
+    String Text
+}
+
+class NumericEntry {
+    Float Value
+    String Unit
+}
+
+class Image {
+    String FileName
+    Boolean ProfilePhoto
+}
+
+class Comment {
+    String Text
+    Date CreationDate
+}
+
+class ConfirmationLink {
+    String Token
+    Date ExpirationDate
+}
+
+User <|-- Administrator
+AdditionalEntry <|-- TextualEntry
+AdditionalEntry <|-- NumericEntry
+
+WebPortal "1..1" -- "0..*" Building
+WebPortal "1..1" -- "0..*" User
+WebPortal "1..1" -- "0..*" ConfirmationLink
+User "1..1" -- "0..*" Building
+User "1..1" -- "0..*" Comment
+Building "1..1" -- "0..*" Comment
+Building "1..1" -- "0..*" AdditionalEntry
+Building "1..1" -- "1..*" Image
+User "1..1" -- "0..1" ConfirmationLink
+Administrator "0..*" -- "0..*" Comment
+
+@enduml

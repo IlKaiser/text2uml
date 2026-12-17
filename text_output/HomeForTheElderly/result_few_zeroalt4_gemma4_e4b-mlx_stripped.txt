@@ -1,0 +1,37 @@
+@startuml
+class Home{}
+class Department{}
+class Room{}
+class Bed{ CategoryType }
+class Category{ Price, StayType }
+class Inhabitant{}
+class Person{}
+class Registration{}
+class Question{}
+class Assessment{}
+class WaitingList{ Position }
+class Proposal{}
+class Stay{ Status }
+class Invoice{ OutstandingAmount, PaidStatus }
+class CreditNote{}
+class Representative{}
+
+Home "1" -- "0..*" Department
+Department "1" -- "0..*" Room
+Room "1" -- "0..*" Bed
+Bed "0..*" -- "1" Category
+Inhabitant "1" -- "0..*" Stay
+Person "1" -- "1" Registration
+Registration "1" -- "0..*" Question
+Person "1" -- "0..*" Assessment
+Assessment "1" -- "0..*" WaitingList
+WaitingList "1" -- "0..*" Proposal
+Category "1" -- "0..*" Proposal
+Person "1" -- "0..*" Proposal
+Proposal "1" -- "0..1" Stay
+Stay "1" -- "0..*" Invoice
+Invoice "1" -- "0..1" CreditNote
+Inhabitant "1" -- "0..1" Invoice
+Representative "1" -- "0..1" Invoice
+
+@enduml

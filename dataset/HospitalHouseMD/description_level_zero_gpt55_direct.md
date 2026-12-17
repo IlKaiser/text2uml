@@ -1,0 +1,37 @@
+## Classes
+- HospitalHouseMD — hospital; rare, often unexplainable-symptom Patient intake; TreatmentDatabase owner per Illness.
+- Patient — sick person; assigned Doctors; consent signature/retraction; possible higher follow-up under stage-3 AppliedTreatment.
+- Doctor — diagnosis maker; assigned Patient doctor; AppliedTreatment downgrade responsible party; stage-3 checker.
+- HeadDoctor — Doctor role; approval authority for Diagnosis by another Doctor.
+- Nurse — stage-3 Patient checker, higher frequency.
+- Diagnosis — assessment for sick Patient; Doctor author; HeadDoctor approval status; treatment prerequisite.
+- Illness — condition; PriorityScore high/low; score mutable at any time; outbreak-prevention purpose, e.g. unknown viruses.
+- PriorityScore — enum values high, low.
+- TreatmentDatabase — catalog of all possible Treatments for one Illness.
+- Treatment — therapy option; applicable to any Diagnosis; executable after approval.
+- AppliedTreatment — Treatment application to Diagnosis/Patient/Illness; current TreatmentStage; execution; upgrade/downgrade state; priority stage upgrade target.
+- TreatmentStage — values 1, 2, 3; stage 1 weakest/no patient consent/immediate start; stage 2 higher; stage 3 higher-follow-up trigger.
+- ConsentForm — signed Patient consent; permission for higher-stage moves; retractable.
+- FollowUpRate — care frequency; higher value for Patients with stage-3 AppliedTreatment.
+
+## Relationships
+- HospitalHouseMD 1 -> 0..* Patient, acceptance (rare, often unexplainable symptoms).
+- Patient 1 -> 1..* Doctor, assignment (they try Diagnosis for it; stage-3 AppliedTreatment: they check it more often).
+- Doctor 1 -> 0..* Diagnosis, authorship (sick Patient target).
+- HeadDoctor 1 -> 0..* Diagnosis, approval required (author = another Doctor; prerequisite to any Treatment).
+- HospitalHouseMD 1 -> 0..* TreatmentDatabase, ownership (one database per Illness).
+- Illness 1 -> 1 TreatmentDatabase, catalog scope (all possible Treatments for it).
+- TreatmentDatabase 1 -> 0..* Treatment, catalog entries (all possible treatments for its Illness).
+- Treatment 0..* -> 0..* Diagnosis, applicability (any Diagnosis; applied Treatments execute accordingly).
+- Diagnosis 1 -> 0..* AppliedTreatment, execution allowed only with HeadDoctor approval.
+- AppliedTreatment 1 -> 1 Treatment, selected therapy option.
+- AppliedTreatment 1 -> 1 Patient, patient-specific treatment application.
+- AppliedTreatment 1 -> 1 Illness, illness-specific treatment application.
+- AppliedTreatment 1 -> 1 TreatmentStage, current stage (1/2/3; stage 1 no consent/immediate; stage 1 ineffective result requires move to 2 or directly 3 under consent/priority rules).
+- Patient 1 -> 0..1 ConsentForm, signature grants consent for its treatments to move from stage 1 to higher stages; retraction ends it.
+- ConsentForm 1 -> 0..* AppliedTreatment, same-Patient scope (all of them may freely upgrade stage 1 -> 2/3; no repeated consent; retraction endpoint).
+- AppliedTreatment 1 -> 0..1 FollowUpRate, higher rate required at stage 3; end of higher-rate need permits downgrade to lower stages, Doctor responsibility.
+- Patient 1 -> 0..* Nurse, more frequent checks (stage-3 AppliedTreatment, higher FollowUpRate).
+- Doctor 1 -> 0..* AppliedTreatment, downgrade responsibility (specific treatment for specific Patient, lower-stage move).
+- Illness 1 -> 1 PriorityScore, score high/low (mutable anytime; outbreak prevention, e.g. unknown viruses).
+- Illness 1 -> 0..* AppliedTreatment, high PriorityScore causes immediate priority stage upgrade of all to stage 3, no Patient consent.

@@ -1,0 +1,35 @@
+@startuml
+
+class HospitalHouseMD{ String }
+class Patient{ symptoms: String }
+class Doctor {
+}
+class HeadDoctor {
+}
+class Nurse {
+}
+class Diagnosis{
+}
+class Illness{ priorityScore: String }
+class Treatment{ stage: String }
+class Consent{ signedForm: Boolean, retractable: Boolean}
+
+HeadDoctor --|> Doctor
+
+HospitalHouseMD "1" -- "0..*" Patient : accepts
+Patient "1" -- "1..*" Doctor : assigned
+Doctor "1" -- "0..*" Diagnosis : makes
+Diagnosis "1" -- "1..*" Illness : for
+HeadDoctor "1" -- "0..*" Diagnosis : approves
+
+HospitalHouseMD "1" -- "0..*" Treatment : has per
+Treatment "1" -- "0..*" Diagnosis : applied to
+Patient "1" -- "0..*" Consent : signs
+Consent "1" -- "1..*" Treatment : upgrades/downgrades (This relationship is complex, modeling the action flow)
+
+Nurse "1" -- "0..*" Patient : checks with
+Doctor "1" -- "0..*" Patient : checks with
+
+Illness "1" -- "0..*" Treatment : all for
+
+@enduml

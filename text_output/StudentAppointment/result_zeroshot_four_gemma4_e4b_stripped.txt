@@ -1,0 +1,19 @@
+@startuml
+class Student{ String studentId, String name }
+class Course{ String courseCode, String title }
+class Question{ String questionText, Date askedDate }
+class Appointment{ Integer appointmentId, Date scheduledDate }
+class TeachingAssistant{ String taId, String name }
+class Help{ String helpTopic}
+
+Student "1..*" -- "0..*" Course : follows >
+Student "1" -- "0..*" Question : asks >
+Question "1" -- "1" Course : about >
+Student "0..*" -- "1..*" Appointment : participates in >
+Appointment "1" -- "1" Course : for >
+Appointment "1" -- "1" TeachingAssistant : with >
+
+TeachingAssistant "1..*" -- "0..*" Course : teaches >
+TeachingAssistant "1" -- "0..*" Help : provides >
+
+@enduml

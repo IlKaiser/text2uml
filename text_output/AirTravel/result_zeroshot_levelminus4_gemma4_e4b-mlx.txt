@@ -1,0 +1,82 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class Aircraft{ String name, String type, Integer yearOfManufacture, Date dateOfNextInspection }
+class PassengerAircraft {
+    String numberOfSeats
+}
+class Flight{
+    Integer flightNumber,
+    Date date
+}
+class Passenger{
+    String name,
+    String passportNumber
+}
+class Ticket{
+    Integer ticketNumber,
+    Decimal price,
+    Boolean upgradeDesired
+}
+class SeatCategory{
+    String designation,
+    String entertainmentProgram,
+    Integer numberOfSeats
+}
+class Airline{
+    String name
+}
+class FlightAttendant{
+    String name,
+    Date dateOfEmployment,
+    String chiefStewardOrStewardess
+}
+class Pilot{
+    String name,
+    Date dateOfEmployment,
+    String license
+}
+class Airport{
+    String name,
+    String address,
+    Integer numberOfRunways
+}
+
+' Inheritance (PassengerAircraft is a type of Aircraft)
+PassengerAircraft --|> Aircraft
+
+' 3, 4 & 5. Extract and Assign Relations with Cardinality
+' R6: Aircraft part of Airline (1 A -> N AC)
+Airline "1" -- "0..*" Aircraft
+
+' R7: Airline employs FA/Pilot (1 A -> N FA/P)
+Airline "1" -- "0..*" FlightAttendant
+Airline "1" -- "0..*" Pilot
+
+' R10: Aircraft has home Airport (1 AP <-> 1 AC)
+Airport "1" -- "1" Aircraft
+
+' R5: PassengerAircraft has several SeatCategory (1 PA -> N SC)
+PassengerAircraft "1" -- "1..*" SeatCategory
+
+' R2/R3/R4: Ticket links P, F, and SC.
+' T <-> P (Many tickets per passenger)
+Ticket "0..*" -- "1" Passenger
+' T <-> F (Many tickets per flight)
+Ticket "0..*" -- "1" Flight
+' T <-> SC (Tickets use a specific category)
+Ticket "0..*" -- "1" SeatCategory
+
+' R8: FA works on Flight (N FA -> M F)
+FlightAttendant "1..*" -- "1..*" Flight
+
+' R9: Pilot flies Flight (M P -> M F)
+Pilot "1..*" -- "1..*" Flight
+
+' R1/R6: Aircraft performs Flight (1 AC -> N F)
+Aircraft "1" -- "0..*" Flight
+
+' R11: Flight departure and destination Airport (F <-> AP, twice)
+Flight "1" -- "1" Airport
+Flight "1" -- "1" Airport
+
+@enduml

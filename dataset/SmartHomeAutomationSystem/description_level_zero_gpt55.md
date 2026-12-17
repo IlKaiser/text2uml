@@ -1,0 +1,64 @@
+## Classes
+
+- SHAS — operational state, automatic task-management service, infrastructure-map maintenance, activation/deactivation change recognition, activity-log recorder, active-rule trigger recorder.
+- User — system user, smart-home automation task manager.
+- Owner — user role, smart-home owner, alert/rule setup and management.
+- AutomationTask — smart-home automation task.
+- SmartHome — physical-address location.
+- PhysicalAddress — smart-home address value.
+- Room — home area, possible device container.
+- SensorDevice — unique device identifier, type (e.g. temperature sensor, movement sensor), activation state.
+- ActuatorDevice — unique device identifier, controller type (e.g. light controller, lock controller), activation state.
+- InfrastructureMap — SHAS device/room infrastructure representation.
+- SensorReading — measured value, timestamp.
+- ControlCommand — predefined command (e.g. lockDoor, turnOnHeating), timestamp, status (e.g. requested, completed, failed, etc.).
+- ActivityLog — smart-home log for sensor readings and control commands.
+- Alert — relevant smart-home alert.
+- AutomationRule — precondition, action, status (active/deactivated), operations (create, edit, activate, deactivate), edit constraint (deactivated status only), sample: precondition actualTemperature by Device #1244 in Living Room < 18 AND window is closed; action turnOnHeating in Living Room.
+- Precondition — Boolean expression.
+- BooleanExpression — relational terms, Boolean operators (AND, OR, NOT).
+- RelationalTerm — atomic relational term, optional model references.
+- BooleanOperator — AND, OR, NOT.
+- Action — sequence of control commands.
+- RuleTriggerRecord — active-rule trigger timestamp.
+
+## Relationships
+
+- SHAS — User, 1 -> 0..*, it offers them automatic smart-home automation task management.
+- User — AutomationTask, 0..* -> 0..*, they manage them automatically.
+- Owner — User, 1 -> 1, it is its smart-home owner role.
+- SHAS — SmartHome, 1 -> 0..*, it manages automation for them.
+- SmartHome — PhysicalAddress, 1 -> 1, it has it as location.
+- SmartHome — Owner, 1 -> 1, it has it.
+- SmartHome — Room, 1 -> 2..*, it consists of them.
+- Room — SensorDevice, 1 -> 0..*, it may contain them, different types.
+- Room — ActuatorDevice, 1 -> 0..*, it may contain them, controller types.
+- SHAS — SensorDevice, 1 -> 0..*, it recognizes their new-device activation/deactivation changes, infrastructure-map update trigger.
+- SHAS — ActuatorDevice, 1 -> 0..*, it recognizes their new-device activation/deactivation changes, infrastructure-map update trigger.
+- SHAS — InfrastructureMap, 1 -> 1, it maintains and updates it.
+- SensorDevice — SensorReading, 1 -> 0..*, it periodically provides them, SHAS operational condition.
+- ActuatorDevice — ControlCommand, 1 -> 0..*, they can be sent to it, predefined set.
+- SmartHome — ActivityLog, 1 -> 1, it has it.
+- SHAS — ActivityLog, 1 -> 0..*, it records readings and commands in them.
+- ActivityLog — SensorReading, 1 -> 0..*, it contains all of them for its smart home.
+- ActivityLog — ControlCommand, 1 -> 0..*, it contains all of them for its smart home.
+- SmartHome — Alert, 1 -> 0..*, it has relevant ones.
+- Owner — Alert, 1 -> 0..*, it sets up and manages them.
+- Alert — AutomationRule, 0..* -> 0..*, they use them for setup/management mechanism.
+- SmartHome — AutomationRule, 1 -> 0..*, it has them.
+- Owner — AutomationRule, 1 -> 0..*, it creates/edits/activates/deactivates them, edit permission (deactivated status only).
+- AutomationRule — Precondition, 1 -> 1, it has it.
+- AutomationRule — Action, 1 -> 1, it has it.
+- Precondition — BooleanExpression, 1 -> 1, it uses it.
+- BooleanExpression — RelationalTerm, 1 -> 1..*, it uses them.
+- BooleanExpression — BooleanOperator, 1 -> 0..*, it uses them, basic set (AND, OR, NOT).
+- RelationalTerm — Room, 1 -> 0..*, it may refer to them.
+- RelationalTerm — SensorDevice, 1 -> 0..*, it may refer to them.
+- RelationalTerm — ActuatorDevice, 1 -> 0..*, it may refer to them.
+- RelationalTerm — SensorReading, 1 -> 0..*, it may refer to them.
+- RelationalTerm — ControlCommand, 1 -> 0..*, it may refer to them.
+- Action — ControlCommand, 1 -> 1..*, it sequences them.
+- AutomationRule — AutomationRule, 0..* -> 0..*, it may depend on them, complex hierarchy support.
+- AutomationRule — AutomationRule, 0..* -> 0..*, it may conflict with them, complex hierarchy support.
+- AutomationRule — RuleTriggerRecord, 1 -> 0..*, it has them, active status only.
+- SHAS — RuleTriggerRecord, 1 -> 0..*, it records them with timestamps.

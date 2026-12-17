@@ -1,0 +1,127 @@
+@startuml
+
+class Home
+class Department {
+    String Name
+}
+class Room {
+    String RoomNumber
+}
+class Bed {
+    String BedIdentifier
+}
+class BedCategory {
+    String Name
+    Money Price
+}
+class TypeOfStay {
+    String Name
+}
+class RestHomeStay
+class RestAndNursingHomeStay
+class ServiceFlatStay
+class Person {
+    String Name
+    Date DateOfBirth
+    String ContactDetails
+}
+class Inhabitant
+class Stay {
+    Date StartDate
+    Date EndDate
+    String Status
+}
+class RegistrationProcess {
+    Date RegistrationDate
+}
+class Question {
+    String Text
+}
+class Staff {
+    String Name
+    String EmployeeId
+}
+class Assessment {
+    Date AssessmentDate
+    String OutcomeDescription
+}
+class NeedForHelp {
+    String Description
+    Integer Level
+}
+class BasicActivity {
+    String Name
+}
+class WaitingList {
+    String Name
+}
+class WaitingListEntry {
+    Date EntryDate
+}
+class Proposal {
+    Date OfferDate
+    Date ResponseDeadline
+    String Status
+}
+class Invoice {
+    String InvoiceNumber
+    Date IssueDate
+    Date DueDate
+    Money TotalAmount
+    Money OutstandingAmount
+    String Status
+}
+class CreditNote {
+    String CreditNoteNumber
+    Date IssueDate
+    Money Amount
+}
+class Representative {
+    String Name
+    String ContactDetails
+    String RelationshipToInhabitant
+}
+
+Home "1" -- "1..*" Department
+Department "1" -- "1..*" Room
+Room "1" -- "1..*" Bed
+Bed "0..*" -- "1" BedCategory
+Home "1" -- "1..*" TypeOfStay
+
+Person <|-- Inhabitant
+BedCategory <|-- TypeOfStay
+TypeOfStay <|-- RestHomeStay
+TypeOfStay <|-- RestAndNursingHomeStay
+TypeOfStay <|-- ServiceFlatStay
+
+Inhabitant "1" -- "1..*" Stay
+Stay "1" -- "0..1" Bed
+Stay "1" -- "1" TypeOfStay
+
+Person "1" -- "0..1" RegistrationProcess
+RegistrationProcess "1" -- "1..*" Question
+Staff "0..*" -- "0..*" RegistrationProcess
+Staff "0..*" -- "0..*" Assessment
+Person "1" -- "0..*" Assessment
+Assessment "1" -- "1..*" Question
+NeedForHelp "0..*" -- "0..*" BasicActivity
+Assessment "1" -- "1" TypeOfStay
+
+Person "1" -- "0..*" WaitingListEntry
+WaitingList "1" -- "1..*" WaitingListEntry
+TypeOfStay "0..1" -- "1" WaitingList
+
+Bed "1" -- "0..*" Proposal
+Person "1" -- "0..*" Proposal
+Proposal "1" -- "1" WaitingListEntry
+Proposal "1" -- "0..1" Stay
+
+Stay "1" -- "0..*" Invoice
+Person "1" -- "0..*" Invoice
+Invoice "1" -- "0..1" CreditNote
+Person "1" -- "0..*" CreditNote
+Staff "0..*" -- "0..*" Invoice
+Inhabitant "1" -- "0..*" Representative
+Invoice "0..*" -- "1" Inhabitant
+
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+class HospitalHouseMD{ String hospital, String treatmentDatabase }
+class Patient{ symptoms {rare,unexplainable} }
+class Doctor
+class HeadDoctor{ approvesDiagnosis }
+class Nurse
+class Diagnosis
+class Illness{ priorityScore {high,low} }
+class Treatment{ stage {1,2,3}; stage1=weakest,noConsent,immediate }
+class AppliedTreatment
+class Consent{ signedForm; upgradeStage1->2->3; retract }
+
+HeadDoctor --|> Doctor
+
+Patient "1..*" -- "0..*" Doctor
+Patient "1" -- "0..*" Diagnosis
+Diagnosis "1" -- "0..*" AppliedTreatment
+AppliedTreatment "1" -- "1" Diagnosis
+Illness "1" -- "0..*" Treatment
+Treatment "1" -- "0..*" Nurse
+Treatment "1" -- "0..*" Doctor
+Patient "1" -- "0..*" Consent
+Consent "1" -- "1..*" AppliedTreatment
+
+@enduml

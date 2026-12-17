@@ -1,0 +1,22 @@
+@startuml
+class Aircraft{ String ModelName, String Specification }
+class AirlineCompany{ String CompanyName }
+class Contract{ String LegalAspects, String DeliveryConditions }
+class Acquisition{ String NegotiatedPrice, String OptionsAndCustomizations, Date DeliveryDate }
+class Employee{ String Name, String ContactInfo }
+
+' Inheritance (Mother/Daughter relationship is modeled as association for clarity in this context)
+' We will model the mother-daughter link explicitly using an association.
+
+' Relations:
+' 1. Contract and Acquisition
+Contract "1" -- "0..*" Acquisition
+Acquisition "1" -- "1" Aircraft
+
+' 2. Contract and Employee (Salesperson)
+Employee "1" -- "0..*" Contract
+
+' 3. Airline Relationships (Mother-Daughter tracking)
+AirlineCompany "1" -- "0..*" AirlineCompany : is_parent_of
+
+@enduml

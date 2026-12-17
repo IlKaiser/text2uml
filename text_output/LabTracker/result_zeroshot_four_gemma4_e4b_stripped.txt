@@ -1,0 +1,78 @@
+```plantuml
+@startuml
+class Doctor{
+  String practitionerNumber
+  String fullName
+  String address
+  String phoneNumber
+}
+
+class Patient{
+  String healthNumber
+  String firstName
+  String lastName
+  Date dateOfBirth
+  String address
+  String phoneNumber
+}
+
+class Lab{
+  String name
+  String address
+  String registrationNumber
+  BusinessHours businessHours
+}
+
+class DigitalSignature{
+  Image image
+}
+
+class Requisition{
+  Date issueDate
+  RepetitionPattern pattern
+}
+
+class Test{
+  String name
+  Time duration
+}
+
+class RepetitionPattern{
+  Integer frequency
+  IntervalType interval
+}
+
+class Appointment{
+  String confirmationNumber
+  Date appointmentDate
+  Time startTime
+  Time endTime
+}
+
+class TestResult{
+  Status status
+}
+
+class Report{}
+
+' --- Relations ---
+
+Doctor "1" -- "1" DigitalSignature: provides >
+Patient "1" -- "0..*" Requisition: is subject of >
+Doctor "1" -- "0..*" Requisition: creates >
+
+Requisition "1" -- "1" Patient: for >
+Requisition "1" -- "1" RepetitionPattern: follows >
+Requisition "1" -- "1..*" Test: includes >
+
+Patient "1" -- "0..*" Appointment: makes >
+Lab "1" -- "0..*" Appointment: scheduled at >
+
+Test "1" -- "0..*" TestResult: yields >
+Test "1" -- "0..*" Report: generates >
+
+Test "0..*" -- "0..*" Test: requires sample for >
+Patient "1" -- "0..*" SampleDropOff: drops off >
+
+@enduml
+```

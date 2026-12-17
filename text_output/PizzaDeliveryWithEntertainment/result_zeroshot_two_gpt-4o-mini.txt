@@ -1,0 +1,20 @@
+@startuml
+
+class User{ String Name, Date Birthday, String Address, String UniqueID }
+class BusinessOwner{ String LinkedIn }
+class PizzaRestaurant{ String ZipCode, String Address, String PhoneNumber, String Website, String OpeningHours }
+class Pizza{ String Name, String CrustStructure, Float Price }
+class Order{ String OrderID, Date OrderDate, Time OrderTime, Time LatestDeliveryTime, Integer NumberOfPeople }
+class EntertainmentOrder{ String EntertainmentType, Duration EntertainmentDuration }
+class Entertainer{ String StageName, String Bio, Float PricePer30Min }
+
+User <|-- BusinessOwner
+User <|-- HungryCustomer
+User <|-- Entertainer
+BusinessOwner "1..1" -- "0..*" PizzaRestaurant
+PizzaRestaurant "1..1" -- "0..*" Pizza
+HungryCustomer "1..1" -- "0..*" Order
+Order "1..1" -- "0..1" EntertainmentOrder
+Entertainer "1..1" -- "0..*" PizzaRestaurant
+
+@enduml

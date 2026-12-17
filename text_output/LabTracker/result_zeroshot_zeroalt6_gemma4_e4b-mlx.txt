@@ -1,0 +1,48 @@
+@startuml
+class LabTracker{}
+class Doctor{ String numericPractitionerNumber, Image digitalSignature, String fullName, String address, String phoneNumber }
+class Patient{ String healthNumber, String firstName, String lastName, Date dateOfBirth, String address, String phoneNumber }
+class Requisition{ Date validFromDate}
+class TestExamination{ String duration, String accessMode, String durationCountRule}
+class TestGroup{}
+class LabNetwork{}
+class RepetitionPattern{ int numberOfTimes, String interval}
+class TestResult{ String value}
+class Report{}
+class Sample{}
+class Lab{ String name, String registrationNumber, String address, double cancellationFee}
+class BusinessHours{ String day, Time startTime, Time endTime}
+class Appointment{ Date date, Time startTime, Time endTime, String changeAction, String cancelAction, boolean twentyFourHourFeeTrigger}
+class AppointmentConfirmation{ String confirmationNumber, Date date, Time startTime, Time endTime}
+class ChangeCancellationFee{ double feeAmount}
+
+Doctor "1" -- "1..*" Requisition
+Patient "1" -- "1..*" Requisition
+Requisition "1" -- "1..*" TestExamination
+TestGroup "1" -- "1..*" TestExamination
+LabNetwork "1" -- "1..*" TestExamination
+Requisition "0..1" -- "1..1" RepetitionPattern
+
+TestExamination "1" -- "1..*" TestResult
+TestResult "1" -- "1..*" Report
+
+Doctor "1" -- "0..*" TestResult
+Patient "1" -- "0..*" TestResult
+Doctor "1" -- "0..*" Report
+Patient "1" -- "0..*" Report
+
+TestExamination "1" -- "0..*" Appointment
+TestExamination "0..*" -- "0..*" Sample
+
+Patient "1" -- "0..*" Appointment
+Requisition "1" -- "0..*" Appointment
+
+Appointment "1" -- "1..*" Lab
+Appointment "1" -- "1..1" AppointmentConfirmation
+Appointment "0..1" -- "1..1" ChangeCancellationFee
+
+Lab "1" -- "1..*" BusinessHours
+Lab "1" -- "1..*" ChangeCancellationFee
+Lab "1" -- "0..*" TestExamination
+
+@enduml

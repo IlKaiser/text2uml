@@ -1,0 +1,40 @@
+@startuml
+class Designer{
+    String GameLayout, String HiddenTileLocation, String ActionTileLocations, Int NumberOfTurns, String DeckDefinition
+}
+class Board{
+    String Size
+}
+class Player{
+    Int TurnNumber
+}
+class PlayingPiece{
+    String Color
+}
+class Die{}
+class ConnectionPiece{}
+class Deck{
+    Int Capacity
+}
+class ActionCard{
+    String Instructions
+}
+abstract class Tile{
+    Boolean IsVisited, String RightSideConnection, String LeftSideConnection, String TopSideConnection, String BottomSideConnection
+}
+class RegularTile extends Tile{}
+class HiddenTile extends Tile{}
+class ActionTile extends Tile{
+    Int TurnsRemaining
+}
+
+Designer "1" -- "0..*" Board
+Player "1" -- "1" PlayingPiece
+Board "1" -- "0..*" Tile
+Deck "1" -- "0..*" ActionCard
+ActionTile "1" -- "0..*" ConnectionPiece
+RegularTile --|> Tile
+HiddenTile --|> Tile
+ActionTile --|> Tile
+
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class Person{ String firstName, String familyName, Date birthDate }
+class Center{ String name, String address }
+class Room{ Integer number, Integer maxCapacity }
+class Session{ Date date, Time startingHour }
+class GroupSession{ String type}
+class IndividualSession{}
+
+' 3. Extract Relations and Inheritance
+Person <|-- Trainer
+Session <|-- GroupSession
+Session <|-- IndividualSession
+
+' 4 & 5. Assign relations and Cardinality (using bi-directional arcs)
+
+' Center - Room relationship: Every center has one or more rooms. Each room belongs to a given center.
+Center "1..*" -- "1..1" Room
+
+' Person - Session relationship: Members participate in sessions. A person can be in many sessions, a session has many participants.
+Person "0..*" -- "1..*" Session
+
+' GroupSession - Trainer relationship: Each group session requires exactly one trainer. A trainer supervises multiple groups.
+GroupSession "1..1" -- "0..*" Trainer
+
+' Session - Room relationship: Sessions occur in rooms. At most one session can start in a given room (instance level).
+Session "0..*" -- "1..1" Room
+
+' Session - Center relationship: Sessions occur in centers. A session is associated with exactly one center.
+Session "0..*" -- "1..1" Center
+
+@enduml

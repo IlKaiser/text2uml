@@ -1,0 +1,24 @@
+@startuml
+
+class Game{ String Objective }
+class Player{ String Color }
+class Board{ String Layout }
+class Tile{ String Position, String Color }
+class Die{ int Value }
+class ActionCard{ String Instruction }
+class ConnectionPiece{}
+class Deck{ ActionCard[] Cards }
+class Designer{ }
+
+Game "1..1" -- "2..4" Player
+Game "1..1" -- "1..1" Board
+Game "1..1" -- "1..1" Die
+Game "1..1" -- "0..*" Tile
+Board "1..1" -- "1..*" Tile
+Tile "0..*" -- "0..*" Tile : connects
+Player "1..1" -- "0..*" ConnectionPiece
+Game "1..1" -- "1..1" Deck
+Deck "1..1" -- "0..32" ActionCard
+Designer "1..1" -- "1..1" Game
+
+@enduml

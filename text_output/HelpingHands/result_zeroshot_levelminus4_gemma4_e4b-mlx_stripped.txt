@@ -1,0 +1,87 @@
+@startuml
+' 1. Extract Classes and Attributes
+class H2S{
+}
+class Location{}
+class Resident{
+    String name
+    String streetAddress
+    String phoneNumber
+    String emailAddress
+}
+class Item{
+    String description
+    double dimensions
+    double weight
+    Category category
+}
+' Inheritance: SecondHandArticle and NonPerishableFood are specialized types of Item
+class SecondHandArticle {
+}
+class NonPerishableFood {
+}
+class ScheduledPickup{
+    String weekdayRequested
+    String pickupTime
+}
+class PickupRoute{}
+class PickupVehicle{
+    double storageSpace
+}
+class VolunteerDriver{
+    String availableDays
+}
+class H2SEmployee{}
+class DistributionCenter{}
+class FoodBank{}
+class Client{
+    String homeAddress
+}
+class Category{
+    String code
+}
+class RFIDDevice{}
+class Delivery{}
+
+' 2. Extract and Assign Relations/Cardinality (including inheritance)
+
+' Inheritance relationships
+Item <|-- SecondHandArticle
+Item <|-- NonPerishableFood
+
+' H2S operations
+H2S "1" -- "0..*" Location : operates >
+H2S "1" -- "0..*" PickupVehicle : owns >
+VolunteerDriver "0..*" -- "1" H2S : indicates availability on >
+
+' Scheduling and Collection
+Resident "1" -- "0..*" ScheduledPickup : schedules >
+ScheduledPickup "1" -- "1" H2S : uses website >
+ScheduledPickup "1..*" -- "0..*" Item : collects at street address >
+PickupRoute "1" -- "0..*" ScheduledPickup : handles >
+
+' Delivery and Logistics
+PickupRoute "1" -- "1" PickupVehicle : per day >
+PickupRoute "1" -- "1" VolunteerDriver : assigned to >
+VolunteerDriver "0..*" -- "1" DistributionCenter : drops off at >
+SecondHandArticle "0..*" -- "1" DistributionCenter : dropped at >
+NonPerishableFood "0..*" -- "1" FoodBank : dropped off at >
+
+' Handling and Examination
+H2SEmployee "0..*" -- "1" DistributionCenter : examines at >
+SecondHandArticle "0..*" -- "1" DistributionCenter : examined at >
+Client "0..*" -- "0..*" SecondHandArticle : interested in >
+Client "0..*" -- "1" Category : indicates need for >
+
+' Employee/Item interaction
+H2SEmployee "0..*" -- "0..*" Item : corrects description of >
+SecondHandArticle "1" -- "1" Category : assigned category by >
+H2SEmployee "0..*" -- "0..*" Client : calls about >
+H2SEmployee "1" -- "0..*" Delivery : arranges >
+
+' Final delivery chain
+Delivery "1" -- "1" Client : for client >
+Delivery "0..*" -- "1" SecondHandArticle : delivers >
+VolunteerDriver "0..*" -- "0..*" Delivery : performs >
+
+@enduml

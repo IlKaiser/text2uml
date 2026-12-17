@@ -1,0 +1,83 @@
+@startuml
+
+class SHAS {}
+class User {}
+class Owner {
+}
+class SmartHome {
+    String PhysicalAddress
+}
+class Room {
+    String Name
+}
+class SensorDevice {
+    String DeviceIdentifier
+    String Type
+}
+class ActuatorDevice {
+    String DeviceIdentifier
+    String Type
+}
+class SensorReading {
+    Double MeasuredValue
+    Date Timestamp
+}
+class ControlCommandDefinition {
+    String CommandName
+}
+class ControlCommandExecution {
+    Date Timestamp
+    String Status
+}
+class ActivityLog {}
+class Alert {
+    String Description
+}
+class AutomationRule {
+    String Name
+    Boolean IsActive
+}
+class Precondition {}
+class Action {}
+class RelationalTerm {
+    String ExpressionPart
+}
+class BooleanOperator {
+    String OperatorType
+}
+class TriggeredEvent {
+    Date Timestamp
+}
+
+User <|-- Owner
+SHAS "1" -- "0..*" User
+Owner "1" -- "0..*" SmartHome
+SmartHome "1" -- "1..*" Room
+Room "1" -- "0..*" SensorDevice
+Room "1" -- "0..*" ActuatorDevice
+SensorDevice "1" -- "0..*" SensorReading
+ActuatorDevice "1" -- "0..*" ControlCommandExecution
+ControlCommandDefinition "1" -- "0..*" ControlCommandExecution
+SHAS "1" -- "0..1" ActivityLog
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommandExecution
+SmartHome "1" -- "0..*" SensorReading
+SmartHome "1" -- "0..*" ControlCommandExecution
+SmartHome "1" -- "0..*" Alert
+Owner "1" -- "0..*" Alert
+Owner "1" -- "0..*" AutomationRule
+AutomationRule "1" -- "1" Precondition
+AutomationRule "1" -- "1" Action
+Precondition "1" -- "1..*" RelationalTerm
+Precondition "1" -- "0..*" BooleanOperator
+Action "1" -- "1..*" ControlCommandDefinition
+AutomationRule "0..*" -- "0..*" AutomationRule
+SHAS "1" -- "0..*" TriggeredEvent
+AutomationRule "1" -- "0..*" TriggeredEvent
+RelationalTerm "0..*" -- "0..1" Room
+RelationalTerm "0..*" -- "0..1" SensorDevice
+RelationalTerm "0..*" -- "0..1" ActuatorDevice
+RelationalTerm "0..*" -- "0..1" SensorReading
+RelationalTerm "0..*" -- "0..1" ControlCommandDefinition
+
+@enduml

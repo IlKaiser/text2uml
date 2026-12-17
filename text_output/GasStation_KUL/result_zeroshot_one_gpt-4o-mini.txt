@@ -1,0 +1,27 @@
+@startuml
+
+class OilCompany{ }
+class GasStation{ String Location }
+class Customer{ String Name, String Address, String Phone }
+class Payment{ }
+class RefuelCard{ }
+class Invoice{ Date IssueDate, Double TotalAmount }
+class Discount{ Double Percentage }
+class RefuelTurn{ Date TurnDate, Double Amount }
+class Pump{ String PumpID }
+class Reservoir{ Double CurrentLevel, Double ReorderLevel }
+class Report{ }
+class Dirt{ }
+
+OilCompany "1..*" -- "0..*" GasStation
+GasStation "1..*" -- "1..*" Pump
+Customer "0..*" -- "0..*" Payment
+Customer "0..*" -- "0..*" RefuelCard
+RefuelCard "1..1" -- "0..*" Invoice
+Invoice "0..*" -- "0..*" RefuelTurn
+Invoice "0..*" -- "0..*" Discount
+Pump "1..1" -- "1..1" Reservoir
+Pump "0..*" -- "0..1" Dirt
+GasStation "1..1" -- "0..1" Report
+
+@enduml

@@ -1,0 +1,54 @@
+@startuml
+
+class User {
+    String ID
+    String Name
+    String Email
+    Date DateOfBirth
+}
+class Account {
+    String AccountNumber
+    String Type
+}
+class Fuel {
+    String Type
+}
+class DailyPrice {
+    Date Date
+    Double PricePerLiter
+}
+class Permission {
+    String AllowanceType
+}
+class Problem {
+    String Type
+}
+class TreatmentPlan {
+    String StandardPlan
+}
+class ActualTreatment {}
+class MedicalAction {
+    String Description
+}
+class Page {
+    String PageName
+    Int NumberOfVisits
+}
+class Examination {}
+
+User "0..*" -- "1..1" Account
+Account "1..1" -- "0..*" Examination
+Account "1..1" -- "0..*" Permission
+Account "0..*" -- "1..1" Problem
+Account "1..1" -- "0..*" ActualTreatment
+Examination "0..*" -- "1..1" Fuel
+Permission "0..*" -- "1..1" Fuel
+Problem "1..1" -- "1..1" TreatmentPlan
+TreatmentPlan "1..1" -- "0..*" Fuel
+ActualTreatment "0..*" -- "1..1" TreatmentPlan
+ActualTreatment "0..*" -- "1..1" User
+ActualTreatment "1..1" -- "0..*" Examination
+ActualTreatment "1..1" -- "0..*" MedicalAction
+DailyPrice "0..*" -- "1..1" Fuel
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+class Person{ String ID, String phoneNumber, String keywords }
+class ResearchInstitution{ String institutionCode }
+class ScientificArticle{ String DOI, String title }
+class PeerReviewedPaper{ String citationCount }
+class TechnicalReport
+class Publisher{ String name }
+class Journal{ String name, Float impactFactor }
+
+' Inheritance (Is-a)
+ScientificArticle <|-- PeerReviewedPaper
+ScientificArticle <|-- TechnicalReport
+
+' Associations
+Person "1..1" -- "0..*" ResearchInstitution : works for
+Person "0..*" -- "0..*" ScientificArticle : author of
+Person "0..*" -- "0..*" PeerReviewedPaper : reviewer of
+TechnicalReport "1..1" -- "0..*" ResearchInstitution : published by
+
+Publisher "1..1" -- "0..*" Journal : publishes
+ResearchInstitution "0..*" -- "0..*" Journal : subscribes to
+PeerReviewedPaper "1..1" -- "0..*" Journal : published in
+
+@enduml

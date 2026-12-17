@@ -1,0 +1,110 @@
+@startuml
+class ProjectManager{
+    String RoleDescription
+}
+class SoftwareCompany{
+    String Location
+}
+class HomeTec{
+    String Domain
+    String Location
+}
+class Project{}
+class Prototype{}
+class TargetPlatform{}
+class Environment{}
+class EssentialFunctionality{}
+class ExamTask{}
+class Specification{}
+class E_Home_2020{}
+class PrivateHome{}
+class SensorController{}
+class Apartment{
+    String Address
+    String EmailAddress
+}
+class Inhabitant{
+    String Username
+    String Password
+}
+class AdministrativeRight{}
+class E_Monitor{}
+class Threshold{}
+class AlertMessage{}
+class Sensor{
+    String VendorId
+    String Description
+    MeasuredValue LastValue
+}
+class TemperatureSensor {
+    Double MinValueRange
+    Double MaxValueRange
+}
+class PowerSensor{}
+class Unit{
+    Enum Value {CELSIUS, WATT}
+}
+class Room{
+    String Description
+}
+class MeasuredValue{
+    Date Timestamp
+    Double Value
+}
+class PowerSocket{}
+class Appliance{}
+
+' Relationships (Inheritance)
+TemperatureSensor --|> Sensor
+PowerSensor --|> Sensor
+
+' Associations
+ProjectManager "1" -- "1" SoftwareCompany
+SoftwareCompany "1" -- "1" HomeTec
+ProjectManager "1" -- "1" E_Home_2020
+ProjectManager "1" -- "5" ExamTask
+ExamTask "5" -- "1" Specification
+
+Project "1" -- "1" Prototype
+Prototype "1" -- "1" TargetPlatform
+Prototype "1" -- "1" Environment
+Prototype "1" -- "1" EssentialFunctionality
+
+E_Home_2020 "1" -- "0..*" PrivateHome
+HomeTec "1" -- "0..*" Sensor
+HomeTec "1" -- "0..*" TemperatureSensor
+HomeTec "1" -- "0..*" PowerSensor
+
+E_Home_2020 "1" -- "2..*" Sensor
+E_Home_2020 "1" -- "1" SensorController
+
+Sensor "2..*" -- "1" SensorController
+Apartment "1" -- "1" SensorController
+SensorController "1" -- "1..*" Inhabitant
+Apartment "1" -- "1..*" Inhabitant
+Inhabitant "0..*" -- "1" SensorController
+Inhabitant "0..*" -- "0..*" Sensor
+Inhabitant "0..*" -- "0..*" Threshold
+
+Threshold "0..*" -- "1" Sensor
+E_Monitor "1" -- "1" E_Home_2020
+E_Monitor "1" -- "0..*" Threshold
+E_Monitor "1" -- "0..*" AlertMessage
+AlertMessage "0..*" -- "1" E_Home_2020
+Apartment "1" -- "0..*" AlertMessage
+
+Inhabitant "0..*" -- "0..1" AdministrativeRight
+AdministrativeRight "0..*" -- "0..*" Sensor
+
+Sensor "0..*" -- "1" Unit
+Apartment "1" -- "2..*" Room
+Room "1" -- "0..*" Sensor
+
+Sensor "1" -- "0..*" MeasuredValue
+E_Home_2020 "1" -- "0..*" MeasuredValue
+Sensor "1" -- "0..1" MeasuredValue
+
+PowerSensor "1" -- "1" PowerSocket
+PowerSensor "1" -- "1" Appliance
+
+@enduml

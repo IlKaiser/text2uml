@@ -1,0 +1,25 @@
+@startuml
+class Designer{ BoardLayout, HiddenTileLocation, StartingPositions, ActionCardDeckSize }
+class Game{ Objective }
+class Player{ PlayerID }
+class PlayingPiece{ Color }
+class Board{ HoldsTiles, ConnectionPieces }
+class Tile{ Color, ConnectableRight, ConnectableLeft, ConnectableTop, ConnectableBottom }
+class ActionTile{ TurnsRemaining }
+class ConnectionPiece{ SpareCount }
+class Deck{ CardCapacity }
+class ActionCard{ Instructions }
+class Die{ Value }
+
+ActionTile --|> Tile: inherits
+
+Designer "1" -- "1" Game
+Player "2..4" -- "1" Game
+Player "1" -- "1" PlayingPiece
+Board "1" -- "1..*" Tile
+Board "1" -- "0..*" ActionTile
+ConnectionPiece "1" -- "2" Tile
+Deck "1" -- "1..32" ActionCard
+Player "1" -- "1" Die
+
+@enduml

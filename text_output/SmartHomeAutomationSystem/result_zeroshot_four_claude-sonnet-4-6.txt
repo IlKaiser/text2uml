@@ -1,0 +1,49 @@
+@startuml
+
+class SHAS { String name, Boolean isOperational }
+class User { String username }
+class Owner { String username }
+class SmartHome { String physicalAddress }
+class Room { String name }
+class SensorDevice { String deviceIdentifier, String type, Boolean isActive }
+class ActuatorDevice { String deviceIdentifier, String type, Boolean isActive }
+class TemperatureSensor { String deviceIdentifier, String type, Boolean isActive }
+class MovementSensor { String deviceIdentifier, String type, Boolean isActive }
+class LightController { String deviceIdentifier, String type, Boolean isActive }
+class LockController { String deviceIdentifier, String type, Boolean isActive }
+class SensorReading { Float measuredValue, Date timestamp }
+class ControlCommand { String name, Date timestamp, String status }
+class ActivityLog { Date createdAt }
+class Alert { String description }
+class AutomationRule { Boolean isActive }
+class BooleanExpression { String expressionText }
+class RelationalTerm { String termText }
+class RuleTriggerEvent { Date timestamp }
+
+User <|-- Owner
+SensorDevice <|-- TemperatureSensor
+SensorDevice <|-- MovementSensor
+ActuatorDevice <|-- LightController
+ActuatorDevice <|-- LockController
+
+SHAS "1..1" -- "0..*" User
+SHAS "1..1" -- "0..*" SmartHome
+SHAS "1..1" -- "1..1" ActivityLog
+SmartHome "1..1" -- "1..*" Room
+Room "1..1" -- "0..*" SensorDevice
+Room "1..1" -- "0..*" ActuatorDevice
+SensorDevice "1..1" -- "0..*" SensorReading
+ActuatorDevice "1..1" -- "0..*" ControlCommand
+ActivityLog "1..1" -- "0..*" SensorReading
+ActivityLog "1..1" -- "0..*" ControlCommand
+SmartHome "1..1" -- "0..*" Alert
+SmartHome "1..1" -- "0..*" AutomationRule
+Owner "1..1" -- "0..*" Alert
+Owner "1..1" -- "0..*" AutomationRule
+AutomationRule "1..1" -- "1..1" BooleanExpression
+AutomationRule "1..1" -- "1..*" ControlCommand
+BooleanExpression "1..1" -- "1..*" RelationalTerm
+AutomationRule "0..*" -- "0..*" AutomationRule
+AutomationRule "1..1" -- "0..*" RuleTriggerEvent
+
+@enduml

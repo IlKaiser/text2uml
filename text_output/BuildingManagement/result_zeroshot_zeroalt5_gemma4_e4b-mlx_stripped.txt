@@ -1,0 +1,44 @@
+@startuml
+class WebPortal{ String versionNumber, String URL }
+class Catalog{}
+class Building{ String uniqueID, String name, String energyClass, String address, Integer yearOfConstruction }
+class AdditionalEntry{ String name, Boolean publicRelease }
+class TextualEntry{ String textualInformation }
+class NumericEntry{ Float floatingPointNumber, String unit }
+class Image{ String fileName }
+class Visitor{}
+class User{ String uniqueUserName, String emailAddress, String password, Boolean activatedStatus }
+class Administrator{ String IDCardNumber }
+class Comment{}
+class ConfirmationLink{}
+
+' Inheritance (Generalization)
+User <|-- Administrator
+
+' Relationships
+WebPortal "1..1" -- "1..1" Catalog
+Catalog "1..1" -- "0..*" Building
+WebPortal "1..1" -- "0..*" Visitor
+Visitor "1..1" -- "0..1" User
+WebPortal "1..1" -- "0..*" User
+
+' Ownership and Entries
+User "1..1" -- "0..*" Building
+Building "1..1" -- "0..*" AdditionalEntry
+AdditionalEntry <|-- TextualEntry
+AdditionalEntry <|-- NumericEntry
+
+' Visibility/Audience
+AdditionalEntry "0..*" -- "0..*" Visitor
+
+' Media and Comments
+Building "1..1" -- "1..*" Image
+User "1..1" -- "0..*" Comment
+Building "1..1" -- "0..*" Comment
+Administrator "1..1" -- "0..*" Comment
+
+' Registration/Access
+WebPortal "1..1" -- "0..*" ConfirmationLink
+Visitor "0..*" -- "0..*" Building
+
+@enduml

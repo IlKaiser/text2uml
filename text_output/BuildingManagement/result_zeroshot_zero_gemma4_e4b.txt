@@ -1,0 +1,28 @@
+@startuml
+class WebPortal{ String versionNumber, String urlAddress }
+class Building{ String uniqueId, String name, String energyClass, String address, Integer yearOfConstruction }
+class Entry{ String name, Boolean isPubliclyReleased }
+class TextEntry{ String textContent }
+class NumberEntry{ Float value, String unit }
+class Image{ String fileName, Boolean isProfilePhoto }
+class User{ String username, String emailAddress, String password }
+class Administrator{ String idCardNumber }
+class Comment{ String text }
+
+WebPortal "1" -- "0..*" Building: offers
+User "0..*" -- "1" Building: owns
+WebPortal "1" -- "0..*" User: registers
+Building "1" -- "0..*" Image: holds
+User "1" -- "0..*" Entry: adds
+Administrator "1" -- "0..*" Comment: deletes
+Administrator "1" -- "0..*" User: manages
+
+Entry <|-- TextEntry
+Entry <|-- NumberEntry
+Administrator <|-- User
+
+Building "1" -- "0..*" Entry: viewed (public)
+User "1" -- "0..*" Comment: writes
+Building "1" -- "0..*" Comment: receives
+
+@enduml

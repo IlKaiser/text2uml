@@ -1,0 +1,68 @@
+@startuml
+
+class User {
+    String username
+    String password
+}
+
+class Admin {
+}
+
+class Player {
+    int lives
+}
+
+class Game {
+    String name
+    boolean published
+    int numberOfBlocks
+    float minSpeed
+    float speedIncreaseFactor
+    float maxPaddleLength
+    float minPaddleLength
+}
+
+class Level {
+    int levelNumber
+    boolean isRandom
+}
+
+class Block {
+    String color
+    int points
+}
+
+class GridPosition {
+    int x
+    int y
+}
+
+class HallOfFame {
+}
+
+class HallOfFameEntry {
+    int totalScore
+}
+
+class GameSession {
+    int currentScore
+    int currentLives
+    boolean paused
+    boolean finished
+}
+
+User "1..1" -- "0..1" Admin
+User "1..1" -- "1..1" Player
+Admin "1..1" -- "0..*" Game
+Game "1..1" -- "1..1" HallOfFame
+Game "1..*" -- "1..1" Admin
+Game "1..1" -- "1..99" Level
+Game "1..1" -- "1..*" Block
+Level "1..1" -- "0..*" GridPosition
+GridPosition "0..*" -- "1..1" Block
+HallOfFame "1..1" -- "0..*" HallOfFameEntry
+HallOfFameEntry "0..*" -- "1..1" Player
+Player "1..1" -- "0..*" GameSession
+Game "1..1" -- "0..*" GameSession
+
+@enduml

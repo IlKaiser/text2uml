@@ -1,0 +1,22 @@
+```plantuml
+@startuml
+
+class University{ }
+class Faculty{ String Name }
+class Institute{ String Name, String Address }
+class Employee{ String SocialSecurityNumber, String Name, String EmailAddress }
+class ResearchAssistant{ String FieldOfResearch, int HoursWorked }
+class Project{ String Name, Date StartDate, Date EndDate }
+class Course{ String ID, String Name, int WeeklyDuration }
+
+University "1..1" -- "1..*" Faculty
+Faculty "1..1" -- "1..*" Institute
+Faculty "1..1" -- "1..1" Employee : Dean
+Employee "0..*" -- "0..*" ResearchAssistant
+ResearchAssistant "1..*" -- "0..*" Institute
+ResearchAssistant "0..*" -- "0..*" Project
+ResearchAssistant <|-- Employee : Lecturer
+Course "0..*" -- "0..*" ResearchAssistant
+
+@enduml
+```

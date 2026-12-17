@@ -1,0 +1,29 @@
+@startuml
+class User{ String ID, String Name, String Email, Date DateOfBirth }
+class Account{ String accountNumber }
+class BusinessAccount{ }
+class PersonalAccount{ }
+class Company{ String companyName }
+class Page{ String pageName }
+class AdPage{ String bounceRate, String clickThroughRate, String conversionRate }
+
+' Inheritance
+Account <|-- BusinessAccount
+Account <|-- PersonalAccount
+Page <|-- AdPage
+
+' Relations
+User "1..1" -- "1..1" Account : has account >
+BusinessAccount "1..1" -- "1..1" Company : supports >
+PersonalAccount "*" -- "*" PersonalAccount : sends/receives friend request >
+
+' Page Administration and Ownership
+Account "1..1" -- "0..*" Page : administers >
+
+' AdPage Creation (User creates a business profile -> ad page)
+User "1..*" -- "0..*" AdPage : creates >
+
+' Personal Account Privileges on Pages
+PersonalAccount "1..*" -- "0..*" Page : applies privileges to >
+
+@enduml

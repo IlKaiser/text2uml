@@ -1,0 +1,15 @@
+@startuml
+class Contract{ String deliveryConditions, String legalAspects }
+class Acquisition{ String chosenModel, String negotiatedPrice, String options, String customizations, Date deliveryDate }
+class Aircraft{ String modelNumber }
+class AirlineCompany{ }
+class Employee{ }
+
+Contract "1..*" -- "1..1" Acquisition
+Contract "1..1" -- "0..*" AirlineCompany
+Acquisition "1..1" -- "1..1" Aircraft
+Employee "0..*" -- "1..*" Contract
+
+' Modeling the Mother/Daughter relationship as a specific association type
+AirlineCompany "*" -- "1" AirlineCompany : has_daughter
+@enduml

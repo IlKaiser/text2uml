@@ -1,0 +1,26 @@
+@startuml
+class University{ String Name }
+class Department{ String Name }
+class ResearchGroup{ String GroupID, String Name }
+class Researcher{ String ID, String Name }
+class Project{ String ProjectID, String Title }
+class WorkPackage{ String WPID, String Title }
+class ServiceDelivery{ String DeliveryID }
+class Assignment{ String AssignmentID }
+class TeamMember{ String Role}
+class Record{ String RecordID }
+
+University "1" -- "0..*" Department
+Department "1" -- "0..*" ResearchGroup
+ResearchGroup "1" -- "1" Researcher
+Project "1" -- "1..*" WorkPackage
+WorkPackage "1" -- "1" ResearchGroup
+Researcher "1" -- "0..*" Assignment
+Assignment "1..*" -- "1" WorkPackage
+Researcher "0..*" -- "0..*" TeamMember
+TeamMember "1..*" -- "1" WorkPackage
+ServiceDelivery "1" -- "0..*" ResearchGroup
+ServiceDelivery "0..*" -- "0..*" ResearchGroup
+Record "1" -- "1..*" ServiceDelivery
+
+@enduml

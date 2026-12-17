@@ -1,0 +1,64 @@
+@startuml
+
+class Conan {
+    String Name
+}
+
+class CardHolder {
+    String FirstName
+    String LastName
+    Date BirthDate
+}
+
+class Center {
+    String Name
+    String Address
+    Room[] Rooms
+}
+
+class Room {
+    String Number
+    Double Capacity
+}
+
+class Session {
+    Date Date
+    String StartHour
+    String Type
+    Person Participant
+    Trainer Supervisor
+}
+
+class Invoice {
+    Int Number
+    Double Discount
+    String Status
+    InvoiceLine[] InvoiceLines
+}
+
+class InvoiceLine {
+    Int Number
+    Session Session
+}
+
+class RefuelTurn {
+    Int RefuelTurnNumber
+}
+
+class Pump {
+    String Type
+    Boolean InUse
+    Double RefillThreshold
+    Boolean Blocked
+}
+
+Center "1" -- "0..*" Room
+Room "1" -- "0..*" Center
+
+Session "1" -- "0..*" Participant
+Session "1" -- "0..1" Supervisor
+Invoice "1" -- "0..*" InvoiceLine
+InvoiceLine "1" -- "0..1" RefuelTurn
+Pump "1" -- "0..*" RefuelTurn
+
+@enduml

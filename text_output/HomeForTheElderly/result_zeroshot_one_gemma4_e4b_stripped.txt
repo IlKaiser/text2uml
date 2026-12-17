@@ -1,0 +1,74 @@
+@startuml
+class Home{
+}
+class Department{
+}
+class Room{
+}
+class Bed{
+}
+class Category{
+    String price
+}
+class Inhabitant{
+}
+class StayType{
+    String code
+}
+class Registration{
+    Date registrationDate
+    String basicIdentificationData
+}
+class Assessment{
+    String helpLevel
+}
+class Activity{
+    String name
+}
+class WaitingList{
+    Integer position
+}
+class Proposal{
+    String status
+}
+class Stay{
+    Date startDate
+    Date endDate
+}
+class Invoice{
+    Date billingPeriod
+    Float outstandingAmount
+    String status
+}
+class Payment{
+    Float amountPaid
+    Date dateReceived
+}
+class CreditNote{
+    Float amount
+}
+
+Home "1" -- "1..*" Department
+Department "1" -- "1..*" Room
+Room "1" -- "1..*" Bed
+Bed "1" -- "1" Category
+
+Inhabitant "1" -- "0..*" Stay : lives in >
+Stay "1" -- "1" Bed : uses >
+
+Inhabitant "1" -- "1" Registration
+Registration "1" -- "1" Assessment
+Assessment "1" -- "1" StayType
+
+Inhabitant "1" -- "0..*" WaitingList
+WaitingList "1" -- "0..*" Proposal
+Proposal "1" -- "1" Bed : for >
+
+Stay "1" -- "1..*" Invoice
+Invoice "1" -- "0..*" Payment
+Invoice "0..*" -- "0..*" CreditNote
+
+' Association between StayType and Category (as they are treated as the same)
+StayType "*" -- "1" Category : defines type >
+
+@enduml

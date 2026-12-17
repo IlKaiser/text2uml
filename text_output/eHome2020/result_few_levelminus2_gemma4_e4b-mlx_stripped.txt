@@ -1,0 +1,51 @@
+@startuml
+abstract class Sensor {
+    String vendor_id
+    String description
+    Enum unit {CELSIUS, WATT}
+    Double threshold
+    Float last_value
+}
+class TemperatureSensor extends Sensor {
+    Double min
+    Double max
+}
+class PowerSensor extends Sensor {
+    String total_power_consumption
+    String plug_and_play_power_socket_appliance
+}
+class Apartment {
+    String address
+    String email_address
+}
+class Room {
+    String description
+}
+class Inhabitant {
+    String username
+    String password
+    Boolean administrative_rights
+}
+class Value {
+    Date timestamp
+    Float value
+}
+class E_Monitor {
+    String external_system
+}
+class E_Home_2020 {
+    String prototype
+    String goal_essential_functionality
+    String target_platform
+    String environment
+}
+
+Sensor "1" -- "0..*" Value
+Sensor "1" -- "1" Room
+SensorController "1" -- "0..*" Apartment
+Apartment "1" -- "2..*" Room
+Apartment "1" -- "0..*" Inhabitant
+Inhabitant "0..*" -- "0..*" Sensor
+E_Monitor "0..*" -- "1" E_Home_2020
+
+@enduml

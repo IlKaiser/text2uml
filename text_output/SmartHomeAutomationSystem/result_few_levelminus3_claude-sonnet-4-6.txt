@@ -1,0 +1,84 @@
+@startuml
+
+class SHAS {
+    String InfrastructureMap
+    String ActivityLog
+}
+class User {
+    String Name
+}
+class Owner {
+    String Name
+}
+class SmartHome {
+    String PhysicalAddress
+}
+class Room {
+    String Name
+}
+class SensorDevice {
+    String DeviceIdentifier
+    String Type
+    Boolean Activated
+}
+class ActuatorDevice {
+    String DeviceIdentifier
+    String Type
+    Boolean Activated
+}
+class SensorReading {
+    Double MeasuredValue
+    Date Timestamp
+}
+class ControlCommand {
+    String Type
+    Date Timestamp
+    String Status
+}
+class Alert {
+    String Description
+}
+class AutomationRule {
+    String Precondition
+    String Action
+    Date TriggeredTimestamp
+    Boolean Active
+}
+class Precondition {
+    String BooleanExpression
+    String BooleanOperator
+}
+class RelationalTerm {
+    String Description
+}
+class Action {
+    String Sequence
+}
+class RuleHierarchy {
+    String DependencyType
+}
+
+Owner --|> User
+
+Owner "1..*" -- "0..*" SmartHome
+SmartHome "1..1" -- "1..*" Room
+Room "1..1" -- "0..*" SensorDevice
+Room "1..1" -- "0..*" ActuatorDevice
+SensorDevice "1..1" -- "0..*" SensorReading
+ControlCommand "0..*" -- "1..1" ActuatorDevice
+SHAS "1..1" -- "0..*" SensorReading
+SHAS "1..1" -- "0..*" ControlCommand
+Owner "1..1" -- "0..*" Alert
+Alert "1..1" -- "1..1" AutomationRule
+AutomationRule "1..1" -- "1..1" Precondition
+AutomationRule "1..1" -- "1..1" Action
+Action "1..1" -- "1..*" ControlCommand
+Precondition "1..1" -- "1..*" RelationalTerm
+RelationalTerm "0..*" -- "0..1" Room
+RelationalTerm "0..*" -- "0..1" SensorDevice
+RelationalTerm "0..*" -- "0..1" ActuatorDevice
+RelationalTerm "0..*" -- "0..1" SensorReading
+RelationalTerm "0..*" -- "0..1" ControlCommand
+AutomationRule "0..*" -- "0..*" RuleHierarchy
+
+@enduml

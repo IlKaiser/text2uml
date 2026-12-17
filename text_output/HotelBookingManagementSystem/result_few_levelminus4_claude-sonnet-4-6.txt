@@ -1,0 +1,80 @@
+@startuml
+
+class HBMS {}
+class Traveller {
+    String Name
+    Double ReliabilityRating
+}
+class BillingInformation {
+    String CompanyName
+    String Address
+}
+class TravelPreferences {
+    Boolean BreakfastIncluded
+    Boolean FreeWifi
+    Boolean FrontDesk24_7
+}
+class Search {
+    String City
+    Date DateOfArrival
+    Date DateOfDeparture
+    Int NumberOfRooms
+    Int MinimumHotelRating
+    Double Budget
+}
+class RoomType {
+    String Type
+}
+class Offer {}
+class Booking {
+    String BookingIdentifier
+    Date CancellationDeadline
+}
+class PreliminaryBooking {}
+class SpecialOffer {
+    Double Price
+    String CityArea
+    Int HotelRating
+    String KeyPreferences
+}
+class Payment {
+    String Type
+}
+class CreditCardInformation {}
+class Confirmation {}
+class Hotel {
+    String Address
+    String City
+}
+class HotelChain {
+    String Name
+}
+class Room {
+    Date Period
+    Boolean FullyBooked
+}
+
+Traveller "0..*" -- "1..1" HBMS
+Traveller "1..1" -- "0..*" BillingInformation
+Traveller "1..1" -- "1..1" TravelPreferences
+Traveller "1..1" -- "0..*" Search
+Search "0..*" -- "0..*" RoomType
+Room "1..1" -- "1..1" RoomType
+Search "0..*" -- "0..*" Offer
+Hotel "1..1" -- "0..*" Offer
+Traveller "1..1" -- "0..*" PreliminaryBooking
+Traveller "1..1" -- "0..*" Booking
+HBMS "1..1" -- "0..*" PreliminaryBooking
+PreliminaryBooking "0..1" -- "0..1" SpecialOffer
+HBMS "1..1" -- "0..*" SpecialOffer
+Hotel "1..1" -- "0..*" SpecialOffer
+Booking "1..1" -- "1..1" CreditCardInformation
+Booking "1..1" -- "1..1" Payment
+Booking "1..1" -- "1..1" Confirmation
+Booking "1..1" -- "1..1" PreliminaryBooking
+HBMS "1..1" -- "0..*" Booking
+Hotel "1..1" -- "0..*" Room
+Hotel "0..*" -- "1..1" HotelChain
+Hotel "1..1" -- "0..*" Confirmation
+
+@enduml

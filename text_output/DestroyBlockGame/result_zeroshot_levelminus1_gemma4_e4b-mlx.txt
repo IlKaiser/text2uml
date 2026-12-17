@@ -1,0 +1,36 @@
+@startuml
+skinparam handwritten true
+
+class User{ username, password }
+class Player{ lives, totalScore, highScore}
+class Admin{ /* Inherits from User */ }
+class Game{ name, minballspeedx, minballspeedy, speedIncreaseFactor, ballspeedincreasefactor, maxpaddlelength, minpaddlelength, currentlevel, nrblocksperlevel, published, saved, paused/resumed }
+class HallOfFame{ halloffameentry, mostrecententry, highScore}
+class Block{ color, points, gridhorizontalposition, gridverticalposition }
+class Level{ number, startingArrangement, israndom, blocksCount}
+class Ball{ speed, balldirectionx, balldirectiony, currentballx, currentbally}
+class Paddle{ currentpaddlelength, currentpaddlex, currentpaddley}
+class PlayArea{ top, bottom, sideWalls, center}
+class PlayedGame{ /* Saved state */ }
+class PlayedBall{ /* Saved state */ }
+class PlayedPaddle{ /* Saved state */ }
+class PlayedBlockAssignment{ /* Saved state */ }
+
+User <|-- Player
+User <|-- Admin
+
+Admin "1" -- "0..*" Game : designs/publishes
+Game "1" -- "1" HallOfFame
+Game "1" -- "1..*" Level
+Game "1" -- "1" Ball
+Game "1" -- "1" Paddle
+Game "1" -- "1" PlayArea
+
+Level "1" -- "1..*" Block : contains
+
+Player "0..*" -- "1..*" PlayedGame : plays
+PlayedGame "1" -- "1" PlayedBall
+PlayedGame "1" -- "1" PlayedPaddle
+PlayedGame "1" -- "1" PlayedBlockAssignment
+
+@enduml

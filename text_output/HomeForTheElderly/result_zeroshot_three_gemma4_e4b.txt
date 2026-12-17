@@ -1,0 +1,59 @@
+```plantuml
+@startuml
+class Department{
+}
+class Room{
+}
+class Bed{
+}
+class Category{
+  String Price
+}
+class RestHome{
+}
+class RestNursingHome{
+}
+class ServiceFlat{
+}
+class Person{
+  String IdentificationData
+}
+class Stay{
+  Date StartDate
+  Date EndDate
+}
+class WaitingList{
+  Date RegistrationDate
+  Integer Position
+}
+class Invoice{
+  Date IssueDate
+  Currency OutstandingAmount
+  Status
+}
+class CreditNote{
+  Currency Amount
+}
+
+Department <|-- Room
+Room <|-- Bed
+Category <|-- RestHome
+Category <|-- RestNursingHome
+Category <|-- ServiceFlat
+
+' Relations
+Department "1" -- "1..*" Room
+Room "1" -- "1..*" Bed
+Bed "1" -- "1" Category
+
+Person "1" -- "0..*" Stay
+Stay "1" -- "1" Bed
+
+Person "1" -- "0..*" WaitingList
+WaitingList "1" -- "1" Category
+
+Person "1" -- "0..*" Invoice
+Invoice "0..1" -- "0..1" CreditNote
+
+@enduml
+```

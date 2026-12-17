@@ -1,0 +1,31 @@
+@startuml
+class Game{ ID }
+class Player{ ID }
+class Deck{ ID }
+class Card{ ID, suit }
+class Suit{}
+class ComparisonResult{}
+class ScoringTable{ ID }
+class Round{ ID, pointValue, jackRoundPossible, soloRoundPossible, bothPossible}
+class JackRound{ ID}
+class SoloRound{ ID, soloType, hasSoloPlayer}
+class MandatorySoloRound{ ID}
+class SoloType{}
+
+Game "1..4" -- "1" Player
+Game "1" -- "1" Deck
+Game "1" -- "1" ScoringTable
+Deck "1" -- "0..48" Card
+Card "1" -- "1" Suit
+Game "1" -- "1" ComparisonResult
+ScoringTable "1" -- "0..*" Round
+Round "1..*" -- "1" Player
+Game "0..1" -- "0..1" JackRound
+Game "0..1" -- "0..1" SoloRound
+SoloRound "0..1" -- "0..1" MandatorySoloRound
+Game "1" -- "1" SoloType
+Game "1" -- "1" Player
+
+MandatorySoloRound --|> SoloRound
+
+@enduml

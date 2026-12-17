@@ -1,0 +1,34 @@
+@startuml
+class User{ String username, String password }
+class Player{ Int lives, Int totalScore, Int highScore }
+class Admin{}
+class Game{ String name, Float minballspeedx, Float minballspeedy, Float speedIncreaseFactor, Float ballspeedincreasefactor, Float maxpaddlelength, Float minpaddlelength, Int currentlevel, Int nrblocksperlevel, Boolean published, Boolean saved, Boolean paused_resumed }
+class HallOfFame{ String halloffameentry, String mostrecententry, Int highScore }
+class Block{ String color, Int points, Int gridhorizontalposition, Int gridverticalposition }
+class Level{ Int number, String startingArrangement, Boolean israndom, Int blocksCount }
+class Ball{ Float speed, Float balldirectionx, Float balldirectiony, Float currentballx, Float currentbally }
+class Paddle{ Float currentpaddlelength, Float currentpaddlex, Float currentpaddley }
+class PlayArea{}
+class PlayedGame{}
+class PlayedBall{}
+class PlayedPaddle{}
+class PlayedBlockAssignment{}
+
+Admin "1" -- "0..*" Game
+User "1" -- "0..*" Player
+Player "1" -- "0..*" PlayedGame
+Game "1" -- "1" HallOfFame
+Game "1" -- "0..*" Block
+Game "1" -- "1..*" Level
+Game "1" -- "0..*" PlayedGame
+
+Block "1" -- "0..*" Level
+Ball "1" -- "0..*" Game
+Paddle "1" -- "0..*" Game
+PlayArea "1" -- "0..*" Game
+
+Game "1" -- "0..*" PlayedBall
+Game "1" -- "0..*" PlayedPaddle
+Game "1" -- "0..*" PlayedBlockAssignment
+
+@enduml

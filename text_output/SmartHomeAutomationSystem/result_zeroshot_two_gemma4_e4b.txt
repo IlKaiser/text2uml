@@ -1,0 +1,69 @@
+@startuml
+abstract class Device{
+  String deviceIdentifier
+}
+
+class SensorDevice {
+  // Specific sensor types are implied but no unique attributes given
+}
+
+class ActuatorDevice {
+  // Controller functionality
+}
+
+class SmartHome{
+  String physicalAddress
+}
+
+class Room{
+  String name
+}
+
+class SensorReading{
+  Double measuredValue
+  Date timestamp
+}
+
+class ControlCommand{
+  Date timestamp
+  String status
+}
+
+class ActivityLog{
+  // Records all readings and commands for the home
+}
+
+class AutomationRule{
+  String ruleId
+  Boolean isActive
+}
+
+class Precondition{
+  // Boolean expression structure
+}
+
+class Action{
+  // Sequence of control commands
+}
+
+SmartHome "1" -- "1..*" Room: contains
+Room "1" -- "0..*" Device: contains
+
+Device <|-- SensorDevice
+Device <|-- ActuatorDevice
+
+SensorDevice "1" -- "0..*" SensorReading: generates readings
+ActuatorDevice "1" -- "0..*" ControlCommand: receives commands
+
+SmartHome "1" -- "1" ActivityLog: records for
+
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+
+AutomationRule "0..*" -- "1" Precondition: has
+AutomationRule "0..*" -- "1" Action: performs
+
+' Rules can depend on or conflict with other rules (self-reference)
+AutomationRule "*" -- "*" AutomationRule: depends/conflicts
+
+@enduml

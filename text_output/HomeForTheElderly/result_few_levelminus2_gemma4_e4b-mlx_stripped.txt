@@ -1,0 +1,32 @@
+@startuml
+class Home{ String Name }
+class Department{ String Name }
+class Room{ Int Number }
+class Bed{}
+class Category{ Double Price, String Type}
+class Inhabitant{ String IdentificationDatum, Date RegistrationDate, Boolean Ability, List<String> Needs, Date IntakeDate}
+class Stay{ String Type, String Status, Double Discount}
+class WaitingList{ Int Position, Date RegistrationDate}
+class Proposal{ Boolean Accepted, Boolean Refused, Boolean Invalidated, String RequestedType}
+class Assessment{ String ResultingStayType, Boolean ValidatesRequestedType}
+class Invoice{ Double OutstandingAmount, Double AmountPaid, Double RemainingAmount, String Status}
+class Payment{ Date EventDate}
+class CreditNote{}
+class Representative{}
+
+Home "1" -- "0..*" Department
+Department "1" -- "0..*" Room
+Room "1" -- "0..*" Bed
+Bed "1" -- "1" Category
+Inhabitant "1" -- "0..*" Stay
+Stay "1" -- "1" Bed
+WaitingList "1" -- "0..*" Inhabitant
+Inhabitant "1" -- "0..*" Proposal
+Proposal "1" -- "1" WaitingList
+Assessment "1" -- "0..*" Stay
+Stay "1" -- "0..*" Invoice
+Invoice "1" -- "0..*" Payment
+Payment "1" -- "0..*" Invoice
+Inhabitant "1" -- "0..1" Representative
+
+@enduml

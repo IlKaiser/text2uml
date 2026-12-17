@@ -1,0 +1,35 @@
+@startuml
+' Step 1 & 2: Define Classes and Attributes
+class Car{ String model, String type }
+class Sobercar {
+}
+class Othercar {
+}
+class CarOwner{ String name }
+class Customer{ int number, String name }
+class TaxiService{ datetime pickup_dropoff, String location_pickup, String location_dropoff, float duration, int distance, float fee }
+class Ridehailing {
+int passengers_max6, String requesttype, Customer* lead_customer
+}
+class Ridesharing {
+int passengers_max10, list<String> customer_names, float negotiated_fee
+}
+class SoberApp{ String requested_cab, int estimated_wait_time, boolean arrival_notification }
+class ImageRecognitionSystem{ String deep_learning_model, boolean wave_gesture_request }
+class Accident{ datetime date, String location, int damage_amount }
+
+' Step 3 & 4: Define Inheritance (Generalization)
+Car <|-- Sobercar
+Car <|-- Othercar
+TaxiService <|-- Ridehailing
+TaxiService <|-- Ridesharing
+
+' Step 5: Define Relations and Cardinality
+Sober "1" -- "0..*" Sobercar
+CarOwner "1" -- "0..*" Car
+Customer "1" -- "0..*" TaxiService
+Customer "1" -- "0..*" Ridehailing
+Sober "1" -- "0..*" Ridesharing
+Car "1" -- "0..*" Accident
+
+@enduml

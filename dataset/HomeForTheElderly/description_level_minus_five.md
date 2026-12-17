@@ -1,0 +1,44 @@
+## Classes
+- Home: elderly
+- Department
+- Room
+- Bed
+- Category: price; types RH (rest home), RNH (rest & nursing home), SF (service flat)
+- Person: basic identification data, registration date, abilities/needs (eating, dressing, personal care)
+- Inhabitant
+- Registration
+- Question
+- Stay: suspended/ended, date of intake, discount(SF)
+- WaitingList: position by registration date
+- Proposal: accepted/refused within 3 days, invalidated
+- Assessment / Re-assessment
+- Invoice: outstanding amount, remaining amount, monthly, paid/re-sent, items, modifiable until paid
+- Payment (event): amount paid
+- CreditNote: refund
+- Representative
+
+## Relationships
+- Home 1 — divided in — Department many
+- Department 1 — consists of — Room many
+- Room 1 — has — Bed many
+- Bed many — belongs to — Category 1
+- Category 1 — has — price 1
+- Inhabitant 1 — is a — Person 1
+- Inhabitant 1 — assigned — Bed 1
+- Inhabitant 1 — does — Stay 1..*
+- Stay many — of category — Category 1
+- Person 1 — goes through — Registration 1
+- Registration 1 — answers — Question many
+- Person 1 — undergoes — Assessment 1
+- Assessment 1 — results in — type of stay 1
+- WaitingList 1 — for — type of stay 1
+- Person many — on — WaitingList 1
+- Bed 1 free — proposed via — Proposal 1
+- WaitingList 1 — generates — Proposal 0..*
+- Proposal 1 — made to — Person 1
+- Re-assessment 1 — validates — requested type of stay 1
+- Stay 1..* — invoiced by — Invoice many
+- Invoice 1 — reduced by — Payment 0..*
+- Invoice 1 — overpaid creates — CreditNote 1
+- CreditNote 1 — executes — refund 1
+- Inhabitant/Representative many — complains about — Invoice 1 items

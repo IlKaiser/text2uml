@@ -1,0 +1,19 @@
+@startuml
+class Student{ String name, String emailAddress }
+class Tutor{ String name, String emailAddress, String bankAccount }
+class TutoringOffer{ String subject, String expertiseLevel, Double hourlyPrice, String weeklyAvailability }
+class TutoringRequest{ String tutoringLevel, Date targetDate, Time targetTime }
+class TutoringSession{ Date agreedDate, Time agreedTime, String followUpScheduling, String cancellationRules, String paymentMethod }
+class Payment{ Double amount, String method }
+class TutorOfTheMonthAward{ String subject, String monthlyPeriod }
+
+Tutor "1" -- "1" Student
+Tutor "1" -- "0..*" TutoringOffer
+Student "1..*" -- "0..*" TutoringRequest
+TutoringRequest "1" -- "0..1" TutoringSession
+TutoringSession "1" -- "1" Student
+TutoringSession "1" -- "1" Tutor
+Student "1" -- "0..*" TutoringSession
+Tutor "1" -- "0..1" TutorOfTheMonthAward
+
+@enduml

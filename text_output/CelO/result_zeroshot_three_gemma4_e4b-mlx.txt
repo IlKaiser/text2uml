@@ -1,0 +1,45 @@
+@startuml
+abstract class Person{ String firstName, String lastName, String emailAddress/username }
+class Organizer {
+    String postalAddress
+    String phoneNumber
+    String password
+}
+class Attendee {
+    String password
+}
+
+class Event {
+    Date startTime
+    Date endTime
+    String occasion
+}
+class Location {
+    String name
+    String address
+}
+class Task {
+    String description
+}
+class InvitationStatus {
+    // Status: Attends, Maybe, Cannot
+}
+class TaskAssignment {
+    // Status: Needs to be done, Done, Not applicable
+}
+
+Person <|-- Organizer
+Person <|-- Attendee
+
+Organizer "0..*" -- "0..*" Event : manages
+Location "1" -- "0..*" Event : is_location_of
+
+Event "1" -- "0..*" Task : has_checklist
+
+Attendee "0..*" -- "0..*" InvitationStatus : tracks
+Event "1" -- "0..*" InvitationStatus : tracks
+
+Task "1" -- "0..*" TaskAssignment : assigned_to
+Attendee "1" -- "0..*" TaskAssignment : performs
+
+@enduml

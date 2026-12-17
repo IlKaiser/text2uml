@@ -1,0 +1,55 @@
+@startuml
+class WebPortal{ String versionNumber, String urlAddress }
+class Catalog{ list of Building, energy information }
+class Building{ uniqueID, name, energyClass, address, yearOfConstruction, owner, additional entries, images, profile photo }
+class AdditionalEntry{ name, optional publicRelease }
+class TextualEntry{ textualInformation }
+class NumericEntry{ floatingPointNumber, unitText }
+class Image{ fileName }
+class Visitor{ site access, non-registered public access, registration actor role, full-text search actor role }
+class User{ uniqueUserName, emailAddress, password, activation state, login actor role, building owner role }
+class Administrator{ idCardNumber, user-account setup role, comment-deletion role }
+class Comment{ author, target building, other-owner constraint }
+class Registration{ user-name uniqueness check, email-address correctness check, confirmation-link step, administrator setup step, activation email step }
+class ConfirmationLink{ email-address confirmation role }
+class System{ registration checks, confirmation-link email, automatic activation email, full-text search support }
+class FullTextSearch{ building search function }
+class UseCaseModel{ actor assignments, generalization use, meaningful inter-use-case relationships, 10 meaningful use cases sufficient for evaluation }
+class UseCase{ register, search buildings, log in, create building, add additional entry, manage entries, release entry publicly, comment on other users’ buildings, set up user accounts, delete comments }
+
+Administrator --|> User
+TextualEntry --|> AdditionalEntry
+NumericEntry --|> AdditionalEntry
+UseCase --|> UseCase
+
+WebPortal "1" -- "1" Catalog
+WebPortal "1..*" -- "0..*" User
+WebPortal "1..*" -- "0..*" Visitor
+Visitor "1..*" -- "0..*" Registration
+Registration "1" -- "1" WebPortal
+Registration "1" -- "1" User
+System "1..*" -- "0..*" Registration
+Registration "1" -- "1" ConfirmationLink
+System "1..*" -- "0..*" User
+
+User "1..*" -- "0..*" Building
+Building "1..1" -- "1..*" User
+Building "1..*" -- "0..*" AdditionalEntry
+User "1..*" -- "0..*" AdditionalEntry
+AdditionalEntry "0..*" -- "0..*" Visitor
+
+Building "1" -- "1..*" Image
+FullTextSearch "1..*" -- "0..*" Building
+Visitor "1..*" -- "0..*" FullTextSearch
+
+User "1..*" -- "0..*" Comment
+Building "1..*" -- "0..*" Comment
+Administrator "1..*" -- "0..*" Comment
+
+User "1..*" -- "0..*" UseCase
+Visitor "1..*" -- "0..*" UseCase
+Administrator "1..*" -- "0..*" UseCase
+UseCaseModel "1" -- "0..*" UseCase
+UseCase "0..*" -- "0..*" UseCase
+
+@enduml

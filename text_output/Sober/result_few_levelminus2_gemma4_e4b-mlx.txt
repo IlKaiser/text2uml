@@ -1,0 +1,35 @@
+@startuml
+abstract class Service{
+}
+class RideHail{
+    Int maxPassengers
+    Double fee
+    String requestType
+}
+class RideShare{
+    Int maxPassengers
+    List<String> customerNames
+    Double negotiatedUpfrontFee
+}
+
+Service <|-- RideHail
+Service <|-- RideShare
+
+class CarOwner{}
+class Customer{
+    Int number
+    String name
+}
+class Cab{
+}
+class Accident{
+    Date date
+    String location
+    Double damageAmount
+}
+
+CarOwner "1" -- "0..*" Cab
+Cab "1..*" -- "0..*" Service
+Customer "1" -- "0..*" RideHail
+Cab "1..*" -- "1..*" Accident
+@enduml

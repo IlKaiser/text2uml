@@ -1,0 +1,99 @@
+@startuml
+
+class H2SLocation {
+    String City
+}
+class Resident {
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String Email
+}
+class Pickup {
+    Date RequestedDate
+    String Weekday
+    Time PickupWindowStart
+    Time PickupWindowEnd
+    String PickupAddress
+    String Status
+}
+class Item {
+    String Description
+    Double Weight
+    String Dimensions
+}
+class SecondHandArticle {
+    String CorrectedDescription
+    String QualityStatus
+    Boolean Usable
+}
+class NonPerishableFood {
+}
+class PickupVehicle {
+    String LicensePlate
+    Double StorageCapacity
+    Double AvailableStorageSpace
+}
+class VolunteerDriver {
+    String Name
+    String PhoneNumber
+    String AvailableDays
+}
+class PickupRoute {
+    Date RouteDate
+}
+class DistributionCenter {
+    String Address
+}
+class FoodBank {
+    String Name
+    String Address
+}
+class Employee {
+    String Name
+}
+class RFIDDevice {
+    String RFIDCode
+}
+class Category {
+    Int CategoryCode
+    String Name
+}
+class Client {
+    String Name
+    String HomeAddress
+    String PhoneNumber
+}
+class Delivery {
+    Date DeliveryDate
+    String DeliveryAddress
+    String Status
+}
+
+Item <|-- SecondHandArticle
+Item <|-- NonPerishableFood
+H2SLocation "1..1" -- "0..*" Resident
+H2SLocation "1..1" -- "0..*" PickupVehicle
+H2SLocation "1..1" -- "0..*" VolunteerDriver
+H2SLocation "1..1" -- "0..*" Employee
+H2SLocation "1..1" -- "1..1" DistributionCenter
+H2SLocation "1..1" -- "0..*" FoodBank
+Resident "1..1" -- "0..*" Pickup
+Pickup "1..1" -- "1..*" Item
+PickupVehicle "1..1" -- "0..*" PickupRoute
+VolunteerDriver "1..1" -- "0..*" PickupRoute
+PickupRoute "1..1" -- "0..*" Pickup
+DistributionCenter "1..1" -- "0..*" SecondHandArticle
+FoodBank "1..1" -- "0..*" NonPerishableFood
+Employee "1..1" -- "0..*" SecondHandArticle
+SecondHandArticle "1..1" -- "0..1" RFIDDevice
+Category "1..1" -- "0..*" SecondHandArticle
+DistributionCenter "1..1" -- "0..*" Client
+Client "0..*" -- "0..*" Category
+Client "1..1" -- "0..*" Delivery
+Employee "1..1" -- "0..*" Delivery
+VolunteerDriver "1..1" -- "0..*" Delivery
+PickupRoute "1..1" -- "0..*" Delivery
+Delivery "0..1" -- "1..*" SecondHandArticle
+
+@enduml

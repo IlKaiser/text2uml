@@ -1,0 +1,40 @@
+@startuml
+class Location{
+    String Name
+}
+class Exhibition{
+    String Title
+    Date OpeningDate
+}
+class Employee{
+    String EmployeeID
+    String Name
+}
+class DesiredItem{
+    String Description
+}
+class Piece{
+    String UniqueIdentifier
+    String Type
+}
+class Collector{
+    String CollectorID
+    String Name
+}
+
+Location "1..*" -- "0..*" Exhibition: hosts
+Employee "1" -- "0..*" Exhibition: coordinates >
+
+Exhibition "1" -- "1..*" DesiredItem: defines
+
+DesiredItem "*" -- "1" SourcingRequest
+Piece "*" -- "1" SourcingRequest
+Collector "*" -- "1" SourcingRequest
+
+SourcingRequest {
+    String RequestDetails
+}
+
+Employee "0..*" -- "0..*" Employee: coaches >
+
+@enduml

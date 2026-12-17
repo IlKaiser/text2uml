@@ -1,0 +1,39 @@
+## Classes
+- bus company "De Lijn"
+- bus: line number
+- bus line: category
+- trajectory: status(operational/suspended/cancelled), operational from next calendar year
+- approval: given/refused/request-change, repeatable
+- town authorities
+- MENSO ticket: valid 1 year, price not known in advance
+- Trip: time, date, line, price depends on line category
+- customer/MENSO user: home address, office address, working hours
+- MENSO card
+- ticket machine: at bus door
+- invoice: monthly, invoice amount, discount up to 20%
+- Payment
+
+## Relationships
+- bus company 1 — bus many (has)
+- bus company 1 — trajectory many (possesses)
+- bus company 1 — bus line many (operates)
+- approval many — town authorities many (asked of, refused/change-requested, repeatable)
+- approval many — trajectory 1 (approves)
+- bus many — trajectory 1 (assigned once operational)
+- bus line 1 — trajectory many (groups overlapping)
+- bus many — bus line 1 (gets line number)
+- bus line many — category 1 (assigned)
+- MENSO ticket 1 — category 1 (price depends on)
+- customer 1 — home address 1 (has)
+- customer 1 — office address 1 (has)
+- customer 1 — working hours 1 (has)
+- customer 1 — MENSO ticket 1 (subscribes)
+- customer/MENSO user 1 — MENSO card 1 (has)
+- MENSO card 1 — ticket machine 1 (introduced on entering bus)
+- Trip many — bus line 1 (registers line, time, date)
+- Trip many — MENSO ticket 1 (paid via)
+- Trip many — ticket machine 1 (registered by)
+- customer 1 — Trip many (makes)
+- customer 1 — invoice many (invoiced monthly, any order)
+- invoice 1 — Trip many (bills past-month trips)
+- invoice 1 — Payment 0..1 (paid, any order)

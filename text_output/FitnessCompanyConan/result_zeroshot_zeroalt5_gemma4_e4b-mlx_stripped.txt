@@ -1,0 +1,60 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class FitnessCompany{
+  String name
+  String databaseScope
+}
+
+class FitnessCenter{
+  String uniqueName
+  String address
+  String city
+}
+
+class Room{
+  Integer roomNumber
+  Integer maxCapacity
+}
+
+class Person{
+  String firstName
+  String familyName
+  Date birthDate
+  String roles
+}
+
+class Trainer {
+  String diploma
+  Boolean isIntern
+}
+
+class Session{
+  Date date
+  Time startHour
+  String subtype
+}
+
+class IndividualSession {
+}
+
+class GroupSession{
+  String type
+}
+
+' Inheritance relationships
+Trainer --|> Person
+IndividualSession --|> Session
+GroupSession --|> Session
+
+' Association relationships (R1, R2, R3, R4)
+FitnessCompany "1" -- "1..*" FitnessCenter
+FitnessCenter "1" -- "1..*" Room
+FitnessCenter "1" -- "0..*" Session
+Room "1" -- "0..*" Session
+
+' Association relationships (R8, R9)
+Person "0..*" -- "0..*" Session
+Trainer "1" -- "0..*" GroupSession
+
+@enduml

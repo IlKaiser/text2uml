@@ -1,0 +1,70 @@
+@startuml
+
+class Sober {
+    String Name
+}
+class SelfDrivingCar {
+    Boolean SoberOwned
+}
+class CarOwner {
+    String Name
+}
+class Customer {
+    String Name
+    Int RideShareUses
+}
+class RideHailingService {
+    DateTime PickUpTime
+    DateTime DropOffTime
+    String PickUpLocation
+    String DropOffLocation
+    Double RideDuration
+    Double Distance
+    Int NumberOfPassengers
+    Double Fee
+    String RequestType
+    Int LeadCustomerNumber
+    String LeadCustomerName
+}
+class RideSharingService {
+    DateTime PickUpTime
+    DateTime DropOffTime
+    String PickUpLocation
+    String DropOffLocation
+    Double RideDuration
+    Double Distance
+    Int NumberOfPassengers
+    String CustomerNames
+    Double Fee
+}
+class SoberApp {
+    Double EstimatedWaitTime
+}
+class ImageRecognitionSystem {
+    String ModelType
+}
+class Accident {
+    Date AccidentDate
+    String Location
+    Double DamageAmount
+}
+class Tree {
+    Date PlantingDate
+}
+
+Sober "1" -- "0..*" SelfDrivingCar
+Sober "1" -- "0..*" CarOwner
+Sober "1" -- "0..*" RideHailingService
+Sober "1" -- "0..*" RideSharingService
+Sober "1" -- "0..*" Tree
+CarOwner "1" -- "0..*" SelfDrivingCar
+Customer "0..*" -- "0..*" SoberApp
+Customer "0..*" -- "0..*" ImageRecognitionSystem
+RideHailingService "0..*" -- "1" Customer
+RideHailingService "0..*" -- "1..6" Customer
+RideSharingService "0..*" -- "1..10" Customer
+RideSharingService "1" -- "0..*" Customer
+SelfDrivingCar "1" -- "0..*" Accident
+Customer "1" -- "0..*" Tree
+
+@enduml

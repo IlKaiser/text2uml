@@ -1,0 +1,23 @@
+@startuml
+class LabTracker{}
+class Doctor{ String practitionerNumber, String signature, String fullName, String address, String phoneNumber }
+class Patient{ String healthNumber, String firstName, String lastName, Date dateOfBirth, String address, String phoneNumber }
+class Requisition{ Date validDate, Integer numberOfTimes, Enum interval}
+class Test{ Enum group, String duration, Enum type}
+class Sample{ Enum type}
+class Result{ Enum status, String report}
+class Appointment{ String confirmationNumber, Date date, Time startTime, Time endTime}
+class Lab{ String name, String registrationNumber, String address, Time startBusinessHour, Time endBusinessHour, Decimal fee, Decimal cancellationFee}
+
+Doctor "1" -- "0..*" Requisition
+Patient "1" -- "0..*" Requisition
+Test "1" -- "0..*" Result
+Patient "1" -- "0..*" Appointment
+Requisition "1" -- "0..*" Appointment
+Lab "1" -- "0..*" Appointment
+
+Requisition "1..*" -- "1..*" Test
+Test "1..*" -- "0..*" Sample
+Lab "1..*" -- "0..*" Test
+
+@enduml

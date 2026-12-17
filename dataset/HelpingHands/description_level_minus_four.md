@@ -1,0 +1,42 @@
+## Classes
+- H2S: website; Pickup and Delivery Service
+- Location: run independently
+- Resident: name, street address, phone number, email address(optional), item description
+- Item: description, dimensions, weight, category
+- SecondHandArticle
+- NonPerishableFood
+- ScheduledPickup: weekday requested, pickup time 8:00–14:00
+- PickupRoute: per day
+- PickupVehicle: storage space
+- VolunteerDriver: available days
+- H2SEmployee
+- DistributionCenter
+- FoodBank
+- Client: home address
+- Category: 134 (baby clothing, women's winter boots, fridge, microwave)
+- RFID device
+- Delivery
+
+## Relationships
+- H2S operates Location
+- H2S owns fleet PickupVehicle
+- Item is SecondHandArticle
+- Item is NonPerishableFood
+- Resident schedules ScheduledPickup on H2S website
+- ScheduledPickup collects Item at street address
+- ScheduledPickup assigned PickupRoute
+- PickupRoute per PickupVehicle with VolunteerDriver
+- VolunteerDriver indicates available days on H2S website
+- PickupRoute considers PickupVehicle storage space, Item dimensions/weights
+- VolunteerDriver drops SecondHandArticle at DistributionCenter
+- VolunteerDriver drops NonPerishableFood at FoodBank
+- FoodBank handles NonPerishableFood without H2S
+- H2SEmployee examines SecondHandArticle at DistributionCenter
+- SecondHandArticle tagged RFID device
+- H2SEmployee corrects Item description from Resident
+- H2SEmployee assigns Category to SecondHandArticle
+- DistributionCenter serves Client receiving SecondHandArticle
+- Client indicates needed Category
+- H2SEmployee calls Client about SecondHandArticle
+- H2SEmployee arranges Delivery to Client home address
+- Delivery of SecondHandArticle by VolunteerDriver before PickupRoute

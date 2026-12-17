@@ -1,0 +1,35 @@
+@startuml
+class City{}
+class BTMS{}
+class CityStaff{ String roleDescription }
+class BusDriver{ String name, int uniqueID, boolean sickLeave, boolean schedulingEligibility }
+class BusRoute{ int routeNumber, boolean dailyShiftSet }
+class Bus{ String licencePlate, int maxLength, boolean repairShop }
+class Shift{ enum Type { morning, afternoon, night }, boolean isRouteShift }
+class BusRouteAssignment{ Date assignmentDay, int horizon }
+class DriverSchedule{ Date horizon }
+class DriverShiftAssignment{ Date day, int driverID, Shift shift, Bus bus, CityStaff staff }
+class DailyOverview{ Date givenDay }
+
+City "1" -- "1" BTMS
+BTMS "1" -- "0..*" BusDriver
+BTMS "1" -- "0..*" Bus
+CityStaff "1" -- "0..*" BusRoute
+CityStaff "1" -- "0..*" BusRouteAssignment
+BusRouteAssignment "1" -- "1" BusRoute
+BusRouteAssignment "1" -- "1" Bus
+CityStaff "1" -- "0..*" DriverSchedule
+DriverSchedule "1" -- "0..*" DriverShiftAssignment
+CityStaff "1" -- "0..*" DriverShiftAssignment
+BusRoute "1" -- "3" Shift
+DriverShiftAssignment "0..*" -- "1" Shift
+DriverShiftAssignment "0..*" -- "1" Bus
+BusDriver "1" -- "0..*" DriverShiftAssignment
+BTMS "1" -- "0..*" DailyOverview
+DailyOverview "1" -- "0..*" BusRoute
+DailyOverview "1" -- "0..*" BusRouteAssignment
+DailyOverview "1" -- "0..*" DriverShiftAssignment
+DailyOverview "1" -- "0..*" BusDriver
+DailyOverview "1" -- "0..*" Bus
+
+@enduml

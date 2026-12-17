@@ -1,0 +1,52 @@
+@startuml
+class Museum{}
+class Room{}
+class Exhibition{
+  String OpeningDate
+}
+class PlanningPhase{
+  Date StartDate
+}
+class Location{
+  String SpanType
+}
+class Employee{
+  String Name
+}
+class JuniorEmployee{
+}
+class SeniorEmployee{
+}
+class DesiredItem{
+  String Description
+}
+class Piece{
+  String Title
+}
+class Collector{
+  String Name
+}
+
+' Inheritance
+Employee <|-- JuniorEmployee
+Employee <|-- SeniorEmployee
+
+' Relations
+Museum "1" -- "*" Location: contains
+Exhibition "0..*" -- "1" Room: held_in
+Exhibition "1" -- "1" PlanningPhase: has
+Location "1" -- "0..*" Exhibition: hosts
+
+' Coordinator relationship (Role association)
+Employee "1" -- "1" Exhibition: coordinates
+
+' Desired Item sourcing
+DesiredItem "1..*" -- "0..*" Piece: desired_from
+
+' Ownership and Tracking
+Collector "1..*" -- "0..*" Piece: owns
+
+' Coaching Relationship (Self-association on Employee)
+Employee "0..*" -- "0..*" Employee: coaches
+
+@enduml

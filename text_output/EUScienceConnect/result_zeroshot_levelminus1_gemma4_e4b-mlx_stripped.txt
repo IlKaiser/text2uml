@@ -1,0 +1,28 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class Person{ String personid, String phonenumber, String keywords }
+class ResearchInstitution{ String institutioncode }
+abstract class ScientificArticle{ String DOI, String title, String authors }
+class PeerReviewedPaper{ String citationcount }
+class TechnicalReport
+class Publisher{ String name }
+class Journal{ String name, Float impactfactor }
+
+' 3. Extract Relations and Inheritance (Generalization)
+ScientificArticle <|-- PeerReviewedPaper
+ScientificArticle <|-- TechnicalReport
+
+' 4 & 5. Assign relations and Cardinality
+Person "0..*" -- "1..*" ResearchInstitution : worksfor
+Person "1..*" -- "1..*" ScientificArticle : authorof
+Person "0..*" -- "0..*" PeerReviewedPaper : reviewer
+
+ResearchInstitution "1..1" -- "0..*" TechnicalReport : publishes
+
+Publisher "0..*" -- "0..*" Journal : publishes
+
+ResearchInstitution "0..*" -- "0..*" Journal : subscribesto
+
+PeerReviewedPaper "1..*" -- "1..*" Journal : publishedin
+
+@enduml

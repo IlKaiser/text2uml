@@ -1,0 +1,100 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class TransportCompany {
+  operationsModernization
+  computerizedSolutionSwitch
+  employer
+  customerDetailStorage
+  vehicleManagement
+}
+class ComputerizedSystem {}
+class Employee {
+  name
+  socialSecurityNumber
+}
+class Driver {
+  orderAssignmentRole
+  orderCompletionRole
+}
+class Planner {
+  username
+  password
+  vehicleTypeDecisionRole
+  orderToVehicleAssignmentRole
+}
+class AdministrativeStaff {
+  username
+  password
+  fieldOfActivity
+  directOrderPlacementRole
+}
+class Customer {
+  name
+  billingAddress
+  clientRole
+  usualCaller
+}
+class Vehicle {
+  licensePlateNumber
+  mileage
+  managedAsset
+}
+class VehicleType {
+  types
+}
+class RepairShop {
+  name
+  address
+}
+class RepairOrInspection {
+  duration
+  cost
+  repairInspectionRecord
+}
+class Order {
+  requestedTransportTime
+  packageSize
+  commentAdditionalInformation
+  driverStartTime
+  driverFinishTime
+  pickUpAddress
+  deliveryAddress
+}
+class PartnerCompany {
+  name
+  address
+  orderPlacementSource
+}
+
+Driver --|> Employee
+Planner --|> Employee
+AdministrativeStaff --|> Employee
+
+TransportCompany "1..1" -- "1..1" ComputerizedSystem
+TransportCompany "1..*" -- "0..*" Driver
+TransportCompany "1..*" -- "1..*" Employee
+TransportCompany "1..*" -- "0..*" Customer
+TransportCompany "1..*" -- "0..*" Vehicle
+
+Driver "1..1" -- "1..1" Employee
+Planner "1..1" -- "1..1" Employee
+AdministrativeStaff "1..1" -- "1..1" Employee
+
+ComputerizedSystem "1..*" -- "0..*" Planner
+ComputerizedSystem "1..*" -- "0..*" AdministrativeStaff
+
+VehicleType "1..*" -- "1..*" Vehicle
+RepairOrInspection "1..*" -- "1..*" Vehicle
+RepairShop "1..*" -- "1..*" RepairOrInspection
+Employee "1..*" -- "1..*" RepairOrInspection
+
+Customer "1..*" -- "1..*" Order
+VehicleType "1..*" -- "1..*" Order
+Driver "1..*" -- "1..*" Order
+Vehicle "1..*" -- "1..*" Order
+Planner "1..*" -- "1..*" Order
+AdministrativeStaff "1..*" -- "0..1" Order
+PartnerCompany "1..*" -- "0..1" Order
+
+@enduml

@@ -1,0 +1,70 @@
+@startuml
+
+abstract class Car{
+    String LicensePlate
+    String Model
+    String Make
+}
+
+class SelfDrivingCar{
+}
+
+class RegisteredCar{
+}
+
+class CarOwner{
+    String Name
+    String Email
+    String PhoneNumber
+}
+
+class Customer{
+    String Name
+    String Email
+    String PhoneNumber
+}
+
+abstract class TaxiService{
+    DateTime PickUpTime
+    DateTime DropOffTime
+    String PickUpLocation
+    String DropOffLocation
+    Integer RideDurationInMinutes
+    Float Distance
+}
+
+class RideHailing{
+    Integer NumberOfPassengers
+    String TypeOfRequest
+    Float CalculatedFee
+}
+
+class RideSharing{
+    Integer NumberOfCustomers
+    Float NegotiatedFee
+}
+
+class Accident{
+    Date AccidentDate
+    String Location
+    Float DamageAmount
+}
+
+class Tree{
+    String Species
+    Date PlantingDate
+}
+
+Car <|-- SelfDrivingCar
+Car <|-- RegisteredCar
+TaxiService <|-- RideHailing
+TaxiService <|-- RideSharing
+
+CarOwner "1" -- "0..*" RegisteredCar
+Car "1" -- "0..*" TaxiService
+Customer "1" -- "0..*" RideHailing
+Customer "1..*" -- "0..*" RideSharing
+Car "1" -- "0..*" Accident
+Customer "1" -- "0..*" Tree
+
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+class DeLijn{
+  String companyName
+}
+class Bus{
+  String busId
+}
+class Line{
+  String destination
+  String category
+}
+class Trajectory{
+  String trajectoryId
+  Boolean isOperational
+}
+class User{
+  String homeAddress
+  String officeAddress
+  String workingHours
+}
+class MENSO{
+  String ticketType
+}
+class Trip{
+  Date tripDate
+  Time tripTime
+  Float price
+}
+class Invoice{
+  Float totalAmount
+}
+
+DeLijn "1" -- "*" Bus: has
+Bus "1..*" -- "1" Line: serves
+Line "1..*" -- "0..*" Trajectory: groups
+Trajectory "1" -- "0..*" Bus: assigned to
+
+User "1" -- "0..*" MENSO: subscribes to
+User "1" -- "0..*" Trip: generates
+Line "1" -- "0..*" Trip: used on
+
+Trip "1..*" -- "1..*" Invoice: covered by
+
+@enduml

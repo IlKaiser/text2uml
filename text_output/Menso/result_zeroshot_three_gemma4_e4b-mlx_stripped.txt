@@ -1,0 +1,18 @@
+@startuml
+
+class Bus{ String LineNumber }
+class Trajectory{ Date StartDate, Date EndDate, Boolean IsSuspended, Boolean IsCancelled }
+class Approval{ String Status, String Outcome}
+class Line{ String Name, String Category}
+class MensoTicket{ Date ValidityStart, Date ValidityEnd}
+class Customer{ String HomeAddress, String OfficeAddress, String WorkingHours}
+class Invoice{ Double TotalAmount, Date IssueDate}
+
+Bus "0..*" -- "1..*" Trajectory
+Trajectory "1..*" -- "1..*" Approval
+Line "1..*" -- "0..*" Trajectory
+Customer "1..*" -- "0..*" MensoTicket
+MensoTicket "1..1" -- "1..1" Line
+Customer "1..*" -- "1..*" Invoice
+
+@enduml

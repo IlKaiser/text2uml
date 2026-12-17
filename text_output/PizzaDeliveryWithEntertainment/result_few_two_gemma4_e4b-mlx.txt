@@ -1,0 +1,73 @@
+@startuml
+' Base Classes and Inheritance
+class User {
+    String Name
+    String Address
+    Date Birthday
+}
+class BusinessOwner {
+    String LinkedInAccount
+}
+class HungryCustomer {
+    String DeliveryAddress
+}
+class Entertainer {
+    String StageName
+    String Bio
+    Double PricePer30Minutes
+}
+
+User <|-- BusinessOwner
+User <|-- HungryCustomer
+User <|-- Entertainer
+
+' Order Classes and Inheritance
+class Order {
+    Int ID
+    Date DatePlaced
+    Time TimePlaced
+    Time LatestDeliveryTime
+    Int PartyCount
+}
+class EntertainmentOrder {
+    String TypeOfEntertainment
+    Time Duration
+}
+
+Order <|-- EntertainmentOrder
+
+' Product/Location Classes
+class PizzaRestaurant {
+    String ZipCode
+    String Address
+    String PhoneNumber
+    String Website
+    String OpeningHours
+}
+class Pizza {
+    String Name
+    String CrustStructure
+    Double Price
+}
+
+' Relations (Step 4 & 5)
+
+' R1: BusinessOwner owns PizzaRestaurant
+BusinessOwner "1" -- "0..*" PizzaRestaurant
+
+' R2: PizzaRestaurant offers Pizza
+PizzaRestaurant "1" -- "0..*" Pizza
+
+' R3: HungryCustomer makes Order
+HungryCustomer "1" -- "0..*" Order
+
+' R4: Order contains Pizza (Direct association)
+Order "1" -- "1..*" Pizza
+
+' R5: EntertainmentOrder is fulfilled by Entertainer
+EntertainmentOrder "0..*" -- "1" Entertainer
+
+' R6: Entertainer works for PizzaRestaurant
+Entertainer "0..*" -- "0..*" PizzaRestaurant
+
+@enduml

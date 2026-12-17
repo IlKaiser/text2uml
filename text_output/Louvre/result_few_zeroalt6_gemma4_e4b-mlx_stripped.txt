@@ -1,0 +1,30 @@
+@startuml
+class Museum{ String Name }
+class ManagementSystem{}
+class Room{ String ID }
+class Location{ String ExtentType }
+class Exhibition{ Date OpeningDate, String StageOfAdvancement, String Topic }
+class DesiredExhibitionItem{ String ExampleDescription }
+class Piece{ Boolean IsUniquePiece }
+class Collector{ String Name }
+class Request{ String TrackingID }
+class Employee{ Enum Role}
+
+Museum "1" -- "1" ManagementSystem
+Museum "1" -- "0..*" Room
+Museum "1" -- "1..*" Location
+Museum "1" -- "0..*" Exhibition
+ManagementSystem "1" -- "0..*" Exhibition
+Room "1" -- "0..*" Exhibition
+Location "1" -- "1..*" Exhibition
+Exhibition "1" -- "1" Employee
+Exhibition "1" -- "1..*" DesiredExhibitionItem
+DesiredExhibitionItem "1" -- "1..*" Piece
+Collector "1" -- "0..*" Piece
+DesiredExhibitionItem "1" -- "0..*" Request
+Request "1" -- "1" Piece
+Request "1" -- "1" Collector
+ManagementSystem "1" -- "0..*" Request
+Employee "1" -- "0..*" Employee
+
+@enduml

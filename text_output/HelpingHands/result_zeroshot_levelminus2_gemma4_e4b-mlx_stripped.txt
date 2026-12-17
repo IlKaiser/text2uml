@@ -1,0 +1,28 @@
+@startuml
+class H2S{ String location, String PickupService, String website, String fleet }
+class Resident{ String name, String streetAddress, String phoneNumber, String email, String description }
+class Item{ String description, String dimensions, String weight }
+class SecondHandArticle{ String RFIDDevice, String category }
+class NonPerishableFood{}
+class Pickup{ String requestedWeekday, String timeSlot, String locationDetails }
+class PickupVehicle{ String storageSpace }
+class VolunteerDriver{ String availableDays }
+class PickupRoute{ String weekday, String vehicleReference }
+class H2S_Employee{ }
+class DistributionCenter{}
+class FoodBank{}
+class Client{ String homeAddress, String neededCategories }
+class Delivery{}
+
+H2S "1" -- "0..*" PickupVehicle
+Resident "1" -- "0..*" Item
+Client "0..*" -- "0..*" SecondHandArticle
+PickupVehicle "1" -- "0..*" PickupRoute
+VolunteerDriver "1" -- "0..*" PickupRoute
+H2S_Employee "1" -- "0..*" SecondHandArticle
+SecondHandArticle "0..*" -- "1" DistributionCenter
+SecondHandArticle "0..*" -- "1" FoodBank
+Client "1" -- "0..*" Delivery
+H2S_Employee "1" -- "0..*" Delivery
+
+@enduml

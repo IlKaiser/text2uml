@@ -1,0 +1,41 @@
+@startuml
+
+class University {
+    String Name
+}
+class Department {
+    String Name
+}
+class ResearchGroup {
+    String Name
+}
+class Researcher {
+    String Name
+}
+class Project {
+    String Title
+}
+class WorkPackage {
+    String Title
+}
+class Assignment {
+    Date StartDate
+    Date EndDate
+}
+class ServiceDelivery {
+    Date StartDate
+    Date EndDate
+}
+
+University "1..1" -- "0..*" Department
+Department "1..1" -- "0..*" ResearchGroup
+ResearchGroup "1..1" -- "1..*" Researcher
+ResearchGroup "1..1" -- "0..*" WorkPackage
+Project "1..1" -- "1..*" WorkPackage
+Researcher "0..*" -- "0..*" Project
+Researcher "1..1" -- "0..*" Assignment
+Assignment "0..*" -- "1..1" WorkPackage
+ServiceDelivery "0..*" -- "1..1" ResearchGroup
+WorkPackage "0..*" -- "0..*" ServiceDelivery
+
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+class Person{ String FirstName, String FamilyName, Date BirthDate }
+class Trainer{ String Diploma }
+class Member
+class Center{ String Name, String Address }
+class Room{ Integer Capacity }
+class Session{ Date SessionDate, Time StartHour, String Type}
+
+Person <|-- Trainer
+Person <|-- Member
+
+Center "1" -- "1..*" Room: has
+
+Room "1" -- "0..*" Session: takes place in
+
+' Participation (Member/Person role)
+Person "0..*" -- "0..*" Session: participates in
+
+' Supervision (Trainer role)
+Trainer "0..*" -- "0..*" Session: supervises
+
+@enduml

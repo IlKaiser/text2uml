@@ -1,0 +1,126 @@
+@startuml
+
+class Home {
+    String Name
+}
+
+class Department {
+    String Name
+}
+
+class Room {
+    String Number
+}
+
+class Bed {
+    String Number
+    Boolean Free
+}
+
+class StayCategory {
+    String Code
+    String Name
+    Double Price
+}
+
+class Person {
+    String Name
+    Date BirthDate
+    String ContactData
+    Date RegistrationDate
+    String Status
+}
+
+class Registration {
+    Date RegistrationDate
+    String Status
+}
+
+class Question {
+    String Text
+    String Topic
+}
+
+class RegistrationAnswer {
+    String Value
+}
+
+class Assessment {
+    Date AssessmentDate
+    String Result
+}
+
+class AssessmentAnswer {
+    String Value
+}
+
+class WaitingList {
+    String Status
+}
+
+class WaitingListEntry {
+    Date RegistrationDate
+    Int Position
+    String Status
+}
+
+class Proposal {
+    Date ProposalDate
+    Date ResponseDeadline
+    String Status
+    Date IntakeDate
+}
+
+class Stay {
+    Date StartDate
+    Date EndDate
+    String Status
+    Boolean Suspended
+    Double Discount
+}
+
+class Invoice {
+    String Number
+    Date InvoiceDate
+    Double TotalAmount
+    Double OutstandingAmount
+    String Status
+}
+
+class InvoiceLine {
+    String Description
+    Double Amount
+}
+
+class CreditNote {
+    String Number
+    Date CreationDate
+    Double Amount
+}
+
+Home "1..1" -- "1..*" Department
+Department "1..1" -- "1..*" Room
+Room "1..1" -- "1..*" Bed
+StayCategory "1..1" -- "0..*" Bed
+Person "1..1" -- "1..1" Registration
+Registration "1..1" -- "0..*" RegistrationAnswer
+Question "1..1" -- "0..*" RegistrationAnswer
+Person "1..1" -- "0..*" Assessment
+Assessment "1..1" -- "0..*" AssessmentAnswer
+Question "1..1" -- "0..*" AssessmentAnswer
+StayCategory "1..1" -- "0..*" Assessment
+StayCategory "1..1" -- "1..1" WaitingList
+WaitingList "1..1" -- "0..*" WaitingListEntry
+Person "1..1" -- "0..*" WaitingListEntry
+WaitingListEntry "1..1" -- "0..*" Proposal
+Bed "1..1" -- "0..*" Proposal
+Proposal "0..1" -- "0..1" Stay
+Person "1..1" -- "0..*" Stay
+Bed "1..1" -- "0..*" Stay
+StayCategory "1..1" -- "0..*" Stay
+Person "1..1" -- "0..*" Invoice
+Invoice "1..1" -- "1..*" InvoiceLine
+Stay "1..1" -- "0..*" InvoiceLine
+Invoice "1..1" -- "0..*" CreditNote
+
+@enduml

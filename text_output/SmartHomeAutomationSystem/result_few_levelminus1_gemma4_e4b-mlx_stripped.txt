@@ -1,0 +1,25 @@
+@startuml
+class User{}
+class SmartHome{ String physicalAddress }
+class Room{ String name }
+class SensorDevice{ String deviceIdentifier, String deviceStatus }
+class ActuatorDevice{ String deviceIdentifier, String deviceStatus }
+class SensorReading{ Double measuredValue, Date timestamp }
+class ControlCommand{ String commandType, Date timestamp, String commandStatus, String nextCommand }
+class ActivityLog{}
+class AutomationRule{ booleanexpression precondition, String action, String ruleStatus, Date created, Date edited, Boolean activated, Boolean deactivated, Date triggeredTimestamp }
+class SHAS{}
+class booleanexpression{}
+
+SmartHome "1" -- "1..*" Room
+Room "1" -- "0..*" SensorDevice
+Room "1" -- "0..*" ActuatorDevice
+SensorDevice "1" -- "0..*" SensorReading
+ActuatorDevice "1" -- "0..*" ControlCommand
+SmartHome "1" -- "0..*" ActivityLog
+SHAS "1" -- "0..*" ActivityLog
+User "1" -- "0..*" AutomationRule
+AutomationRule "1" -- "1" booleanexpression
+AutomationRule "*" -- "*" AutomationRule
+
+@enduml

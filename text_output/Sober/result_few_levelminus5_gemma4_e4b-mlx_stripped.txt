@@ -1,0 +1,35 @@
+@startuml
+class Sober{}
+class SelfdrivingCar{
+}
+class CarOwner{}
+class Customer{customernumber, customername}
+class LeadCustomer{
+}
+class TaxiService{timeofpickup, timeofdropoff, locationofpickup, locationofdropoff, rideduration, distance, fee}
+class RideHailing{typeofrequest, numberofpassengers, numberofleadcustomer, nameofleadcustomer}
+class Ridesharing{carpooling, numberofcustomers, namesofcustomers}
+class NegotiatedFee{upfront}
+class SoberApp{}
+class ImageRecognitionSystem{deep-learning}
+class Accident{accidentdate, accidentlocation, damageamount}
+
+' Inheritance (Generalization)
+Customer <|-- LeadCustomer
+TaxiService <|-- RideHailing
+TaxiService <|-- Ridesharing
+
+' Relationships
+Sober "1" -- "0..*" SelfdrivingCar
+Sober "1" -- "0..*" TaxiService
+SelfdrivingCar "0..*" -- "1" CarOwner
+SelfdrivingCar "1" -- "0..*" TaxiService
+RideHailing "0..*" -- "1" LeadCustomer
+RideHailing "1" -- "1..6" Customer
+Ridesharing "1" -- "1..10" Customer
+SoberApp "1" -- "0..*" RideHailing
+ImageRecognitionSystem "1" -- "0..*" RideHailing
+Ridesharing "1" -- "1" NegotiatedFee
+SelfdrivingCar "1" -- "0..*" Accident
+
+@enduml

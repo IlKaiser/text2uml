@@ -1,0 +1,75 @@
+@startuml
+class Aircraft {
+    String name
+    String type
+    Int yearOfManufacture
+    Date nextInspectionDate
+}
+class Flight {
+    Int flightNumber
+    Date date
+}
+class Passenger {
+    String name
+    String passportNumber
+}
+class Ticket {
+    Int ticketNumber
+    Double price
+    Boolean upgradeDesired
+}
+class SeatCategory {
+    String designation
+    Boolean offersEntertainmentProgram
+    Int numberOfSeats
+}
+class Airline {
+    String name
+}
+class FlightAttendant {
+    String name
+    Date dateOfEmployment
+    Boolean isChiefStewardOrStewardess
+}
+class Pilot {
+    String name
+    Date dateOfEmployment
+    String license
+}
+class Airport {
+    String name
+    String address
+    Int numberOfRunways
+}
+class PassengerAircraft {
+    Int numberOfSeats
+}
+
+PassengerAircraft --|> Aircraft
+
+// Relations
+// R1: Aircraft performs Flights (A -> F)
+Aircraft "1" -- "0..*" Flight
+
+// R2/R3: Passengers, Tickets, and Flights
+Flight "1" -- "0..*" Ticket
+Ticket "1" -- "1" SeatCategory
+Passenger "0..*" -- "0..*" Flight
+
+// R5: Aircraft belongs to Airline (A -> AL)
+Aircraft "0..*" -- "1" Airline
+
+// R6: Airline employs FA and Pilots (AL -> FA/P)
+Airline "1" -- "0..*" FlightAttendant
+Airline "1" -- "0..*" Pilot
+
+// R7/R8: FAs and Pilots work on Flights (FA <-> F, P <-> F)
+FlightAttendant "0..*" -- "0..*" Flight
+Pilot "0..*" -- "0..*" Flight
+
+// R9/R10: Airports related to Aircraft and Flight (A -> AP, F -> AP)
+Aircraft "0..*" -- "1" Airport
+Flight "1" -- "1" Airport
+Flight "1" -- "1" Airport
+
+@enduml

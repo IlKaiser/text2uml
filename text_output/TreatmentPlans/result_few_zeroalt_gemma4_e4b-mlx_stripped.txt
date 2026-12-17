@@ -1,0 +1,24 @@
+@startuml
+class Hospital{ String permissions, String applicationStatus }
+class Doctor{ String affiliation }
+class Patient{ String problem }
+class Examination{ String type }
+class TypeOfExamination{ String name }
+class DailyPrice{ Date date, Double pricePerLiter }
+class TreatmentPlan{ List advisedExaminations }
+class Diagnosis{ String state }
+class ActualTreatment{ String deviationFromStandardPlan }
+class MedicalAction{ String freelyChosen }
+
+Doctor "1" -- "1" Hospital
+Patient "1" -- "0..*" Diagnosis
+Doctor "1" -- "0..*" Diagnosis
+Examination "1" -- "1" TypeOfExamination
+Hospital "0..*" -- "0..*" TypeOfExamination
+TreatmentPlan "1" -- "0..*" TypeOfExamination
+Doctor "1" -- "0..*" ActualTreatment
+TreatmentPlan "1" -- "0..*" ActualTreatment
+ActualTreatment "1" -- "1..*" Examination
+ActualTreatment "1" -- "0..*" MedicalAction
+
+@enduml

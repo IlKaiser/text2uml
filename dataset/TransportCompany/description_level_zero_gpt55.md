@@ -1,0 +1,37 @@
+## Classes
+- TransportCompany — operations modernization, computerized solution switch, employer, customer-detail storage, vehicle management.
+- ComputerizedSystem — login target for planners and administrative staff.
+- Employee — name, social security number.
+- Driver — employee subtype, order assignment role, order completion role.
+- Planner — employee subtype, username, password, vehicle-type decision role, order-to-vehicle assignment role.
+- AdministrativeStaff — employee subtype, username, password, field of activity, direct order placement role.
+- Customer — name, billing address, client role, usual caller.
+- Vehicle — license plate number, mileage, managed asset.
+- VehicleType — refrigerated trucks, small vans, loading platforms, box trucks.
+- RepairShop — name, address.
+- RepairOrInspection — duration, cost, repair/inspection record.
+- Order — requested transport time, package size, comment/additional information, driver start time, driver finish time, pick-up address, delivery address.
+- PartnerCompany — name, address, order placement source.
+
+## Relationships
+- TransportCompany 1 -> 1 ComputerizedSystem, switch target for its modernized operations.
+- TransportCompany 1 -> ~60 Driver, employs them.
+- TransportCompany 1 -> 6..7 Employee (Planner or AdministrativeStaff), employs them as other employees.
+- TransportCompany 1 -> 0..* Customer, stores their details.
+- TransportCompany 1 -> 0..* Vehicle, manages them.
+- Driver 1 -> 1 Employee, specialization.
+- Planner 1 -> 1 Employee, specialization.
+- AdministrativeStaff 1 -> 1 Employee, specialization.
+- ComputerizedSystem 1 -> 0..* Planner, login allowed for them via username and password.
+- ComputerizedSystem 1 -> 0..* AdministrativeStaff, login allowed for them via username and password.
+- VehicleType 1 -> 0..* Vehicle (per Vehicle: 1 type), company distinction among types.
+- Vehicle 1 -> 0..* RepairOrInspection (per record: 1 vehicle), repair or inspection possible.
+- RepairShop 1 -> 0..* RepairOrInspection (per record: 1 shop), shop known by name and address.
+- Employee 1 -> 0..* RepairOrInspection (per record: 1 employee), employee took the vehicle to the repair shop.
+- Customer 1 -> 0..* Order (per Order: 1 customer client), usual call with requested transport time and package size.
+- VehicleType 1 -> 0..* Order (per Order: 1 required type), planner decision basis: requested transport time and package size.
+- Driver 1 -> 0..* Order (per Order: 1 driver), orders can be assigned to each driver, completion by driver known, start and finish times stored.
+- Vehicle 1 -> 0..* Order (per Order: 1 vehicle), vehicle assignment and completion vehicle known.
+- Planner 1 -> 0..* Order (per Order: 1 planner for vehicle assignment), planner assigned it to its vehicle.
+- AdministrativeStaff 1 -> 0..* Order (per Order: 0..1 administrative employee), direct placement source, alternative to PartnerCompany.
+- PartnerCompany 1 -> 0..* Order (per Order: 0..1 partner company), placement source, alternative to AdministrativeStaff, exactly one of the two sources per Order.

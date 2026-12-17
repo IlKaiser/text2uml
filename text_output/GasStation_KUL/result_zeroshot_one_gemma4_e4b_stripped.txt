@@ -1,0 +1,22 @@
+@startuml
+class Customer{ String ID, String Name, Status }
+class GasStation{ String Location, String Address }
+class Pump{ String ID, Boolean IsAvailable }
+class Reservoir{ Double CurrentLevel, Double ReorderingLevel, Double CriticalLevel }
+class Gasoline{ String TypeName }
+class RefuelTurn{ Integer TurnID, Double Amount, Date Time}
+class MonthlyInvoice{ Integer InvoiceID, String MonthYear, Double TotalAmountDue, String Status }
+class Payment{ Integer PaymentID, Double AmountPaid, String Method, Date Paid}
+
+GasStation "1" -- "1..*" Pump: has
+Pump "1" -- "1" Reservoir: uses
+Reservoir "1" -- "1" Gasoline: stores
+
+Customer "1" -- "0..*" RefuelTurn: generates
+Pump "1" -- "0..*" RefuelTurn: used_at
+
+Customer "1" -- "0..*" MonthlyInvoice: receives
+MonthlyInvoice "1" -- "1..*" RefuelTurn: lists
+
+RefuelTurn "1" -- "0..*" Payment: paid_by
+@enduml

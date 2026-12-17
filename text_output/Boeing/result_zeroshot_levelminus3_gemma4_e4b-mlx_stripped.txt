@@ -1,0 +1,27 @@
+@startuml
+class Boeing{ String name }
+class AirlineCompany{ String companyName }
+class Contract{ String deliveryConditions, String legalAspects }
+class Acquisition{ String model, Float negotiatedPrice, String optionsCustomizations, Date deliveryDate }
+class Airplane{ String serialNumber }
+class SalesAgreement{ String agreementId }
+class Employee{ String employeeId }
+
+' Modeling the airline hierarchy (Mother/Daughter) using inheritance
+AirlineCompany <|-- DaughterAirline
+AirlineCompany <|-- PartnerAirline
+
+Boeing "1..*" -- "0..*" Airplane : sells
+Boeing "1..*" -- "0..*" Contract : regulates
+
+Contract "1" -- "1..*" Acquisition
+Contract "1" -- "1..*" AirlineCompany
+
+Employee "1" -- "0..*" Contract
+
+Acquisition "1" -- "0..1" Airplane
+
+' Relationship R8: Sold aircrafts shifted to partner airlines of original buyer.
+Airplane "0..*" -- "0..*" PartnerAirline : shiftsTo
+
+@enduml

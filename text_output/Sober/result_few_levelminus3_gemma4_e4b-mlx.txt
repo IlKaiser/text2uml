@@ -1,0 +1,29 @@
+@startuml
+abstract class Ride {
+    Time pickUpTime, Time dropOffTime, Location pickupLocation, Location dropoffLocation, Duration rideDuration, Distance distance, Double fee
+}
+class Sober{}
+class CarOwner{}
+class CarCab{ String selfDriving }
+class Customer{ Int number, String name}
+class RideHailing extends Ride {
+    Int maxPassengers, String requestType, Time estimatedWaitTime, Notification arrivalNotification
+}
+class RideSharing extends Ride {
+    Int maxPassengers, Double upfrontNegotiatedFee
+}
+class SoberApp{}
+class ImageRecognitionSystem{}
+class Accident{ Date accidentDate, Location location, Double damageAmount}
+
+CarOwner "1" -- "0..*" CarCab
+CarCab "1" -- "0..*" RideHailing
+CarCab "1" -- "0..*" RideSharing
+Customer "0..*" -- "1" RideHailing
+Customer "0..*" -- "0..*" RideSharing
+SoberApp "0..*" -- "0..*" RideHailing
+ImageRecognitionSystem "0..*" -- "0..*" RideHailing
+ImageRecognitionSystem "0..*" -- "0..*" RideSharing
+CarCab "1" -- "0..*" Accident
+
+@enduml

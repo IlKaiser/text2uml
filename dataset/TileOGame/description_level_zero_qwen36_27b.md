@@ -1,0 +1,34 @@
+### Classes
+- GameDesigner — defines layout, hidden tile, starting positions, action tiles, action card deck
+- BoardGame — single active instance, unpauseable, unsavable, objective to find hidden tile
+- GameBoard — layout of tiles, connections
+- Tile — right/left/top/bottom connection sides, max one connection per side, color changes white to black upon visit, can be hidden, action, or regular
+- ConnectionPiece — links tiles, 32 spare pieces available
+- HiddenTile — ends game upon landing, player wins
+- StartingPosition — designated for each player
+- ActionTile — triggers action card draw, becomes regular tile for specified turns, unknown until landed on
+- ActionCard — 32 in deck, predefined choices (extra turn, connect adjacent tiles, remove connection piece, move piece arbitrarily, lose next turn)
+- Deck — holds 32 action cards
+- Player — 2 to 4 participants, takes turns, rolls die, moves playing piece
+- PlayingPiece — different color per player, moves along connected tiles
+- Die — rolled to determine movement
+- Turn — sequential order (Player 1, 2, 3, 4)
+
+### Relationships
+- GameDesigner (1 -> 1) BoardGame, whole game definition, unpauseable, unsavable, objective to find hidden tile.
+- BoardGame (1 -> 1) GameBoard, layout containment for it.
+- GameBoard (1 -> *) Tile, placement on it, right/left/top/bottom connection sides, max one connection per side.
+- Tile (1 -> 0..1) ConnectionPiece, linking function for them, 32 spare pieces available.
+- GameDesigner (1 -> 1) HiddenTile, indication by designer, game end upon landing, player win.
+- GameDesigner (1 -> 2..4) StartingPosition, indication for each player.
+- GameDesigner (1 -> *) ActionTile, location indication, action card draw trigger, regular tile conversion for specified turns, unknown status until landing.
+- GameDesigner (1 -> 1) Deck, 32 action card definition.
+- Deck (1 -> 32) ActionCard, card holding, five predefined choices (extra turn, connect adjacent tiles, remove connection piece, move piece arbitrarily, lose next turn).
+- BoardGame (1 -> 2..4) Player, participation allowance, sequential turn order (Player 1, 2, 3, 4).
+- Player (1 -> 1) PlayingPiece, movement along connected tiles, different color per piece.
+- PlayingPiece (1 -> 1) Tile, landing on it, white-to-black color change upon visit.
+- Player (1 -> 1) Die, roll for movement determination.
+- Player (1 -> 1) HiddenTile, landing on it, game end, player win.
+- Player (1 -> 1) ActionTile, landing on it, first action card draw from deck, instruction following.
+- ActionTile (1 -> 1) regular tile, conversion for specified turns.
+- Player (1 -> 1) ActionTile, type ignorance until landing.

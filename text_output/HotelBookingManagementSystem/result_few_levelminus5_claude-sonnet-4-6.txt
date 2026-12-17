@@ -1,0 +1,95 @@
+@startuml
+
+class Traveller {
+    String Name
+    String TravelPreferences
+    Double ReliabilityRating
+}
+class BillingInformation {
+    String CompanyName
+}
+class Address {
+    String Street
+    String City
+    String ZipCode
+}
+class CreditCardInformation {
+    String CardNumber
+    Date ExpirationDate
+}
+class HBMS {}
+class Search {
+    String City
+    Date DateOfArrival
+    Date DateOfDeparture
+    Int NumberOfRooms
+    String RoomType
+    Int MinHotelRating
+    Double Budget
+    String TravelPreferences
+}
+class Offer {}
+class SpecialOffer {
+    Int Deadline
+}
+class Booking {
+    String UniqueBookingIdentifier
+    Double Price
+    String CityArea
+    Int HotelRating
+    String KeyPreferences
+    Date CancellationDeadline
+}
+class PreliminaryBooking {}
+class FinalizedBooking {
+    String PaymentMethod
+}
+class Hotel {
+    Int Rating
+}
+class City {
+    String Name
+}
+class HotelChain {
+    String Name
+}
+class RoomType {
+    String Type
+    Date AvailablePeriodStart
+    Date AvailablePeriodEnd
+    Boolean FullyBooked
+}
+class Confirmation {}
+class FinancialCompensation {
+    Double Amount
+}
+
+Traveller "1..*" -- "1" HBMS
+Traveller "1" -- "1" BillingInformation
+BillingInformation "1" -- "1" Address
+Traveller "1" -- "1" CreditCardInformation
+Booking "1" -- "1" CreditCardInformation
+Traveller "1" -- "0..*" Search
+HBMS "1" -- "0..*" Offer
+Offer "0..*" -- "1..*" Hotel
+Traveller "1" -- "0..*" Booking
+Booking "1" -- "0..1" PreliminaryBooking
+Booking "1" -- "0..1" FinalizedBooking
+Booking "0..*" -- "1" Hotel
+HBMS "1" -- "0..*" PreliminaryBooking
+PreliminaryBooking "1" -- "0..*" SpecialOffer
+HBMS "1" -- "0..*" SpecialOffer
+Traveller "1" -- "0..*" SpecialOffer
+Hotel "1" -- "0..*" Booking
+Hotel "1" -- "1" Confirmation
+Confirmation "1" -- "1" Traveller
+HBMS "1" -- "0..*" FinalizedBooking
+Hotel "1" -- "0..*" FinancialCompensation
+FinancialCompensation "1" -- "1" Traveller
+Hotel "1..*" -- "1" City
+Hotel "1..*" -- "1" Address
+Hotel "0..*" -- "0..1" HotelChain
+Hotel "1" -- "1..*" RoomType
+HBMS "1" -- "0..*" RoomType
+
+@enduml

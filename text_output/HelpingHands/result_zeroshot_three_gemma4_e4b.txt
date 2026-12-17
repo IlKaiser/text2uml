@@ -1,0 +1,23 @@
+@startuml
+class Resident{ String Name, String StreetAddress, String PhoneNumber, String EmailAddress, String ItemDescription }
+class Client{ String HomeAddress, List<String> NeededCategories }
+class Article{ String RFID_ID, String QualityStatus, String Description }
+class Category{ String CategoryName }
+class Location{ String City }
+class Vehicle{ Float Capacity, String Dimensions, Float WeightCapacity }
+class Driver{ List<String> AvailableDays }
+class PickupRequest{ Date DateRequested, String ItemDescription }
+class Route{ Integer RouteID, Date DateDetermined }
+class ScheduledPickup{ Time ScheduledTime }
+
+Resident "1" -- "0..*" PickupRequest: schedules
+Location "1" -- "0..*" Article: processes
+Article "1" -- "1" Category: assigned to
+Client "1" -- "0..*" Category: needs
+
+Vehicle "1" -- "0..*" Route
+Driver "1" -- "0..*" Route
+
+PickupRequest "1" -- "1" ScheduledPickup
+Route "1" -- "1..*" ScheduledPickup
+@enduml

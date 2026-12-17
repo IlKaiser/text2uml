@@ -1,0 +1,80 @@
+@startuml
+class Employee{
+  String name
+  String ssn
+}
+
+class CreativeEmployee{
+}
+
+class Director{
+  Boolean is_oscar_winner
+}
+
+class Actor{
+  String completed_education
+  Boolean is_oscar_winner
+}
+
+class Technician{
+  String field_of_activity
+}
+
+class Assistant{
+  String name
+}
+
+class FilmSet{
+  Location location
+}
+
+class Genre{
+  String genre_type
+}
+
+class Film{
+  String title
+  Integer year_of_release
+}
+
+class Screenwriter{
+  String name
+}
+
+class Screenplay{
+  String title
+  String version
+  Date date
+  Integer num_scenes
+  String plot
+}
+
+class Novel{
+  String title
+  String author
+}
+
+class Concept{
+}
+
+' Inheritance
+Employee <|-- CreativeEmployee
+CreativeEmployee <|-- Director
+CreativeEmployee <|-- Actor
+Employee <|-- Technician
+
+' Relations
+Director "1" -- "0..*" Assistant : has
+FilmSet "1..*" -- "1..*" Film : is_shot_at
+Genre "1..*" -- "0..*" Film : defines
+
+Screenwriter "1" -- "1..*" Screenplay : creates
+
+Novel "0..*" -- "1..*" Screenplay : based_on
+Concept "0..*" -- "1..*" Screenplay : based_on
+
+Film "1" -- "1" Screenplay : written_for
+Director "1" -- "0..*" Film : directs
+Actor "0..*" -- "0..*" Film : appears_in
+
+@enduml

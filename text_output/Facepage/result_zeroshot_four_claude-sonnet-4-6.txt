@@ -1,0 +1,30 @@
+@startuml
+
+class Facepage { String Name, Date FoundingDate }
+class Manager { String Name }
+class User { String ID, String Name, String Email, Date DateOfBirth }
+class Form { String ID, String Name, String Email, Date DateOfBirth }
+class Account { String AccountNumber }
+class BusinessAccount { String CompanyName, Float MonthlyFee }
+class PersonalAccount {}
+class Page { String PageName, Int NumberOfVisits }
+class AdvertisementPage { Float BounceRate, Float ClickThroughRate, Float ConversionRate }
+class MarketingCampaign { String Name }
+class Privilege { String Description }
+class FriendRequest { Date SentDate }
+
+Account <|-- BusinessAccount
+Account <|-- PersonalAccount
+Page <|-- AdvertisementPage
+
+Facepage "1..1" -- "1..*" Manager
+Facepage "1..1" -- "0..*" User
+User "1..1" -- "1..1" Form
+User "1..1" -- "1..1" Account
+BusinessAccount "1..1" -- "0..*" MarketingCampaign
+Account "1..1" -- "1..*" Page
+PersonalAccount "0..*" -- "0..*" Privilege
+PersonalAccount "0..*" -- "0..*" FriendRequest
+BusinessAccount "1..1" -- "0..*" AdvertisementPage
+
+@enduml

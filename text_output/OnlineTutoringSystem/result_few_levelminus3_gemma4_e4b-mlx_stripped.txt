@@ -1,0 +1,32 @@
+@startuml
+class Student{ String name, String emailAddress }
+class Tutor{ String name, String emailAddress, String bankAccount, String weeklyAvailability }
+class Subject{}
+class TutoringOffer{ String levelOfExpertise, Double hourlyPrice}
+class TutoringRequest{ String levelOfTutoring, Date targetDateAndTimeFirstSession}
+class TutoringSession{ Date agreedTime, Boolean isConfirmedOrOfferedAnotherSlot}
+class FollowUpTutoringSession {
+}
+class Payment{ String paymentMethod, Double sessionPrice}
+class TutoringOfTheMonthAward{ Date awardDate}
+
+Tutor "1..*" -- "0..*" TutoringOffer
+TutoringOffer "1" -- "1" Subject
+Student "1..*" -- "0..*" TutoringRequest
+Tutor "1..*" -- "0..*" TutoringRequest
+TutoringRequest "1" -- "0..*" TutoringSession
+Student "1" -- "0..*" TutoringSession
+Tutor "1" -- "0..*" TutoringSession
+
+' Inheritance: FollowUpTutoringSession is a type of TutoringSession
+FollowUpTutoringSession --|> TutoringSession
+
+TutoringSession "1" -- "0..1" FollowUpTutoringSession
+
+Student "1..*" -- "0..*" Payment
+TutoringSession "1" -- "0..*" Payment
+
+Subject "1" -- "0..*" TutoringOfTheMonthAward
+Tutor "1" -- "0..*" TutoringOfTheMonthAward
+
+@enduml

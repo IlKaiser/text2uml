@@ -1,0 +1,55 @@
+@startuml
+class Organizer{
+  String firstName
+  String lastName
+  String emailAddress
+  String postalAddress
+  String phoneNumber
+  String password
+}
+
+class Attendee{
+  String firstName
+  String lastName
+  String emailAddress
+  String password
+  ResponseStatus status
+}
+
+class Event{
+  DateTime startDate
+  DateTime endDate
+  String occasion
+}
+
+class Location{
+  String name
+  String address
+}
+
+class Task{
+  String description
+  TaskState state
+}
+
+class EventKind{
+  String kindName
+}
+
+' Relations: Organizer manages/creates Events. An event must have at least one organizer, and can have many.
+Organizer "1..*" -- "0..*" Event : organizes >
+
+' Relation: Event requires a Location. A location can be used by multiple events.
+Event "1..1" -- "0..*" Location
+
+' Relation: Event is of a specific Kind. A kind can define many events.
+Event "1..1" -- "0..*" EventKind
+
+' Relation: Attendees are invited to Events (Many-to-many).
+Event "1..*" -- "0..*" Attendee : invites >
+
+' Relation: Tasks belong to an Event and can be assigned to Attendees.
+Event "1..*" -- "0..*" Task : has tasks >
+Task "0..*" -- "0..*" Attendee : assigned to >
+
+@enduml

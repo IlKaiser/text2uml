@@ -1,0 +1,27 @@
+@startuml
+class Center{ String name, String address }
+class Room{ Integer number, Integer maximumCapacity }
+class Person{ String firstName, String familyName, Date birthDate }
+class Trainer{ String diploma }
+class Session{ Date date, Integer startingHour }
+class IndividualSession{}
+class GroupSession{ String type }
+
+' Inheritance
+Person <|-- Trainer
+Session <|-- IndividualSession
+Session <|-- GroupSession
+
+' Relationships (R1: Center has one+ Room)
+Center "1" -- "1..*" Room
+
+' Relationships (R2: Person participates in Session)
+Person "0..*" -- "0..*" Session
+
+' Relationships (R3: Trainer supervises GroupSession - exactly one)
+GroupSession "1" -- "0..*" Trainer
+
+' Relationships (R4: Session in Room of Center)
+Room "1" -- "0..*" Session
+
+@enduml

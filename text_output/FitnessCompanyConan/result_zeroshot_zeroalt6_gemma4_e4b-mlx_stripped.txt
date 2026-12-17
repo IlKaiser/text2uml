@@ -1,0 +1,43 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class FitnessCompany{ String name }
+class City{}
+class FitnessCenter{ String uniqueName, String address }
+class Room{ Integer number, Integer maxCapacity }
+class Person{ String firstName, String familyName, Date birthDate }
+class Trainer {
+    String diploma
+}
+class Session{
+    Date date
+    Time startingHour
+}
+class IndividualSession{
+}
+class GroupSession{
+    String type
+}
+
+' Inheritance (Generalization)
+Person <|-- Trainer
+Session <|-- IndividualSession
+Session <|-- GroupSession
+
+' Relationships
+FitnessCompany "1" -- "1..*" FitnessCenter
+City "1" -- "1..*" FitnessCenter
+FitnessCenter "1" -- "1..*" Room
+FitnessCenter "1" -- "0..*" Session
+Room "1" -- "0..*" Session
+
+' Many-to-many participation (Person to Session)
+Person "0..*" -- "0..*" Session
+
+' Trainer supervision of GroupSession
+Trainer "1" -- "0..*" GroupSession
+
+' IndividualSession constraint (no trainer)
+IndividualSession "1" -- "0" Trainer
+
+@enduml

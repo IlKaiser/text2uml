@@ -1,0 +1,50 @@
+```plantuml
+@startuml
+
+class Organizer {
+    String Firstname
+    String Lastname
+    String Email
+    String PostalAddress
+    String PhoneNumber
+    String Password
+}
+class Event {
+    Date StartDateTime
+    Date EndDateTime
+    String Occasion
+}
+class Location {
+    String Name
+    String Address
+}
+class Attendee {
+    String Firstname
+    String Lastname
+    String Email
+    String Password
+    String AttendanceStatus
+}
+class Task {
+    String Description
+}
+class InvitationStatus {
+    String RepliedAttendees
+    String NotYetRepliedAttendees
+    String ConfirmedAttendees
+    String MaybeComingAttendees
+}
+class TaskStatus {
+    String Status
+}
+
+Event "1" -- "1..*" Organizer
+Event "1" -- "1..*" Location
+Event "1" -- "0..*" Attendee
+Attendee "0..*" -- "0..*" Task
+Organizer "1" -- "0..*" Task
+Organizer "1" -- "1" InvitationStatus
+Task "1" -- "1" TaskStatus
+
+@enduml
+```

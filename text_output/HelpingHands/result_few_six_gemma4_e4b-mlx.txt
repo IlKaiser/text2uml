@@ -1,0 +1,64 @@
+@startuml
+class Item {
+    Double Weight
+    String Dimensions
+}
+class SecondhandArticle {
+    String Description
+}
+class NonPerishableFood {
+}
+Item <|-- SecondhandArticle
+Item <|-- NonPerishableFood
+
+class Resident {
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String EmailAddress
+}
+class Building {
+    String StreetAddress
+}
+class PickupRequest {
+    String Description
+}
+Resident "1" -- "0..*" PickupRequest
+Resident "0..1" -- "1" Building
+PickupRequest "1" -- "1..*" Item
+
+class Vehicle {
+}
+class VolunteerDriver {
+}
+class PickupRoute {
+}
+Vehicle "1" -- "0..*" PickupRoute
+VolunteerDriver "1" -- "1..*" Vehicle
+
+class DistributionCenter {
+}
+class Foodbank {
+}
+class H2SEmployee {
+}
+DistributionCenter "1" -- "0..*" H2SEmployee
+Foodbank "1" -- "0..*" NonPerishableFood
+
+class Category {
+    String Name
+}
+class Quality {
+}
+SecondhandArticle "0..*" -- "1" Category
+SecondhandArticle "1" -- "1" Quality
+
+class Client {
+}
+class Delivery {
+}
+Client "0..*" -- "0..*" SecondhandArticle
+Delivery "1" -- "1" SecondhandArticle
+Delivery "1" -- "1" Client
+
+@enduml

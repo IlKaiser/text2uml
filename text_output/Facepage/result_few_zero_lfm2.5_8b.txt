@@ -1,0 +1,59 @@
+@startuml
+
+class User {
+    String ID
+    String Name
+    String Email
+    Date OfBirth
+}
+class Account {
+    String AccountNumber
+    String Type
+    Double MonthlyPrice
+}
+class BusinessAccount extends Account {
+    String CompanyName
+}
+class PersonalAccount extends Account {}
+
+class Customer {
+    String ID
+    String Name
+    String Email
+    Date OfBirth
+}
+
+class Page {
+    String Name
+    Int Visits
+}
+class AdvertisementPage extends Page {
+    // only business-profile users create it
+}
+class Claim {
+    Double CompensationTotal
+    Int calculateCompensationSum()
+}
+class ClaimCase {
+    Double Status
+    String CompensationDecision
+}
+class Report {}
+class Estimator {
+    String AreaOfExpertise
+}
+class CompensationPayment {
+    Date PaymentDate
+}
+
+User "1" -- "1" Account
+BusinessAccount "1..*" Account
+Account "0..*" BusinessAccount
+Page "1..*" Account
+PersonalAccount "0..*" Page
+AdvertisementPage "0..*" Page
+BusinessAccount "0..*" AdvertisementPage
+Claim "0..*" Estimator
+ClaimCase "0..*" CompensationPayment
+
+@enduml

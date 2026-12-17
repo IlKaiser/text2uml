@@ -1,0 +1,34 @@
+@startuml
+class GameBoard{
+  String Layout
+}
+class Tile{
+  String Color
+  Boolean IsHiddenTile
+  Boolean IsActionTile
+  ConnectionPiece SideRightConnection
+  ConnectionPiece SideLeftConnection
+  ConnectionPiece SideTopConnection
+  ConnectionPiece SideBottomConnection
+}
+class Player{
+  String Color
+  Tile CurrentPosition
+}
+class ConnectionPiece{
+  String Status
+}
+class ActionCardDeck{
+  int TotalCards
+}
+class ActionCard{
+  String EffectDescription
+}
+
+GameBoard "1" -- "1..*" Tile
+ConnectionPiece "0..*" -- "1..2" Tile : connects
+ActionCardDeck "1" -- "1..32" ActionCard
+Player "1" -- "1..4" GameBoard
+Player "1" -- "0..*" Tile
+
+@enduml

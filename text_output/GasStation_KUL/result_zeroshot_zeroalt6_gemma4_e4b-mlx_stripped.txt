@@ -1,0 +1,45 @@
+@startuml
+class OilCompany{ String owner, String countrywide_gas_station_network }
+class GasStation{ String site, String pump_owner, String responsible_station_role }
+class Customer{ String refueler, String payer, String refuel_card_applicant_holder, String monthly_turnover, String quality_category, String status }
+class RefuelTurn{ String refueling_transaction, String month, String amount, String payment_alternative }
+class Cash{ String immediate_refuel_turn_payment_medium }
+class Counter{ String cash_payment_location }
+class PersonalCreditCard{ String immediate_refuel_turn_payment_card }
+class RefuelCard{ String fuel_card, String deferred_refuel_turn_payment, String blocked_unblocked_state }
+class MonthlyInvoice{ String invoiced_month, String sent_state, String card_paid_refuel_turn_amounts, String discount, String payment_due, String resend_reminder_state }
+class Discount{ String invoice_reduction, String basis }
+class InvoicePayment{ String invoice_payment_receipt, String prerequisite }
+class Pump{ String gasoline_type, String nozzle_state, String availability_block_state, String active_customer_slot, String automatic_critical_level_block, String temporary_dirt_settling_block }
+class GasolineType{ String particular_gasoline_kind }
+class Nozzle{ String taken_put_back_state, String refueling_start_stop_trigger }
+class Reservoir{ String separate_pump_tank, String current_gasoline_level, String preset_reordering_level, String critical_level, String dirt_risk_at_bottom, String refill_need }
+class Refilling{ String reservoir_refill_action, String any_time_occurrence, String possible_dirt_settling_safety_interval }
+class DailyReport{ String daily_output, String pump_refill_needs, String per_pump_current_gasoline_level, String quantity_to_order }
+class System{ String daily_report_producer }
+
+OilCompany "1" -- "0..*" GasStation
+GasStation "1" -- "0..*" Pump
+Pump "1" -- "1" GasolineType
+Pump "1" -- "1" Reservoir
+Reservoir "1" -- "0..*" Refilling
+Refilling "1" -- "1" Pump
+Reservoir "1" -- "1" Pump
+Pump "1" -- "1" Nozzle
+Pump "1" -- "0..1" Customer
+Pump "1" -- "0..*" RefuelTurn
+Customer "1" -- "0..*" RefuelTurn
+RefuelTurn "1" -- "0..1" Cash
+Cash "1" -- "1" Counter
+RefuelTurn "1" -- "0..1" PersonalCreditCard
+RefuelTurn "1" -- "0..1" RefuelCard
+Customer "1" -- "0..1" RefuelCard
+RefuelCard "1" -- "0..*" MonthlyInvoice
+Customer "1" -- "0..*" MonthlyInvoice
+MonthlyInvoice "1" -- "0..*" RefuelTurn
+MonthlyInvoice "1" -- "0..*" Discount
+MonthlyInvoice "1" -- "0..1" InvoicePayment
+System "1" -- "1" DailyReport
+DailyReport "1" -- "0..*" Pump
+
+@enduml

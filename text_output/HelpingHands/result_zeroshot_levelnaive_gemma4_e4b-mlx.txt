@@ -1,0 +1,43 @@
+@startuml
+' 1 & 2. Classes and Attributes
+class HelpingHandsStore{ String Name, String OperatingRegion }
+class City{ String Name }
+abstract class Item{ String Description}
+class SecondHandArticle { String RFIDTag, String Condition }
+class NonPerishableFood { String ExpirationDate }
+
+class Resident{ String Name, String StreetAddress, String PhoneNumber, String EmailAddress}
+class PickupRequest{ Date RequestedDate, String ItemsDescription}
+class Vehicle{ Integer StorageCapacity}
+class VolunteerDriver{ String AvailabilityDays}
+class PickupRoute{ Date RouteDate}
+class DistributionCenter{ String LocationID}
+class DeliveryOrder{ Date OrderDate}
+
+' 3. Inheritance (Item types)
+Item <|-- SecondHandArticle
+Item <|-- NonPerishableFood
+
+' 4 & 5. Relations and Cardinality
+' H2S Scope
+HelpingHandsStore "1..*" -- "0..*" City
+
+' Pickup Scheduling
+Resident "1..*" -- "0..*" PickupRequest
+PickupRequest "1" -- "0..*" Item
+
+' Logistics (Route)
+Vehicle "1..*" -- "0..*" PickupRoute
+VolunteerDriver "1..*" -- "0..*" PickupRoute
+
+' Items and Processing
+PickupRoute "1..*" -- "0..*" SecondHandArticle
+PickupRoute "1..*" -- "0..*" NonPerishableFood
+
+SecondHandArticle "1" -- "1..*" DistributionCenter
+
+' Delivery Service
+Resident "1..*" -- "0..*" DeliveryOrder
+DeliveryOrder "1" -- "1..*" SecondHandArticle
+
+@enduml

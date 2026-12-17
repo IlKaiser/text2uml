@@ -1,0 +1,81 @@
+@startuml
+' 1 & 2: Classes and Attributes
+class TeamSportsScoutingSystem
+class Club
+class Employee
+class HeadCoach {
+}
+class Director {
+}
+class Scout {
+}
+class HeadScout {
+}
+class ScoutingTeam
+class DesignatedPlayerProfile {
+TargetPositions, PlayerAttributes
+}
+class TargetPosition {
+code, meaning
+}
+class PlayerAttribute {
+name, value
+}
+class Player
+class LongList
+class ShortList
+class ScoutingAssignment
+class ScoutingRound
+class ScoutingReport {
+pros, cons
+}
+class Recommendation
+class ScoutingResult
+class OfficialOffer
+
+' Inheritance (Step 3)
+Employee <|-- HeadCoach
+Employee <|-- Director
+Employee <|-- Scout
+Employee <|-- HeadScout
+
+' 4 & 5: Relations and Cardinality
+TeamSportsScoutingSystem "1" -- "1..*" Employee
+Club "1" -- "1..*" Employee
+
+HeadCoach "1" -- "0..*" DesignatedPlayerProfile
+DesignatedPlayerProfile "1" -- "1..*" TargetPosition
+DesignatedPlayerProfile "1" -- "1..*" PlayerAttribute
+
+Scout "0..*" -- "1" LongList
+LongList "1" -- "0..*" Player
+Player "0..*" -- "0..*" DesignatedPlayerProfile
+
+HeadScout "1" -- "1" LongList
+HeadScout "1" -- "1" ScoutingTeam
+ScoutingTeam "1" -- "0..*" Scout
+
+HeadScout "1" -- "0..*" ScoutingAssignment
+ScoutingAssignment "1" -- "1" Player
+Scout "1" -- "0..*" ScoutingAssignment
+
+ScoutingAssignment "1" -- "1" ScoutingReport
+Scout "1" -- "0..*" ScoutingReport
+ScoutingReport "1" -- "1" Player
+ScoutingReport "1" -- "1" Recommendation
+
+DesignatedPlayerProfile "1" -- "0..*" ScoutingResult
+
+HeadCoach "1" -- "1" HeadScout
+
+ShortList "1" -- "0..*" Player
+
+Player "1" -- "0..*" ScoutingRound
+ScoutingRound "1" -- "1" ScoutingAssignment
+
+HeadScout "1" -- "0..*" Player
+
+Director "1" -- "0..*" OfficialOffer
+OfficialOffer "1" -- "1" Player
+
+@enduml

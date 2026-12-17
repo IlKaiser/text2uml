@@ -1,0 +1,32 @@
+@startuml
+class Patient{ symptoms, followUpRate }
+class Doctor{}
+class Nurse{}
+class Diagnosis{}
+class Illness{ priorityScore, treatmentDatabase }
+class Treatment{ stage, executed, upgradeDowngradeStatus }
+class Consent{ signedForm, retractable }
+class HeadDoctor {
+}
+class HospitalHouseMD {
+}
+
+HeadDoctor --|> Doctor
+HospitalHouseMD --|> Doctor
+
+Patient "1" -- "0..*" Doctor
+Patient "1" -- "0..*" Nurse
+Patient "1" -- "0..*" Diagnosis
+Patient "1" -- "0..*" Consent
+
+Diagnosis "1" -- "0..*" Patient
+Doctor "1" -- "0..*" Diagnosis
+HeadDoctor "1" -- "0..*" Diagnosis
+Illness "1" -- "0..*" Treatment
+Illness "1" -- "0..*" Diagnosis
+Treatment "1" -- "0..*" Illness
+Consent "1" -- "0..*" Treatment
+
+Doctor "1" -- "0..*" Treatment
+
+@enduml

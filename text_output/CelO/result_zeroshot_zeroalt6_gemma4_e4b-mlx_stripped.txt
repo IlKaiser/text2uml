@@ -1,0 +1,29 @@
+@startuml
+class CelOApplication{ }
+class Organizer{ String firstName, String lastName, String emailAddress, String postalAddress, String phoneNumber, String password }
+class Attendee{ String firstName, String lastName, String emailAddress, String password }
+class Account{ String username, String password }
+class EventKind{ String name }
+class Location{ String name, String address }
+class Invitation{ String firstName, String lastName, String emailAddress, String replyState, String attendanceState }
+class Checklist{ }
+class Task{ String description }
+class Event{ DateTime startDateTime, DateTime endDateTime, String occasion }
+
+CelOApplication "1" -- "0..*" Event
+Event "1" -- "1..*" Organizer
+Organizer "1" -- "1" Account
+Attendee "1" -- "0..1" Account
+Event "1" -- "1" EventKind
+Event "1" -- "1" Location
+Organizer "1" -- "0..*" Invitation
+Event "1" -- "0..*" Invitation
+Invitation "1" -- "1" Attendee
+Organizer "1" -- "0..1" Attendee
+Event "1" -- "1" Checklist
+EventKind "1" -- "0..*" Task
+Checklist "1" -- "0..*" Task
+Organizer "1" -- "0..*" Task
+Task "0..*" -- "0..*" Attendee
+
+@enduml

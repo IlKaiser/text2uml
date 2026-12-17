@@ -1,0 +1,70 @@
+## Classes
+
+- BusinessTraveller — name, business-travel role, credit-card provision at finalization, reliability rating basis.
+- HBMS/HMBS — special accommodation-deal booking system, registration, search, offer listing, preliminary-booking competition, finalization, storage, cancellation, reimbursement.
+- BillingInformation — company name, company address.
+- TravelPreference — optional traveller preference or search filter (breakfast included, free wifi, 24/7 front desk, etc.).
+- AccommodationSearch — city, arrival date, departure date, needed room count, room type, minimum hotel rating (stars), tentative budget (max. cost per night), optional preference filters.
+- AccommodationOffer — available hotel offer/deal, search result, travel-period availability.
+- PreliminaryBooking — original preliminary booking option, competition trigger, switch/proceed decision point.
+- PreliminaryBookingInformation — price, city area, hotel rating, key preferences, unique booking identifier.
+- SpecialOffer — competitor-hotel offer, next-24-hour response, best-five candidate.
+- FinalizedBooking — completed booking, payment mode (pre-paid or paid-at-hotel), confirmation state, cancellation state.
+- CreditCardInformation — required finalization data.
+- PaymentMode — pre-paid (immediate payment, no reimbursement), paid-at-hotel (traveller pays during stay).
+- CancellationDeadline — optional booking deadline, before-deadline and after-deadline cancellation effects.
+- PastBookingInformation — stored traveller booking history.
+- ReliabilityRating — rating calculated from past booking information.
+- Hotel — participant role, competitor role, city, address, rating (stars), room availability notices, confirmation duty, hotel-cancellation duty.
+- HotelChain — optional hotel operator.
+- RoomType — single, double, twin, other announced room type.
+- Period — travel period or room-availability period.
+- RoomAvailability — hotel room-type availability for a period, available status, fully-booked status.
+- Confirmation — hotel confirmation for finalized booking, 24-hour deadline.
+- FinancialCompensation — required traveller compensation for hotel cancellation of confirmed booking.
+
+## Relationships
+
+- BusinessTraveller–HBMS/HMBS, 0..* -> 1, they use it for special accommodation-deal booking and register to it.
+- BusinessTraveller–BillingInformation, 1 -> 1, it provides it at registration (company name, company address).
+- BusinessTraveller–TravelPreference, 1 -> 0..*, it may provide optional registration preferences.
+- BusinessTraveller–AccommodationSearch, 1 -> 0..*, it specifies city, arrival date, departure date, needed rooms, room type, minimum stars, max nightly cost, optional preference filters.
+- AccommodationSearch–TravelPreference, 1 -> 0..*, optional further filters for search results.
+- AccommodationSearch–RoomType, 1 -> 1, requested type (single, double, twin, etc.).
+- AccommodationSearch–Period, 1 -> 1, travel period from arrival date to departure date.
+- HBMS/HMBS–AccommodationSearch, 1 -> 0..*, it lists all available hotel offers for the specified travel period.
+- AccommodationSearch–AccommodationOffer, 1 -> 0..*, all available offers in the search results.
+- Hotel–AccommodationOffer, 1 -> 0..*, special accommodation deals/offers from participant hotels.
+- BusinessTraveller–PreliminaryBooking, 1 -> 0..*, it may create one from search results.
+- BusinessTraveller–FinalizedBooking, 1 -> 0..*, it may complete a regular booking or finalize after a preliminary booking.
+- PreliminaryBooking–PreliminaryBookingInformation, 1 -> 1, key parameters (price, city area, hotel rating, key preferences, unique booking identifier).
+- HBMS/HMBS–PreliminaryBookingInformation, 1 -> 0..*, it forwards key parameters to other hotels for competition.
+- PreliminaryBookingInformation–Hotel, 0..* -> 0..*, recipient hotels in competitor role, with traveller preferences and reliability rating.
+- Hotel–SpecialOffer, 1 -> 0..*, competitor hotels may provide special offers during the next 24 hours.
+- PreliminaryBooking–SpecialOffer, 1 -> 0..*, special offers for the traveller’s preliminary booking.
+- HBMS/HMBS–SpecialOffer, 1 -> 5, five best special offers sent to the traveller after the 24-hour deadline.
+- BusinessTraveller–SpecialOffer, 1 -> 0..*, it may switch to a new special offer.
+- BusinessTraveller–PreliminaryBooking, 1 -> 0..*, it may proceed with the original preliminary booking.
+- FinalizedBooking–CreditCardInformation, 1 -> 1, required for finalization in both preliminary and regular paths.
+- BusinessTraveller–CreditCardInformation, 1 -> 0..*, it provides it to finalize a booking.
+- FinalizedBooking–PaymentMode, 1 -> 1, either pre-paid or paid-at-hotel.
+- FinalizedBooking–Hotel, 0..* -> 1, hotel confirmation required within 24 hours.
+- Hotel–Confirmation, 1 -> 0..*, it sends confirmation for finalized bookings.
+- Confirmation–BusinessTraveller, 0..* -> 1, confirmation sent to the traveller.
+- FinalizedBooking–Confirmation, 1 -> 0..1, absent confirmation after 24 hours causes HBMS cancellation.
+- HBMS/HMBS–FinalizedBooking, 1 -> 0..*, it cancels completed bookings without hotel confirmation within 24 hours.
+- HBMS/HMBS–BusinessTraveller, 1 -> 0..*, it reimburses the traveller for an unconfirmed cancelled pre-paid booking.
+- FinalizedBooking–CancellationDeadline, 1 -> 0..1, optional deadline; cancellation before it has no further consequences, cancellation after it causes a 1-night accommodation charge.
+- BusinessTraveller–FinalizedBooking, 1 -> 0..*, it may cancel confirmed bookings.
+- HBMS/HMBS–PastBookingInformation, 1 -> 0..*, it stores all past booking information.
+- BusinessTraveller–PastBookingInformation, 1 -> 0..*, its past booking information supports reliability calculation.
+- PastBookingInformation–ReliabilityRating, 0..* -> 1, calculation basis for traveller reliability.
+- BusinessTraveller–ReliabilityRating, 1 -> 1, its rating accompanies preliminary booking information to competitor hotels.
+- Hotel–RoomAvailability, 1 -> 0..*, it may announce available room types for a specified period.
+- RoomAvailability–RoomType, 0..* -> 1, availability or fully-booked notice for a particular type.
+- RoomAvailability–Period, 0..* -> 1, availability period.
+- Hotel–RoomAvailability, 1 -> 0..*, it may inform HBMS that a particular room type is fully booked.
+- Hotel–HotelChain, 0..* -> 0..1, optional chain operation.
+- Hotel–FinalizedBooking, 1 -> 0..*, hotel-side cancellation of a confirmed booking requires financial compensation.
+- Hotel–FinancialCompensation, 1 -> 0..*, compensation offer required after hotel cancellation of confirmed booking.
+- FinancialCompensation–BusinessTraveller, 0..* -> 1, compensation offered to the affected traveller.

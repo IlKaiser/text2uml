@@ -1,0 +1,65 @@
+@startuml
+
+class Sober {
+    String Name
+}
+class SelfDrivingCar {
+    String LicensePlate
+}
+class CarOwner {
+    String Name
+}
+class Customer {
+    String CustomerNumber
+    String CustomerName
+}
+class LeadCustomer {}
+class TaxiService {
+    DateTime TimeOfPickup
+    DateTime TimeOfDropoff
+    String LocationOfPickup
+    String LocationOfDropoff
+    Double RideDuration
+    Double Distance
+    Double Fee
+}
+class RideHailing {
+    String TypeOfRequest
+    Int NumberOfPassengers
+    Int NumberOfLeadCustomer
+    String NameOfLeadCustomer
+}
+class RideSharing {
+    Int NumberOfCustomers
+    String NamesOfCustomers
+}
+class NegotiatedFee {
+    Double Amount
+}
+class SoberApp {}
+class ImageRecognitionSystem {
+    String Algorithm
+}
+class Accident {
+    Date AccidentDate
+    String AccidentLocation
+    Double DamageAmount
+}
+
+RideHailing --|> TaxiService
+RideSharing --|> TaxiService
+LeadCustomer --|> Customer
+
+Sober "1" -- "0..*" SelfDrivingCar
+Sober "1" -- "0..*" TaxiService
+SelfDrivingCar "0..*" -- "1" CarOwner
+SelfDrivingCar "1" -- "0..*" TaxiService
+RideHailing "0..*" -- "1" LeadCustomer
+RideHailing "1" -- "1..6" Customer
+RideSharing "1" -- "1..10" Customer
+SoberApp "1" -- "0..*" RideHailing
+ImageRecognitionSystem "1" -- "0..*" RideHailing
+RideSharing "1" -- "1" NegotiatedFee
+SelfDrivingCar "1" -- "0..*" Accident
+
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+' Define Base Classes and Attributes
+class EBike{
+}
+class Frame{ material=steel }
+class DriveSystem{
+}
+class Wheel{
+}
+class Motor{
+}
+class Battery{ stored energy(Wh, Watt-hours), removable }
+
+' Controller Hierarchy (Inheritance)
+abstract class Controller{ state{On,Off,Charging} }
+class BasicController {
+}
+class AdvancedController { estimate next Date inspection maintenance }
+
+' Define Relations and Cardinality
+
+' EBike components
+EBike "1" -- "1" Frame
+EBike "1" -- "1" DriveSystem
+EBike "1" -- "1" Controller
+EBike "1" -- "1" Battery
+
+' Frame constraints
+Frame "1" -- "2" Wheel
+
+' Drive System components
+DriveSystem "1" -- "1..*" Motor
+
+' Control relationships
+Controller "1" -- "1" Battery
+Controller "1" -- "1" DriveSystem
+
+' Inheritance (Specialization)
+Controller <|-- BasicController
+Controller <|-- AdvancedController
+
+@enduml

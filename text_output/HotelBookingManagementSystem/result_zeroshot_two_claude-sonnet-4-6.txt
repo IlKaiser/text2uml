@@ -1,0 +1,46 @@
+@startuml
+
+class Traveller { String Name }
+class BillingInformation { String CompanyName, String Address }
+class TravelPreference { String Type, String Description }
+class Search { String City, Date ArrivalDate, Date DepartureDate, int NumberOfRooms, String RoomType, int MinHotelRating, float MaxCostPerNight }
+class HotelOffer { float Price, String CityArea, int HotelRating, String KeyPreferences }
+class Booking { String UniqueBookingIdentifier, Date CancellationDeadline, String Status }
+class PreliminaryBooking { float Price, String CityArea, int HotelRating, String KeyPreferences }
+class FinalizedBooking { String PaymentType }
+class PrePaidBooking { float AmountPaid }
+class PaidAtHotelBooking { float AmountDue }
+class SpecialOffer { float Price, Date SubmissionDate }
+class CreditCardInformation { String CardNumber, String CardHolder, Date ExpirationDate }
+class Hotel { String Name, String Address, int StarRating }
+class HotelChain { String Name }
+class City { String Name }
+class RoomTypeAvailability { String RoomType, Date PeriodStart, Date PeriodEnd, boolean FullyBooked }
+class ReliabilityRating { float Score }
+class Confirmation { Date ConfirmationDate }
+class FinancialCompensation { float Amount, String Reason }
+
+Traveller "1..1" -- "1..1" BillingInformation
+Traveller "0..*" -- "0..*" TravelPreference
+Traveller "1..1" -- "0..*" Search
+Traveller "1..1" -- "0..*" Booking
+Traveller "1..1" -- "1..1" ReliabilityRating
+Traveller "1..1" -- "0..1" CreditCardInformation
+Search "0..*" -- "0..*" TravelPreference
+Search "1..1" -- "0..*" HotelOffer
+Booking "1..1" -- "0..*" HotelOffer
+Booking <|-- PreliminaryBooking
+Booking <|-- FinalizedBooking
+FinalizedBooking <|-- PrePaidBooking
+FinalizedBooking <|-- PaidAtHotelBooking
+PreliminaryBooking "1..1" -- "0..*" SpecialOffer
+FinalizedBooking "1..1" -- "0..1" Confirmation
+FinalizedBooking "0..*" -- "0..1" FinancialCompensation
+Hotel "0..*" -- "1..1" City
+Hotel "0..*" -- "0..1" HotelChain
+Hotel "1..1" -- "0..*" RoomTypeAvailability
+Hotel "1..1" -- "0..*" HotelOffer
+Hotel "1..1" -- "0..*" SpecialOffer
+Hotel "1..1" -- "0..*" Confirmation
+
+@enduml

@@ -1,0 +1,65 @@
+@startuml
+class Facepage{}
+class Manager{
+    String conviction
+    String basis
+}
+class User{
+    String ID
+    String name
+    String email
+    Date dateOfBirth
+}
+class Form{
+    String ID
+    String name
+    String email
+    Date dateOfBirth
+}
+class DatabaseSystem{}
+class Account{
+    String accountNumber
+}
+class BusinessAccount{
+    String companyName
+    Double monthlyFee
+}
+class PersonalAccount{}
+class Company{
+    String name
+}
+class FriendRequest{}
+class Page{
+    String pageName
+    Int numberOfVisits
+    List<String> loggedFields
+}
+class Privilege{}
+class AdvertisementPage{
+    Double bounceRate
+    Double clickThroughRate
+    Double conversionRate
+}
+class TermsOfUse{}
+
+Facepage "1" -- "0..*" User
+Facepage "1" -- "1" TermsOfUse
+Facepage "1" -- "1..*" Manager
+
+User "1" -- "1" Form
+User "1" -- "1" Account
+PersonalAccount "1" -- "0..*" User
+BusinessAccount "1" -- "1" Company
+FriendRequest "1" -- "0..*" PersonalAccount
+
+DatabaseSystem "1" -- "0..*" Account
+Account "1" -- "0..*" Page
+
+Account <|-- BusinessAccount
+Account <|-- PersonalAccount
+Page <|-- AdvertisementPage
+
+PersonalAccount "1" -- "0..*" Privilege
+Privilege "0..*" -- "1" Page
+
+@enduml

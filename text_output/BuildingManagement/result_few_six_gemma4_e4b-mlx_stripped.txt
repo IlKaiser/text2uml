@@ -1,0 +1,50 @@
+@startuml
+abstract class User {
+    String username
+    String emailAddress
+    String password
+}
+class Administrator {
+    String idCardNumber
+}
+User <|-- Administrator
+
+class Webportal {
+    String versionNumber
+    String urlAddress
+}
+class Building {
+    Int id
+    String name
+    String energyClass
+    String address
+    Int yearOfConstruction
+}
+class Entry {
+    String name
+}
+abstract class Entry
+class TextualEntry
+Entry <|-- TextualEntry
+class NumericEntry {
+    Double value
+    String unit
+}
+Entry <|-- NumericEntry
+
+class Image {
+    String fileName
+}
+class Comment {
+    String content
+    Date timestamp
+}
+
+Webportal "1" -- "0..*" Building
+Building "1" -- "0..*" Entry
+Building "1" -- "0..*" Image
+User "1" -- "0..*" Building
+Building "1" -- "0..*" Comment
+User "1" -- "0..*" Comment
+
+@enduml

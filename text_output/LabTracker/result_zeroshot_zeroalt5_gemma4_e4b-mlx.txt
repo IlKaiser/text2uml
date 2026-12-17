@@ -1,0 +1,41 @@
+@startuml
+class LabTracker{}
+class Doctor{ numericPractitionerNumber, fullName, address, phoneNumber, digitalSignatureImage }
+class Patient{ healthNumber, firstName, lastName, dateOfBirth, address, phoneNumber }
+class Requisition{ validFromDate }
+class Test{ duration, accessCategory}
+class TestGroup{}
+class LabNetwork{}
+class RepetitionPattern{ numberOfTimes, interval}
+class TestResult{ outcome}
+class Report{}
+class Sample{}
+class Appointment{ date, startTime, endTime}
+class AppointmentConfirmation{ confirmationNumber, date, startTime, endTime, labName, labRegistrationNumber}
+class Lab{ name, registrationNumber, address, changeCancellationFee}
+class BusinessHours{ day, startTime, endTime}
+
+LabTracker "1" -- "0..*" Doctor
+LabTracker "1" -- "0..*" Patient
+Doctor "1" -- "0..*" Requisition
+Patient "1" -- "0..*" Requisition
+Doctor "1" -- "0..*" Patient
+Requisition "1" -- "1..*" Test
+TestGroup "1" -- "0..*" Test
+LabNetwork "1" -- "0..*" Test
+Requisition "1" -- "0..1" RepetitionPattern
+Requisition "1" -- "0..*" TestResult
+Test "1" -- "0..*" TestResult
+TestResult "1" -- "1" Report
+Doctor "1" -- "0..*" TestResult
+Patient "1" -- "0..*" TestResult
+Test "1" -- "0..*" Appointment
+Test "1" -- "0..1" Sample
+Patient "1" -- "0..*" Appointment
+Requisition "1" -- "0..*" Appointment
+Lab "1" -- "0..*" Appointment
+Appointment "1" -- "1" AppointmentConfirmation
+Lab "1" -- "0..*" BusinessHours
+Lab "0..*" -- "0..*" Test
+
+@enduml

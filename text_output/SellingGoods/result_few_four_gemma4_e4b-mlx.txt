@@ -1,0 +1,16 @@
+@startuml
+class Customer{ String address, String VATNumber }
+class Product{ Int currentStock }
+class Order{ Date paymentTime, Date shippingTime }
+class Invoice{}
+class OrderLine{ Int quantityOrdered}
+class Shipment{ String status}
+
+Customer "1" -- "0..*" Order
+Order "1" -- "1..*" OrderLine
+Product "1" -- "0..*" OrderLine
+Order "1" -- "0..1" Invoice
+Shipment "1" -- "1..*" OrderLine
+OrderLine "0..*" -- "0..*" Shipment
+
+@enduml

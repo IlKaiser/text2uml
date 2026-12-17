@@ -1,0 +1,40 @@
+@startuml
+class Aircraft{ String name, String type, Integer yearOfManufacture, Date nextInspectionDate }
+class PassengerAircraft{ Integer seatsCount }
+class Flight { String flightNumber, Date date }
+class Passenger { String name, String passportNumber }
+class Ticket { String ticketNumber, Currency price, Boolean upgradeDesired }
+class SeatCategory { String designation, Boolean offersEntertainmentProgram, Integer numberOfSeats }
+class Airline { String name }
+class FlightAttendant { String name, Date dateOfEmployment, Boolean isChiefStewardOrStewardess }
+class Pilot { String name, Date dateOfEmployment, String license }
+class Airport { String name, String address, Integer numberOfRunways }
+
+PassengerAircraft --|> Aircraft: inherits
+
+' Passenger and Ticket/Flight relationship (Ticket acts as an association class)
+Passenger "1..*" -- "1..*" Ticket
+Flight "1..*" -- "1..*" Ticket
+
+' Aircraft relationships
+Airline "0..*" -- "0..*" Aircraft
+Airport "1" -- "0..*" Aircraft: home airport
+
+' PassengerAircraft and SeatCategory relationship
+PassengerAircraft "1..*" -- "0..*" SeatCategory
+
+' Ticket and SeatCategory relationship
+SeatCategory "1..*" -- "0..*" Ticket: applies to
+
+' Airline employment relationships
+Airline "1" -- "0..*" FlightAttendant
+Airline "1" -- "0..*" Pilot
+
+' Flight operational relationships
+Airport "1" -- "0..*" Flight: departure airport
+Airport "1" -- "0..*" Flight: destination airport
+
+' Crew assignments (Many-to-many)
+FlightAttendant "1..*" -- "0..*" Flight
+Pilot "0..*" -- "0..*" Flight
+@enduml

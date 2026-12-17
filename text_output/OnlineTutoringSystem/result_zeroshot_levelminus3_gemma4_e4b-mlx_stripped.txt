@@ -1,0 +1,35 @@
+@startuml
+class Student{ String name, String emailAddress }
+class Tutor{ String bankAccount, String weeklyAvailability }
+class Subject{ String type }
+class TutoringOffer{ String expertiseLevel, double hourlyPrice }
+class TutoringRequest{ String requiredLevel, Date targetDateTime }
+class TutoringSession{ DateTime agreedTime }
+class FollowUpTutoringSession{}
+class Payment{ String method, double sessionPrice }
+class TutorOfTheMonthAward{}
+
+Tutor --|> Student
+
+' Relationships
+Tutor "1..*" -- "0..*" TutoringOffer : offers in
+TutoringOffer "1" -- "1..*" Subject : relates to
+
+Student "1..*" -- "0..*" TutoringRequest : makes
+Tutor "1..*" -- "0..*" TutoringRequest : receives
+
+TutoringRequest "1" -- "1" TutoringSession : leads to
+
+' Session relationships
+Student "1..*" -- "0..*" TutoringSession : attends
+Tutor "1..*" -- "0..*" TutoringSession : attends
+TutoringSession "0..1" -- "0..1" FollowUpTutoringSession : continues with
+
+' Payment and Award
+Student "1..*" -- "0..*" Payment : makes
+TutoringSession "1" -- "1" Payment : results in
+
+Tutor "0..*" -- "0..*" TutorOfTheMonthAward : receives
+Subject "1..*" -- "0..*" TutorOfTheMonthAward : awarded for
+
+@enduml

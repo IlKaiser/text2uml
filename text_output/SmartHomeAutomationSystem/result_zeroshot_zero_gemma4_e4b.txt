@@ -1,0 +1,46 @@
+@startuml
+class SHAS{ String infrastructureMap }
+class User{}
+class SmartHome{ String physicalAddress }
+class Room{}
+class Sensor{ String deviceId, Boolean isActive, Boolean isActivated }
+class Actuator{ String deviceId, Boolean isActive, Boolean isActivated, String type }
+class SensorReading{ Float measuredValue, Date timestamp }
+class ControlCommand{ String commandName, Date timestamp, String status }
+class ActivityLog{}
+class AutomationRule{ Precondition precondition, Sequence actionSequence, Boolean isActive, Boolean isDeactivated }
+class Owner{}
+class Precondition{ String expression }
+class RelationalTerm{}
+
+SHAS "1" -- "0..*" SmartHome
+SmartHome "1" -- "1..*" Room
+Room "1" -- "0..*" Sensor
+Room "1" -- "0..*" Actuator
+Sensor "1" -- "0..*" SensorReading
+Actuator "1" -- "0..*" ControlCommand
+
+SHAS "1" -- "1" ActivityLog
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+
+Owner "1" -- "0..*" SmartHome
+Owner "1" -- "0..*" AutomationRule
+
+AutomationRule "1" -- "1" Precondition
+AutomationRule "1" -- "0..*" ControlCommand
+
+Precondition "1" -- "1..*" RelationalTerm
+
+' Self-reference for dependency/conflict
+AutomationRule "0..*" -- "0..*" AutomationRule
+
+' Atomic references from RelationalTerm to other classes
+RelationalTerm "0..*" -- "0..*" Room
+RelationalTerm "0..*" -- "0..*" Sensor
+RelationalTerm "0..*" -- "0..*" Actuator
+RelationalTerm "0..*" -- "0..*" SensorReading
+RelationalTerm "0..*" -- "0..*" ControlCommand
+
+SHAS "1" -- "0..*" AutomationRule
+@enduml

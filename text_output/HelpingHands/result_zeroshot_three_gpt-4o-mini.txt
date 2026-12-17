@@ -1,0 +1,23 @@
+@startuml
+
+class H2S{ String Name, String Location }
+class Resident{ String Name, String StreetAddress, String PhoneNumber, String EmailAddress, String ItemDescription }
+class PickupVehicle{ String VehicleID, String StorageSpace }
+class VolunteerDriver{ String Name, String AvailableDays }
+class Pickup{ Time ScheduledTime }
+class DistributionCenter{ String Location }
+class Article{ String Description, String RFIDTag, String Category }
+class FoodBank{ String Location }
+class Client{ String Name, String Address }
+
+H2S "1..1" -- "0..*" Resident
+H2S "1..1" -- "0..*" PickupVehicle
+H2S "1..*" -- "0..*" VolunteerDriver
+H2S "1..1" -- "0..1" DistributionCenter
+DistributionCenter "1..1" -- "0..*" Article
+DistributionCenter "1..1" -- "0..1" FoodBank
+Resident "1..1" -- "0..*" Pickup
+Pickup "1..1" -- "0..1" VolunteerDriver
+VolunteerDriver "0..*" -- "0..*" Client
+
+@enduml

@@ -1,0 +1,104 @@
+@startuml
+
+class H2SLocation{
+}
+
+class Resident{
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String EmailAddress
+}
+
+class Pickup{
+    String GeneralItemDescription
+    Date RequestedWeekday
+    Time ScheduledTimeSlot
+    Date PickupDate
+}
+
+abstract class Item{
+    String Description
+    Double Weight
+    String Dimensions
+}
+
+class SecondHandArticle extends Item{
+    String Quality
+    String ResidentDescription
+    String EmployeeCorrectedDescription
+    Boolean IsUsable
+}
+
+class NonPerishableFood extends Item{
+}
+
+class Vehicle{
+    Double AvailableStorageSpace
+}
+
+class VolunteerDriver{
+    String Name
+    Set<DayOfWeek> AvailableDays
+}
+
+class PickupRoute{
+    Date RouteDate
+}
+
+class DistributionCenter{
+}
+
+class FoodBank{
+}
+
+class Employee{
+    String Name
+}
+
+class RFIDDevice{
+    String TagID
+}
+
+class Category{
+    String Name
+    Integer CategoryID
+}
+
+class Delivery{
+    Date DeliveryDate
+}
+
+H2SLocation "1" -- "0..*" DistributionCenter
+H2SLocation "1" -- "0..*" Vehicle
+H2SLocation "1" -- "0..*" Employee
+H2SLocation "1" -- "0..*" VolunteerDriver
+H2SLocation "1" -- "0..*" FoodBank
+
+Resident "1" -- "0..*" Pickup
+Pickup "1" -- "1..*" Item
+
+Resident "0..*" -- "0..*" Category
+
+PickupRoute "1" -- "1" Vehicle
+PickupRoute "1" -- "1" VolunteerDriver
+PickupRoute "1" -- "1..*" Pickup
+
+PickupRoute "1" -- "1" DistributionCenter
+PickupRoute "1" -- "1" FoodBank
+
+Employee "1" -- "0..*" SecondHandArticle
+
+SecondHandArticle "1" -- "1" RFIDDevice
+SecondHandArticle "0..*" -- "1" Category
+
+DistributionCenter "1" -- "0..*" Delivery
+
+Delivery "1" -- "1" Resident
+Delivery "1" -- "1..*" SecondHandArticle
+Delivery "1" -- "1" VolunteerDriver
+
+Item <|-- SecondHandArticle
+Item <|-- NonPerishableFood
+
+@enduml

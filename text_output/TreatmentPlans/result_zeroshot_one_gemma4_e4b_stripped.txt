@@ -1,0 +1,26 @@
+@startuml
+class Hospital{ String Name, String Location }
+class Doctor{ String Name, String Credentials }
+class Patient{ String ID, String Details }
+class ExamType{ String TypeName }
+class Examination{ DatePerformed, Result }
+class Problem{ String Description, String Code }
+class TreatmentPlan{ String PlanID, String Details }
+class ActualTreatment{ DateStarted, Notes }
+class MedicalAction{ String Description, String Type }
+
+Doctor "1" -- "0..*" Hospital : works for
+Patient "1" -- "0..*" Problem
+Problem "1" -- "0..*" TreatmentPlan
+ExamType "1" -- "1..*" TreatmentPlan : advised in
+Hospital "0..*" -- "0..*" ExamType : has permission for
+
+Examination "1" -- "1" ExamType
+ActualTreatment "1" -- "1" Problem
+ActualTreatment "1..*" -- "0..*" Examination
+ActualTreatment "1..*" -- "0..*" MedicalAction
+
+Doctor "1" -- "0..*" Patient : treats
+Hospital "1" -- "0..*" Examination : performs at
+
+@enduml

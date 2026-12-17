@@ -1,0 +1,72 @@
+@startuml
+
+class Hospital {
+    String Name
+}
+class Doctor {
+    String Name
+    Boolean Suspended
+}
+class Patient {
+    String Name
+}
+class Examination {
+    String Type
+}
+class ExaminationType {
+    String Value
+}
+class Permission {
+    String Type
+}
+class Problem {
+    String Name
+}
+class TreatmentPlan {
+    String Id
+}
+class ActualTreatment {
+}
+class MedicalAction {
+    String Description
+}
+class Invoice {
+    Int Number
+    Double Discount
+    String status
+}
+class InvoiceLine {
+    Int Number
+}
+class GasStation {
+    String Name
+}
+class Pump {
+    String Type
+    Boolean InUse
+    Double RefillThreshold
+    Boolean Blocked
+}
+class RefuelTurn {
+    Int RefuelTurnNumber
+}
+class CashTurn {}
+
+class Hospital "1" -- "0..*" GasStation
+class GasStation "1" -- "0..*" Pump
+class Doctor "1" -- "0..*" Patient
+class Doctor "1" -- "1 -> 0..*" Examination
+class Examination "1" -- "0..*" ExaminationType
+class Hospital "1" -- "0..*" Permission
+class Hospital "1" -- "1 -> 0..*" Pump
+class TreatmentPlan "1" -- "1 -> 0..*" Problem
+class Doctor "1" -- "0..*" ActualTreatment
+class ActualTreatment "1" -- "0..*" InvoiceLine
+class Invoice "1" -- "0..*" ClaimCase
+class ClaimCase "1" -- "0..*" CompensationPayment
+class Claim "1" -- "0..*" Claim
+class Estimator "1" -- "0..*" AreaOfExpertise
+class Pump "1" -- "0..*" RefuelTurn
+class InvoiceLine "1" -- "0..*" RefuelTurn
+
+@enduml

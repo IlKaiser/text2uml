@@ -1,0 +1,108 @@
+@startuml
+!theme cerulean
+
+' Step 1 & 2: Classes and Attributes
+class WebPortal {
+    String versionNumber
+    String urlAddress
+}
+class Catalog {
+    List<Building> buildings
+    Map<String, Double> energyData
+}
+class Building {
+    String uniqueID
+    String name
+    String energyClass
+    String address
+    Int yearOfConstruction
+    Set<Image> images
+    Image profilePhoto
+}
+abstract class AdditionalEntry {
+    String name
+    Boolean optionalPublicRelease
+}
+class TextualEntry extends AdditionalEntry {
+    String textualInformation
+}
+class NumericEntry extends AdditionalEntry {
+    Double floatingPointNumber
+    String unitText
+}
+class Image {
+    String fileName
+}
+class User {
+    String uniqueUserName
+    String emailAddress
+    String password
+    String activationState
+    Boolean hasLoginRole
+    Boolean hasBuildingOwnerRole
+}
+class Administrator extends User {
+    String idCardNumber
+    Boolean hasSetupRole
+    Boolean hasDeletionRole
+}
+class Comment {
+    String author
+    Building targetBuilding
+    Constraint otherOwnerConstraint
+}
+class Registration {
+    Boolean isComplete
+    Date registrationDate
+}
+class ConfirmationLink {
+    String emailAddress
+    Boolean isConfirmed
+}
+class System {
+    Boolean supportsFullTextSearch
+    List<Check> checks
+}
+class FullTextSearch {
+    String searchFunctionDetails
+}
+class UseCaseModel {
+    Int numberOfUseCases
+    Set<String> relationships
+}
+abstract class UseCase {
+    String name
+}
+
+' Step 3, 4 & 5: Relations and Cardinality
+WebPortal "1" -- "1" Catalog
+WebPortal "1" -- "0..*" User
+WebPortal "1" -- "0..*" Visitor
+Visitor "1" -- "0..*" Registration
+Registration "1" -- "1" WebPortal
+Registration "1" -- "1" User
+System "1" -- "0..*" Registration
+Registration "1" -- "1" ConfirmationLink
+
+' Building relationships
+Building "1" -- "1" User : owner
+Building "1" -- "0..*" AdditionalEntry
+Building "1" -- "1" Image : profile photo
+
+' Entry subtypes
+AdditionalEntry <|-- TextualEntry
+AdditionalEntry <|-- NumericEntry
+
+' Visitor/Entry visibility (simplified)
+AdditionalEntry "0..1" -- "0..*" Visitor
+
+' Use Case relationships
+UseCaseModel "1" -- "0..*" UseCase
+UseCase "0..*" -- "0..*" UseCase : generalization
+
+' Comment relationships
+User "1" -- "0..*" Comment
+Building "1" -- "0..*" Comment
+Administrator "1" -- "0..*" Comment
+
+@enduml

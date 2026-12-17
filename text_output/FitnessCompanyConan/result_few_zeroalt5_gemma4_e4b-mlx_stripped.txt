@@ -1,0 +1,25 @@
+@startuml
+class FitnessCompany{ String name, String databaseScope, String centerOperator }
+class FitnessCenter{ String uniqueName, String atomicAddress, String cityPresence }
+class Room{ String number, Int maximumCapacity }
+class Person{ String firstName, String familyName, Date birthDate }
+class Trainer{ String diploma, Boolean internPossibility}
+class Session{ Date date, Time startHour, String subtype}
+class IndividualSession{
+}
+class GroupSession{ String type}
+
+FitnessCompany "1" -- "1..*" FitnessCenter
+FitnessCenter "1" -- "1..*" Room
+FitnessCenter "1" -- "0..*" Session
+Room "1" -- "0..*" Session
+
+Person <|-- Trainer
+Session <|-- IndividualSession
+Session <|-- GroupSession
+
+Person "0..*" -- "0..*" Session
+Trainer "1" -- "0..*" GroupSession
+IndividualSession "1" -- "0..1" Trainer
+
+@enduml

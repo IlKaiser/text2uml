@@ -1,0 +1,63 @@
+@startuml
+class SHAS{ operationalState }
+class User{}
+class AutomationTask{}
+class SmartHome{ physicalAddress }
+class Owner{}
+class Room{}
+class SensorDevice{ uniqueDeviceId, activationState, type }
+class ActuatorDevice{ uniqueDeviceId, activationState, type }
+class DeviceType{ name }
+class InfrastructureMap{}
+class SensorReading{ value, timestamp }
+class ControlCommand{ commandName, timestamp, status }
+class ActivityLog{}
+class Alert{}
+class AutomationRule{}
+class Precondition{}
+class BooleanExpression{}
+class RelationalTerm{}
+class BooleanOperator{}
+class Action{}
+class RuleHierarchy{}
+class RuleTrigger{ timestamp }
+
+SHAS "1" -- "0..*" User
+User "0..*" -- "0..*" AutomationTask
+SHAS "1" -- "0..*" SmartHome
+SmartHome "1" -- "1" Owner
+SmartHome "1" -- "1..*" Room
+Room "1" -- "0..*" SensorDevice
+Room "1" -- "0..*" ActuatorDevice
+SensorDevice "1" -- "1" DeviceType
+ActuatorDevice "1" -- "1" DeviceType
+SHAS "1" -- "1" InfrastructureMap
+SHAS "1" -- "0..*" SensorDevice
+SHAS "1" -- "0..*" ActuatorDevice
+SensorDevice "1" -- "0..*" SensorReading
+ActuatorDevice "1" -- "0..*" ControlCommand
+SHAS "1" -- "0..*" ActivityLog
+SmartHome "1" -- "1" ActivityLog
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+SmartHome "1" -- "0..*" Alert
+Owner "1" -- "0..*" Alert
+Alert "0..*" -- "0..*" AutomationRule
+Owner "1" -- "0..*" AutomationRule
+AutomationRule "1" -- "1" Precondition
+AutomationRule "1" -- "1" Action
+Precondition "1" -- "1" BooleanExpression
+BooleanExpression "1" -- "1..*" RelationalTerm
+BooleanExpression "1" -- "0..*" BooleanOperator
+RelationalTerm "0..*" -- "0..*" Room
+RelationalTerm "0..*" -- "0..*" SensorDevice
+RelationalTerm "0..*" -- "0..*" ActuatorDevice
+RelationalTerm "0..*" -- "0..*" SensorReading
+RelationalTerm "0..*" -- "0..*" ControlCommand
+Action "1" -- "1..*" ControlCommand
+AutomationRule "0..*" -- "0..*" AutomationRule
+RuleHierarchy "1" -- "0..*" AutomationRule
+SHAS "1" -- "0..*" RuleTrigger
+AutomationRule "1" -- "0..*" RuleTrigger
+
+@enduml

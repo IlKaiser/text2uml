@@ -1,0 +1,63 @@
+@startuml
+
+class OTS {}
+class Tutor {
+    String Name
+    String Email
+    String BankAccount
+}
+class Student {
+    String Name
+    String Email
+}
+class Subject {
+    String Name
+}
+class TutoringOffer {
+    String LevelOfExpertise
+    Double HourlyPrice
+}
+class TutoringRequest {
+    String LevelOfTutoring
+    Date TargetDateTime
+}
+class TutoringSession {
+    DateTime AgreedTime
+}
+class FollowUpTutoringSession {
+    DateTime AgreedTime
+}
+class Cancellation {
+    String CancelledBy
+    Double PenaltyPercentage
+}
+class Payment {
+    String Method
+    Double SessionPrice
+}
+class WeeklyAvailability {
+    String DayOfWeek
+    String TimeSlot
+}
+class TutorOfTheMonthAward {
+    Date AwardDate
+}
+
+Tutor "0..*" -- "0..*" Subject
+Tutor "1" -- "0..*" TutoringOffer
+TutoringOffer "0..*" -- "1" Subject
+Tutor "1" -- "0..*" WeeklyAvailability
+Student "1" -- "0..*" TutoringRequest
+TutoringRequest "0..*" -- "1" TutoringOffer
+TutoringRequest "1" -- "0..1" TutoringSession
+TutoringSession "1" -- "0..*" FollowUpTutoringSession
+TutoringSession "0..*" -- "1" Tutor
+TutoringSession "0..*" -- "1" Student
+TutoringSession "1" -- "0..1" Payment
+TutoringSession "1" -- "0..1" Cancellation
+TutorOfTheMonthAward "0..*" -- "1" Tutor
+TutorOfTheMonthAward "0..*" -- "1" Subject
+OTS "1" -- "0..*" TutorOfTheMonthAward
+Tutor --|> Student
+
+@enduml

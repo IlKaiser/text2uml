@@ -1,0 +1,40 @@
+@startuml
+class Carowner{
+}
+class Car{
+    Date accidentdate
+    String accident_location
+    Double damageamount
+}
+abstract class Taxiservice{
+    Time timeofpickup
+    Time timeofdropoff
+    Location locationofpickup
+    Location locationofdropoff
+    Time rideduration
+    Distance distance
+}
+class Ridehailing{
+    Double fee
+    String typeofrequest
+    Int numberofpassengers
+}
+class Ridesharing{
+    Double upfront_negotiatedfee
+    Int numberofallcustomers
+    List<String> names_of_all_customers
+}
+class Customer{
+    Int number
+    String name
+}
+
+Taxiservice <|-- Ridehailing
+Taxiservice <|-- Ridesharing
+
+Carowner "1" -- "1..*" Car
+Customer "1..*" -- "1" Ridehailing
+Customer "1..*" -- "0..*" Ridesharing
+Car "1" -- "0..*" Taxiservice
+
+@enduml

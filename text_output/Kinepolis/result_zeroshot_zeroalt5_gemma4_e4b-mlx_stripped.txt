@@ -1,0 +1,79 @@
+@startuml
+class Kinepolis{
+}
+class Cinema{
+}
+class Town{
+}
+class Theatre{
+    String seatCount
+    String dailyShows
+}
+class Seat{
+    String seatNumber
+    String availabilityForAShow
+}
+class Movie{
+}
+class MovieCopy{
+}
+class Show{
+    Date date
+    Time startTime
+    Boolean websitePublicationStatus
+}
+class Program{
+}
+class Website{
+}
+class Person_Customer{
+}
+class SeatReservation{
+}
+class CreditCard{
+}
+class SeatOffer{
+    String acceptState
+    String declineState
+    String expiryState
+}
+class FreeTicket{
+}
+class EntranceTicket{
+    String seatNumber
+}
+class TicketingDesk{
+}
+class Display{
+    Integer availableSeatCount
+    Integer theatreSeatCountBasis
+}
+
+Kinepolis "1" -- "2..*" Cinema
+Cinema "1" -- "1" Town
+Cinema "1" -- "2..*" Theatre
+Theatre "1" -- "0..*" Show
+Show "0..*" -- "1" Movie
+Movie "1" -- "0..*" MovieCopy
+Cinema "1" -- "0..*" MovieCopy
+MovieCopy "1" -- "1" Cinema
+Program "1" -- "0..*" Show
+Website "1" -- "0..*" Show
+Website "1" -- "0..*" SeatReservation
+Show "1" -- "0..*" SeatReservation
+Person_Customer "1" -- "0..*" SeatReservation
+SeatReservation "1" -- "1" CreditCard
+SeatReservation "1" -- "1" Seat
+Kinepolis "1" -- "0..*" Show
+SeatReservation "1" -- "0..1" SeatOffer
+Person_Customer "1" -- "0..*" SeatOffer
+SeatOffer "0..1" -- "0..1" FreeTicket
+Person_Customer "1" -- "0..*" FreeTicket
+Person_Customer "1" -- "0..*" EntranceTicket
+Show "1" -- "0..*" EntranceTicket
+EntranceTicket "1" -- "1" Seat
+Theatre "1" -- "0..*" Seat
+TicketingDesk "1" -- "1" Display
+Display "1" -- "1" Show
+
+@enduml

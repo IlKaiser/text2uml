@@ -1,0 +1,42 @@
+@startuml
+class Company{ }
+class Bus{ linenumber }
+class Line_BusLine{ name, destination, pricecategory, routes, frequency }
+class Trajectory{ status, shorter, bifurcation, endpoints }
+class BusOnTrajectory{ }
+class TownAuthorities{ }
+class MENSOticket{ season ticket, valid 1 year, price unknown advance }
+class MensoTrip{ tripdatetime, line }
+class MENSOcard{ }
+class TicketMachine{ next bus door }
+class Invoice{ monthly, total amount, discount up to 20% }
+class InvoiceLine{ }
+class Payment{ }
+class Customer{ name, homeaddress, officeaddress, workinghours, travelling patterns }
+class MENSOuser {
+}
+
+Customer <|-- MENSOuser
+
+Company "1" -- "0..*" Bus : owns
+Company "1" -- "0..*" Trajectory : possesses
+Bus "1..*" -- "1..*" BusOnTrajectory
+BusOnTrajectory -- Trajectory
+
+Line_BusLine "1" -- "0..*" Bus : uses
+Line_BusLine "0..*" -- "0..*" Trajectory : groups overlapping
+
+Company "0..*" -- "0..*" TownAuthorities : asks approval
+
+MensoTrip "1" -- "1" MENSOcard : via
+MensoTrip "1" -- "1" TicketMachine : on
+
+Invoice "1" -- "1..*" InvoiceLine : contains
+Customer "1" -- "0..*" Invoice : invoiced
+
+MENSOuser "1" -- "0..*" MensoTrip : subscribes (via data)
+MensoTrip "0..*" -- "0..*" Invoice : collected
+
+Invoice "1" -- "0..*" Payment : paid_by
+
+@enduml

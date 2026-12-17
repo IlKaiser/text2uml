@@ -1,0 +1,17 @@
+@startuml
+abstract class ScientificArticle{ String DOI, String Title }
+class Person{ String ID, String PhoneNumber }
+class Institution{ String Code }
+class Publisher{ String Name }
+class Journal{ String Name, Double ImpactFactor }
+class PeerReviewedPaper extends ScientificArticle{ Int CitationCount }
+class TechnicalReport extends ScientificArticle{}
+
+Person "1" -- "0..*" Institution
+ScientificArticle "1" -- "0..*" Person
+PeerReviewedPaper "1" -- "0..*" Person
+Institution "1" -- "0..*" TechnicalReport
+Publisher "1" -- "0..*" Journal
+Institution "0..*" -- "0..*" Journal
+Journal "1" -- "0..*" PeerReviewedPaper
+@enduml

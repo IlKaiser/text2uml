@@ -1,0 +1,38 @@
+@startuml
+class Museum{ Size, LocationType }
+class ManagementSystem{ TrackingCapability, FollowUpMechanism }
+class Room{ ContextType }
+class Location{ Extent, Identification }
+class Exhibition{ Topic, StageOfAdvancement, OpeningDate }
+class DesiredExhibitionItem{ SpecificationDetails }
+class Piece{ AvailabilityType, Identification }
+class Collector{}
+class Request{ TrackingStatus, RecordID }
+class Employee{ RoleType }
+
+Employee <|-- SeniorCoach
+Employee <|-- Junior
+
+Museum "1" -- "1" ManagementSystem
+Museum "1" -- "*" Room
+Museum "1" -- "1..*" Location
+Museum "1" -- "0..*" Exhibition
+
+ManagementSystem "1" -- "0..*" Exhibition
+Room "1" -- "0..*" Exhibition
+Location "1" -- "1..*" Exhibition
+
+Exhibition "1" -- "1" Employee
+Exhibition "1" -- "1..*" DesiredExhibitionItem
+
+DesiredExhibitionItem "1" -- "1..*" Piece
+Collector "1" -- "0..*" Piece
+
+DesiredExhibitionItem "1" -- "0..*" Request
+Request "1" -- "1" Piece
+Request "1" -- "1" Collector
+
+ManagementSystem "1" -- "0..*" Request
+
+Employee "1" -- "0..*" Employee
+@enduml

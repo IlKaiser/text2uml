@@ -1,0 +1,61 @@
+@startuml
+
+class User {
+    String username
+    String password
+}
+
+class Game {
+    String name
+    Integer minSpeed
+    Double speedIncreaseFactor
+    Integer maxLength
+    Integer minLength
+    Integer numBlocksAtStart
+}
+
+class HallOfFame {
+}
+
+class BlockDefinition {
+    String color
+    Integer points
+}
+
+class Level {
+    Integer levelNumber
+    Boolean isRandom
+}
+
+class BlockPlacement {
+    Integer gridPositionX
+    Integer gridPositionY
+}
+
+class GameSession {
+    Integer lives
+    Integer currentScore
+    Integer currentLevelNumber
+    Boolean isPaused
+}
+
+class ScoreEntry {
+    Integer totalScore
+}
+
+class Admin {
+}
+
+User "1" -- "0..*" GameSession
+Game "1" -- "0..*" GameSession
+Game "1" -- "1" HallOfFame
+HallOfFame "1" -- "0..*" ScoreEntry
+User "1" -- "0..*" ScoreEntry
+Game "1" -- "1..*" BlockDefinition
+Game "1" -- "1..99" Level
+Level "1" -- "0..*" BlockPlacement
+BlockDefinition "1" -- "0..*" BlockPlacement
+User "1" -- "0..*" Admin
+Game "1" -- "1" Admin
+
+@enduml

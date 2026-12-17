@@ -1,0 +1,37 @@
+@startuml
+class Owner{
+}
+class SmartHome{ String physicalAddress }
+class Room{
+}
+class Device{ deviceIdentifier }
+
+' Inheritance
+Device <|-- Sensor
+Device <|-- Actuator
+
+class Sensor{
+}
+class Actuator{
+}
+
+class SensorReading{ measuredValue, timestamp }
+class ControlCommand{ commandName, status, timestamp }
+
+class AutomationRule{ precondition, action }
+class ActivityLog{}
+
+' Relations
+SmartHome "1" -- "1..*" Room: has
+Room "1" -- "0..*" Sensor: contains
+Room "1" -- "0..*" Actuator: contains
+
+Sensor "1" -- "1..*" SensorReading: generates
+Actuator "1" -- "0..*" ControlCommand: receives
+
+Owner "1" -- "0..*" AutomationRule: manages
+
+' Rule Dependencies (Self-reference)
+AutomationRule "*" -- "*" AutomationRule: depends on
+
+@enduml

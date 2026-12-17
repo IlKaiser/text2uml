@@ -1,0 +1,40 @@
+## Classes
+- Home: elderly
+- Department
+- Room: beds
+- Bed
+- Category: price
+- TypeOfStay: RestHome(RH), RestNursingHome(RNH), ServiceFlat(SF)
+- Inhabitant/Person: identification data, registrationdate
+- Stay: dateofintake, effectivestart, suspended
+- Registration: questions
+- Assessment: questions, needs(eating,dressing,personalcare/shower); re-assessment
+- WaitingList: position
+- Proposal: accept/refuse 3days; validated/invalidated
+- Invoice: outstandingamount, remainingamount, amountpaid, paid, items
+- Payment: event
+- CreditNote: refund
+- Representative
+
+## Relationships
+- Home divided in Department
+- Department consists of Room
+- Room has Bed
+- Bed belongs to Category; offers TypeOfStay
+- Inhabitant assigned Bed
+- Inhabitant does Stay (>1 concurrent)
+- Stay of TypeOfStay
+- Person goes through Registration; Registration registers Person
+- Assessment assesses Person abilities, results in TypeOfStay for Person
+- WaitingList for TypeOfStay; Person on WaitingList by registrationdate
+- Bed of Category proposed via Proposal to top Person on WaitingList
+- Person informs Home accept/refuse Proposal
+- Proposal refused: Person stays WaitingList, new Proposal to next Person
+- Proposal accepted: Person re-assessed by Assessment validating TypeOfStay
+- Re-assessment: Proposal invalidated, Stay TypeOfStay updated, Person keeps WaitingList position
+- Invoice invoices Stay monthly
+- Payment reduces Invoice outstandingamount
+- Payment overpay: Invoice paid, CreditNote created, refund
+- Inhabitant/Representative complains Invoice items corrected
+- TypeOfStay determines Invoice amount
+- ServiceFlat Stay + RestNursingHome Stay both invoiced, discount on ServiceFlat

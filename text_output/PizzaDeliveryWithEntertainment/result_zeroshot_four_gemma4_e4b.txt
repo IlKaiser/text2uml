@@ -1,0 +1,61 @@
+@startuml
+abstract class User{
+    String name
+    Date birthday
+    String address
+}
+
+class BusinessOwner{
+    String linkedinAccount
+}
+
+class HungryCustomer{
+    String deliveryAddress
+}
+
+class Entertainer{
+    String stageName
+    String bio
+    Float pricePer30Minutes
+}
+
+class Restaurant{
+    String zipCode
+    String address
+    String phoneNumber
+    String website
+    String openingHours
+}
+
+class Pizza{
+    String name
+    String crustStructure
+    Float price
+}
+
+class Order{
+    String orderID
+    Date orderDate
+    Time orderTime
+    String latestDeliveryTime
+    Integer numberOfPeople
+    String entertainmentType
+    Float duration
+}
+
+' Inheritance relationships
+User <|-- BusinessOwner
+User <|-- HungryCustomer
+User <|-- Entertainer
+
+' Association and Composition relationships
+BusinessOwner "1" -- "0..*" Restaurant: owns
+Restaurant "1" -- "0..*" Pizza: offers
+
+HungryCustomer "1" -- "0..*" Order: places
+
+Order "1" -- "1..*" Pizza: contains
+
+Entertainer "1" -- "0..*" Order: fulfills
+
+@enduml

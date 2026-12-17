@@ -1,0 +1,42 @@
+@startuml
+class Sober{
+}
+class car_cab{
+}
+class Car_Owner{
+}
+class Customer{
+String number, String name
+}
+class Ride_hailing{
+time of pick-up, time of drop-off, location of pick-up, location of drop-off, ride duration, distance, number of passengers, fee, type of request, on-demand, estimated wait time, arrival notification
+}
+class Ride_sharing{
+time of pick-up, time of drop-off, location of pick-up, location of drop-off, ride duration, distance, number of passengers, upfront negotiated fee, reduce cost/congestion/carbon footprint, tree per 20 bookings
+}
+class Sober_App{
+one-tap request
+}
+class Image_Recognition_System{
+deep-learning, wave gesture as cab request
+}
+class Accident{
+accident date, location, damage amount
+}
+
+Car_Owner "1..*" -- "0..*" car_cab
+car_cab "1..*" -- "0..*" Ride_hailing
+car_cab "1..*" -- "0..*" Ride_sharing
+Customer "0..*" -- "0..*" Ride_hailing
+Customer "0..*" -- "1..*" Ride_sharing
+
+Ride_hailing "1..1" -- "0..*" Customer
+Ride_hailing "0..*" -- Sober_App
+Ride_hailing "0..*" -- Image_Recognition_System
+
+Ride_sharing "0..*" -- Sober_App
+Ride_sharing "0..*" -- Image_Recognition_System
+
+car_cab "1..*" -- "0..*" Accident
+
+@enduml

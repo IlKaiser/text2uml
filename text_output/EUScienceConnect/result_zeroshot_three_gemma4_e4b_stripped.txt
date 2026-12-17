@@ -1,0 +1,36 @@
+@startuml
+abstract class Article{ String DOI, String title }
+class Person{ Integer personID, String phoneNumber, List<String> keywords}
+class Institution{ String institutionCode}
+class Publisher{ String name}
+class Journal{ String name, Float impactFactor}
+
+Article <|-- PeerReviewedArticle
+PeerReviewedArticle{ Integer citationCount}
+TechnicalReport{}
+
+' --- Relations ---
+
+' Person and Institution (Employment)
+Person "1..1" -- "0..*" Institution: works for
+
+' Article Authorship (M:N relationship with role/position)
+Article "1..*" -- "*" Person: authored by
+note right of Article "Position stored in relation"
+
+' Technical Report Publication
+TechnicalReport "1..1" -- "0..*" Institution: published by
+
+' Publisher and Journal
+Publisher "1..1" -- "1..*" Journal: publishes
+
+' Institution Subscription to Journals
+Institution "0..*" -- "0..*" Journal: subscribes to
+
+' Peer-Reviewed Article Publication in Journal
+PeerReviewedArticle "1..1" -- "0..*" Journal: published in
+
+' Reviewing (Person reviews Article)
+Person "0..*" -- "0..*" PeerReviewedArticle: reviewed by
+
+@enduml

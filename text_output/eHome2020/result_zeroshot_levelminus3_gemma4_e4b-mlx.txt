@@ -1,0 +1,22 @@
+@startuml
+abstract class Sensor{ String vendorId; String description; Unit unit; float lastValue }
+class temperature_sensor{ double minRange; double maxRange }
+class power_sensor{ float totalPowerConsumption }
+class Apartment{ String address; String emailAddress }
+class Room{ String description }
+class Inhabitant{ String username; String password; boolean isAdmin }
+class Value{ Date timestamp; float measuredValue }
+class E_Monitor{}
+class SensorController{}
+
+temperature_sensor --|> Sensor
+power_sensor --|> Sensor
+
+Apartment "1" -- "0..*" Room
+Apartment "1" -- "0..*" Inhabitant
+SensorController "1" -- "1..*" Sensor
+Room "1" -- "1..*" Sensor
+Sensor "1" -- "0..*" Value
+Inhabitant "0..*" -- "1" SensorController
+
+@enduml

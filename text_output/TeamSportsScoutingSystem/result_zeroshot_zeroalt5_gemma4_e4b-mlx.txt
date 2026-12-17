@@ -1,0 +1,48 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class TeamSportsScoutingSystem{ }
+class ClubEmployee{ }
+class HeadCoach{ }
+class Director{ }
+class Scout{ }
+class HeadScout{ }
+class DesignatedPlayerProfile{ TargetPositions, PlayerAttributes }
+class TargetPosition{ PositionCodeName }
+class PlayerAttribute{ Name, Value }
+class Player{ }
+class LongList{ }
+class ScoutingAssignment{ }
+class ScoutingReport{ Pros, Cons }
+class Recommendation{ }
+class FirstScoutingResult{ }
+class ShortList{ }
+class OfficialOffer{ }
+
+HeadCoach --|> ClubEmployee
+Director --|> ClubEmployee
+Scout --|> ClubEmployee
+HeadScout --|> ClubEmployee
+
+TeamSportsScoutingSystem "1" -- "1..*" ClubEmployee
+HeadCoach "1" -- "0..*" DesignatedPlayerProfile
+DesignatedPlayerProfile "1" -- "1..*" TargetPosition
+DesignatedPlayerProfile "1" -- "1..*" PlayerAttribute
+LongList "1" -- "0..*" Player
+HeadScout "1" -- "1" LongList
+HeadScout "1" -- "1..*" Scout
+HeadScout "1" -- "0..*" ScoutingAssignment
+Scout "0..*" -- "0..*" ScoutingAssignment
+ScoutingAssignment "0..*" -- "1" Player
+ScoutingAssignment "1" -- "1" ScoutingReport
+Scout "1" -- "0..*" ScoutingReport
+ScoutingReport "0..*" -- "1" Player
+ScoutingReport "1" -- "1" Recommendation
+FirstScoutingResult "0..*" -- "1" DesignatedPlayerProfile
+HeadCoach "1" -- "1" HeadScout
+ShortList "1" -- "0..*" Player
+HeadScout "1" -- "0..*" Player
+Director "1" -- "0..*" OfficialOffer
+OfficialOffer "0..*" -- "1" Player
+
+@enduml

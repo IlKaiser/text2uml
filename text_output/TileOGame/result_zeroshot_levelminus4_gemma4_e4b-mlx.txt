@@ -1,0 +1,47 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class TileO{ String Objective }
+class Designer{}
+class Player{ String Color, String StartingPosition }
+class PlayingPiece{ String Color }
+class Board{}
+class Tile{ String ColorState, Sides[4] }
+class HiddenTile { ' Inherits from Tile }
+class ActionTile{ Integer TurnsRemaining }
+class Die{}
+class ConnectionPiece{}
+class SpareConnectionPile{ Integer Capacity }
+class Deck{ Integer Size }
+class ActionCard{ String Instructions}
+
+' Inheritance (HiddenTile and ActionTile are specialized Tiles)
+HiddenTile --|> Tile
+ActionTile --|> Tile
+
+' 3, 4 & 5. Extract Relations and Assign Cardinality
+' Game structure relationships
+Designer "1" -- "1" TileO : designs
+Player "0..*" -- "1" TileO : plays
+TileO "1" -- "1" Deck : has
+TileO "1" -- "1" Die : has
+
+' Board and placement
+Designer "1" -- "1" Board : places
+Board "1" -- "0..*" ConnectionPiece : holds
+HiddenTile "0..*" -- "1" Board : is_on
+ActionTile "0..*" -- "1" Board : is_on
+
+' Player interactions
+Player "1" -- "0..*" PlayingPiece : has
+PlayingPiece "0..*" -- "0..*" Tile : moves_along
+Player "1" -- "1" Die : rolls
+Player "0..*" -- "0..*" HiddenTile : lands
+Player "0..*" -- "0..*" ActionTile : lands
+Player "0..*" -- "0..*" Deck : takes
+
+' Piece/Connection relationships
+SpareConnectionPile "1" -- "0..*" ConnectionPiece : supplies
+ConnectionPiece "0..*" -- "0..*" Tile : connects_to
+ActionCard "0..*" -- "1" Deck : contained_in
+
+@enduml

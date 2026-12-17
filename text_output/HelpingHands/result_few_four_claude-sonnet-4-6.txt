@@ -1,0 +1,69 @@
+@startuml
+
+class Resident {
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String Email
+}
+class ScheduledPickup {
+    String ItemDescription
+    String WeekdayRequested
+    String TimeWindow
+}
+class Vehicle {
+    Double StorageSpace
+}
+class VolunteerDriver {
+    String Name
+    String AvailableDays
+}
+class Route {
+    String Weekday
+}
+class Article {
+    String Description
+    String Category
+    Boolean RFIDTagged
+}
+class Food {
+    String Description
+}
+class DistributionCenter {
+    String Address
+}
+class H2SLocation {
+    String City
+}
+class Client {
+    String Name
+    String HomeAddress
+    String PhoneNumber
+}
+class Employee {
+    String Name
+}
+class Delivery {
+    String DeliveryAddress
+}
+
+Resident "1" -- "0..*" ScheduledPickup
+ScheduledPickup "0..*" -- "1" Route
+Route "1" -- "1" Vehicle
+Vehicle "0..*" -- "0..1" VolunteerDriver
+VolunteerDriver "0..*" -- "0..*" Route
+H2SLocation "1" -- "1" DistributionCenter
+H2SLocation "1" -- "0..*" Vehicle
+DistributionCenter "1" -- "0..*" Article
+DistributionCenter "1" -- "0..*" Employee
+Employee "1" -- "0..*" Article
+Article "0..*" -- "0..1" Client
+Client "0..*" -- "1" DistributionCenter
+Client "0..*" -- "0..*" Article
+Delivery "0..*" -- "1" VolunteerDriver
+Delivery "1" -- "1" Article
+Delivery "1" -- "1" Client
+ScheduledPickup "0..*" -- "0..*" Article
+ScheduledPickup "0..*" -- "0..*" Food
+
+@enduml

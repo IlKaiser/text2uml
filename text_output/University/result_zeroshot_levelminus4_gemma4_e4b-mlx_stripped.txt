@@ -1,0 +1,43 @@
+@startuml
+' 1 & 2. Define Classes and Attributes
+class University{ int TotalEmployees }
+class Faculty{ String Name }
+class Institute{ String Name, String Address }
+class Employee{ String SSN, String Name, String EmailAddress }
+class Dean{ }
+class ResearchStaff{ }
+class AdministrativeStaff{ }
+class ResearchAssistant{ String FieldOfResearch }
+class Lecturer{ }
+class Project{ String Name, Date StartDate, Date EndDate }
+class Course{ String ID, String Name, TimeDuration WeeklyDuration }
+
+' 3 & 4. Define Inheritance (Generalization)
+Dean --|> Employee
+ResearchStaff --|> Employee
+AdministrativeStaff --|> Employee
+ResearchAssistant --|> ResearchStaff
+
+' 5. Define Relationships and Cardinality
+' University consists of Faculty
+University "1" -- "1..*" Faculty
+
+' Faculty made up of Institute
+Institute "1" -- "0..*" Faculty
+
+' Faculty headed by Dean (Assuming a faculty has one dean)
+Faculty "1" -- "1" Dean
+
+' ResearchAssistant assigned to >= 1 Institute
+ResearchAssistant "1..*" -- "1..*" Institute
+
+' ResearchAssistant involved in Project
+ResearchAssistant "0..*" -- "0..*" Project
+
+' ResearchAssistant teaching is Lecturer (Association)
+ResearchAssistant "0..*" -- "0..*" Lecturer
+
+' Lecturer teaches Course
+Lecturer "0..*" -- "0..*" Course
+
+@enduml

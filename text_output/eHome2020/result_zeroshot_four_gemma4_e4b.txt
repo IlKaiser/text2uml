@@ -1,0 +1,31 @@
+```plantuml
+@startuml
+class Sensor{ String vendorId, String description, String unit }
+class TemperatureSensor{ float minValue, float maxValue }
+class PowerSensor{ String counterReadingType}
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+class Room{ String description }
+class Apartment{ String address, String emailAddress }
+class Inhabitant{ String username, String password }
+class SensorController{}
+class ValueMeasurement{ Date timestamp, float value }
+class Threshold{ float minThreshold, float maxThreshold }
+
+' Relationships
+Apartment "1" -- "2..*" Room: contains
+Room "1" -- "0..*" Sensor: has
+Inhabitant "1" -- "0..*" Apartment: lives in
+
+SensorController "1" -- "1" Apartment: manages
+
+Sensor "1" -- "0..*" ValueMeasurement: records
+
+' Threshold relationship (An inhabitant sets a threshold for a sensor)
+Inhabitant "1" -- "0..*" Threshold
+Sensor "1" -- "0..*" Threshold
+
+@enduml
+```

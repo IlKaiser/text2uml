@@ -1,0 +1,121 @@
+@startuml
+
+class HBMS{}
+class BusinessTraveller{
+    String Name
+}
+class BillingInformation{
+    String CompanyName
+}
+class TravelPreference{
+    String Description
+}
+class SearchCriteria{
+    String City
+    Date ArrivalDate
+    Date DepartureDate
+    Integer NumberOfRooms
+    Integer MinimumHotelRating
+    Double TentativeBudgetPerNight
+}
+class RoomType{
+    String TypeName
+}
+class Offer{
+    Date StartDate
+    Date EndDate
+    Double Price
+    String CityArea
+    Integer HotelRating
+}
+class AccommodationDeal{}
+class SpecialOffer{}
+class Hotel{
+    String Name
+}
+class PreliminaryBooking{
+    String UniqueBookingIdentifier
+}
+class Booking{
+    Date CancellationDeadline
+    Boolean IsConfirmed
+    Boolean IsFinalized
+}
+class PrePaidBooking{}
+class PaidAtHotelBooking{}
+class CreditCardInformation{
+    String CardNumber
+    String CardHolderName
+    Date ExpiryDate
+}
+class ReliabilityRating{
+    Double RatingValue
+}
+class City{
+    String Name
+}
+class Address{
+    String Street
+    String PostalCode
+    String Country
+}
+class HotelChain{
+    String Name
+}
+class RoomAvailability{
+    Date StartDate
+    Date EndDate
+    Integer NumberOfRoomsAvailable
+}
+class Confirmation{
+    Date ConfirmationDate
+    String Details
+}
+class FinancialCompensation{
+    Double Amount
+    String Reason
+}
+
+' Inheritance
+Offer <|-- AccommodationDeal
+Offer <|-- SpecialOffer
+Booking <|-- PrePaidBooking
+Booking <|-- PaidAtHotelBooking
+
+' Relations
+HBMS "1" -- "0..*" BusinessTraveller
+BusinessTraveller "1" -- "1" BillingInformation
+BillingInformation "1" -- "1" Address
+BusinessTraveller "1" -- "0..*" TravelPreference
+BusinessTraveller "1" -- "0..*" SearchCriteria
+SearchCriteria "1" -- "1..*" RoomType
+SearchCriteria "1" -- "0..*" TravelPreference
+SearchCriteria "1" -- "0..*" Offer
+BusinessTraveller "1" -- "0..*" PreliminaryBooking
+PreliminaryBooking "1" -- "1" Offer
+PreliminaryBooking "1" -- "0..*" SpecialOffer
+BusinessTraveller "1" -- "0..*" Booking
+Booking "1" -- "1" Offer
+Booking "1" -- "0..1" CreditCardInformation
+BusinessTraveller "1" -- "0..1" ReliabilityRating
+Hotel "1" -- "0..*" AccommodationDeal
+Hotel "1" -- "0..*" SpecialOffer
+Hotel "1" -- "0..*" Booking
+Hotel "0..*" -- "1" City
+Hotel "1" -- "1" Address
+HotelChain "0..1" -- "0..*" Hotel
+Hotel "1" -- "0..*" RoomAvailability
+RoomType "1" -- "0..*" RoomAvailability
+HBMS "1" -- "0..*" Offer
+HBMS "1" -- "0..*" PreliminaryBooking
+HBMS "1" -- "0..*" Booking
+HBMS "1" -- "0..*" ReliabilityRating
+Hotel "0..*" -- "0..*" PreliminaryBooking
+Hotel "1" -- "0..*" Confirmation
+BusinessTraveller "1" -- "0..*" Confirmation
+Booking "1" -- "0..1" Confirmation
+Hotel "1" -- "0..*" FinancialCompensation
+BusinessTraveller "1" -- "0..*" FinancialCompensation
+Booking "1" -- "0..1" FinancialCompensation
+
+@enduml

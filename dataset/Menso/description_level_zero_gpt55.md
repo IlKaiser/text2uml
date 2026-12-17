@@ -1,0 +1,64 @@
+## Classes
+
+- BusCompany — “De Lijn”, Flanders bus company; buses, trajectories, bus lines, MENSO test, customer-behaviour information goal.
+- Bus — vehicle; line number at service time; operational-trajectory assignment.
+- BusLine — line number, destinations, MENSO category, route and frequency optimisation target; Leuven examples: “Line 2 Campus”, “Line 2 Boskant”.
+- Destination — line endpoint; two alternative end points possible at one end.
+- Trajectory — route variant; approval status, business inclusion, operational start, suspension, cancellation.
+- TownAuthority — trajectory approval authority; approval, refusal, trajectory-change request role.
+- ApprovalRequest — trajectory approval request; repeatable procedure; outcomes: approval, refusal without appeal, trajectory-change request.
+- Suspension — temporary trajectory stop; time interval, all-kinds-of-reasons reason.
+- Cancellation — trajectory end; certain moment in time.
+- MENSOProject — De Lijn test project for new season ticket type.
+- LineCategory — category assigned to bus lines for MENSO.
+- MENSOTicket — season ticket type “MENSO”; validity one year; advance total price unknown.
+- MENSOCard — customer card for MENSO trip payment; forgotten-card case.
+- Customer — MENSO user; subscriber; monthly invoice recipient; personal data source.
+- PersonalData — home address, office address, working hours.
+- Trip — MENSO travel event; time, date, line; price based on line category; invoice item.
+- TicketMachine — machine next to bus door; MENSO card input point.
+- MENSOSystem — card-trip registration, invoice generation, behaviour information collection.
+- MonthlyInvoice — end-of-month invoice; past-month trips, total amount, discount, payment status.
+- Payment — invoice settlement; order independent from invoice issue.
+- Discount — invoice reduction; maximum 20%, total-amount basis.
+- UsualPaymentOption — bought ticket or other card, for absent MENSO card.
+- TravelPattern — detected travel-habit pattern; route and bus-line frequency optimisation input.
+
+## Relationships
+
+- BusCompany 1 -> 0..* Bus, it has them for bus-line service.
+- BusCompany 1 -> 0..* BusLine, its buses serve them with different destinations.
+- BusLine 1 -> 1..* Destination, it has them; two alternative end points at one end possible.
+- BusCompany 1 -> 0..* Trajectory, it possesses them, town-authority approval required.
+- BusCompany 1 -> 0..* ApprovalRequest, it asks for approval of its trajectories.
+- TownAuthority 1..* -> 0..* ApprovalRequest, they decide outcomes: approval; refusal without appeal; trajectory-change request.
+- Trajectory 1 -> 0..* ApprovalRequest, its procedure repeat count 0..*, renewed request possible after trajectory-change request.
+- ApprovalRequest 0..* -> 1 Trajectory, approval outcome: its inclusion in De Lijn business, operational start at beginning of next calendar year.
+- Trajectory 1 -> 0..* Bus, it permits their assignment from operational start onward.
+- Trajectory 1 -> 0..* Suspension, it has temporary stops for some time, all kinds of reasons.
+- Trajectory 1 -> 1 Cancellation, it ends at a certain moment in time.
+- BusLine 1 -> 1..* Trajectory, it groups them (overlap required; line mostly same as one, not entirely; late-evening shorter route via last-section skip; bifurcation via two alternative end points; Leuven examples partly same and partly different routes).
+- Bus 0..* -> 0..* BusLine, they serve them; line number per service.
+- BusCompany 1 -> 1 MENSOProject, it tests the new season ticket type.
+- BusCompany 1 -> 1 MENSOSystem, it uses it for MENSO tickets, invoices, and behaviour information.
+- MENSOProject 1 -> 1 MENSOTicket, its ticket type name is MENSO.
+- MENSOProject 1 -> 0..* BusLine, all bus lines in scope have a category.
+- BusLine 1 -> 1 LineCategory, its category is assigned for MENSO.
+- Customer 1 -> 1 MENSOTicket, per MENSO subscription, one-year validity.
+- Customer 1 -> 1 PersonalData, requested at MENSO subscription: home address, office address, working hours.
+- Customer 1 -> 0..* MENSOCard, its card supports MENSO trip payment.
+- MENSOCard 0..* -> 0..* TicketMachine, card insertion at bus entry, machine next to bus door.
+- MENSOCard 1 -> 0..* Trip, card present case: MENSO payment for the trip.
+- MENSOSystem 1 -> 0..* Trip, it registers time, date, and line after card insertion.
+- Trip 0..* -> 1 BusLine, its line is recorded.
+- Trip 0..* -> 1 LineCategory, category of its line determines trip price.
+- Trip 1 -> 0..1 UsualPaymentOption, MENSOCard forgotten condition; options: bought ticket or other card.
+- Customer 1 -> 0..* MonthlyInvoice, MENSO users receive them monthly; ticket price not known in advance.
+- MonthlyInvoice 1 -> 0..* Trip, end-of-month invoice for past-month trips.
+- MonthlyInvoice 1 -> 0..1 Discount, discount rate up to 20%, total invoice amount basis.
+- MonthlyInvoice 1 -> 0..* Payment, invoice issue and payment in any order; next invoice receipt possible prior to first invoice payment.
+- MENSOSystem 1 -> 0..* MonthlyInvoice, time/date/line information collected for invoice generation.
+- MENSOSystem 1 -> 0..* TravelPattern, it gathers customer-behaviour information.
+- TravelPattern 0..* -> 0..* PersonalData, source part: home address, office address, working hours.
+- TravelPattern 0..* -> 0..* Trip, source part: MENSO card trip information, time, date, line.
+- BusCompany 1 -> 0..* TravelPattern, it uses them, allowing route and bus-line frequency optimisation.

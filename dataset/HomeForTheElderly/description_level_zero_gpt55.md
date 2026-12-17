@@ -1,0 +1,51 @@
+## Classes
+
+- Home — elderly home, Department structure, stay-type offer (RH, RNH, SF).
+- Department — Home subdivision, Room container.
+- Room — Department room, Bed container.
+- Bed — Room bed, availability, TypeOfStay/Category.
+- TypeOfStay — Category, price, values (rest home/RH, rest & nursing home/RNH, service flat/SF).
+- Person — residence candidate, basic identification data, registration date, abilities, help needs (eating, dressing, personal care/taking a shower), requested TypeOfStay, accept/refuse response.
+- Inhabitant — resident Person role, concurrent stays, Bed assignment through Stay.
+- Representative — invoice-item complaint proxy for Inhabitant.
+- RegistrationProcess — basic identification questionnaire, final person data registration in System.
+- Question — basic identification question or abilities/help-needs question.
+- Assessment — ability evaluation or re-assessment, requested/validated TypeOfStay result.
+- WaitingList — TypeOfStay queue, position by registration date only.
+- Proposal — Bed/TypeOfStay offer, response due within three days to Rest & Nursing Home, status (accepted, refused, invalidated).
+- Stay — residence period, date of intake, TypeOfStay, status (active, suspended, ended), end reason (death, move), monthly invoicing, possible SF discount.
+- Invoice — monthly Stay invoice, items, invoiced amount, outstanding amount, status (not paid, paid), sent/re-sent state, unpaid correction capability via item complaint.
+- PaymentEvent — payment receipt event only, not object, amount paid, registration action.
+- CreditNote — overpayment credit note.
+- RefundEvent — immediate refund execution event.
+
+## Relationships
+
+- Home 1 -> 1..* Department (it is divided into them).
+- Department 1 -> 1..* Room (it consists of them).
+- Room 1 -> 1..* Bed (it has them).
+- Home 1 -> 3 TypeOfStay (it offers RH, RNH, SF).
+- Bed 0..* -> 1 TypeOfStay (particular category; its price on TypeOfStay; free-bed eligibility for proposals by corresponding category).
+- Person 1 -> 1 RegistrationProcess (residence wish; its basic identification answers; final person data registration in System).
+- RegistrationProcess 1 -> 1..* Question (basic identification question set).
+- RegistrationProcess 1 -> 1..* Assessment (basic registration prerequisite for ability assessment).
+- Assessment 1 -> 1..* Question (abilities questions; needs for help: eating, dressing, personal care/taking a shower).
+- Person 1 -> 0..* Assessment (basic assessment plus accepted-proposal re-assessment; their abilities assessed).
+- Assessment 0..* -> 1 TypeOfStay (result defines requested type for Person; re-assessment validates it or updates it).
+- TypeOfStay 1 -> 1 WaitingList (corresponding type).
+- Person 1 -> 0..1 WaitingList (assessed status; position by registration date only; same position retained after invalidated Proposal and requested-type update).
+- WaitingList 1 -> 0..* Proposal (free Bed of corresponding Category; target Person = highest position; refusal leaves target on it; next Proposal to next Person with requested type = that type; sequence continues to acceptance).
+- Person 1 -> 0..* Proposal (accept/refuse response due within three days to Rest & Nursing Home; refusal keeps them on WaitingList).
+- Proposal 1 -> 0..1 Assessment (accepted Proposal triggers re-assessment; requested-type validation; type-change result post-reassessment => Proposal invalidated, requested TypeOfStay updated, Person keeps same WaitingList position).
+- Proposal 1 -> 0..1 Stay (accepted and validated Proposal; intake date determined; effective Stay start on that date; existing Inhabitant switch to RNH requires no Proposal).
+- Person 1 -> 0..1 Inhabitant (intake creates resident role).
+- Inhabitant 1 -> 1..* Stay (more than one Stay at a time permitted; John example: SF Stay suspended, not ended, during temporary RNH).
+- Stay 1 -> 1 Bed (its Inhabitant assigned to that Bed for that Stay).
+- Stay 0..* -> 1 TypeOfStay (it determines invoiced amount).
+- Stay 0..* -> 0..* Stay (concurrent SF/RNH overlap; SF Stay continues with suspended/not-ended status; both stays invoiced; discount applied to SF).
+- Inhabitant 1 -> 0..1 Representative (their invoice-item complaint proxy).
+- Inhabitant 1 -> 0..* Invoice (their Stay invoices; not-paid invoice modification allowed through their or Representative item complaint).
+- Stay 1 -> 0..* Invoice (monthly invoicing; post-end invoicing process through all-paid state for all its invoices).
+- Invoice 1 -> 0..* PaymentEvent (receipt registered; outstanding amount reduced by amount paid; balance = 0 => paid; positive balance => outstanding adjusted, invoice re-sent, balance to pay shown; overpayment => outstanding zero, paid status).
+- Invoice 1 -> 0..* CreditNote (overpayment creates it).
+- CreditNote 1 -> 1 RefundEvent (refund executed immediately).

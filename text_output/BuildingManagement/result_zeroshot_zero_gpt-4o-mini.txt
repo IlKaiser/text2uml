@@ -1,0 +1,25 @@
+@startuml
+
+class WebPortal{ String Version, String URL, List<Building> CatalogOfBuildings }
+class Building{ String UniqueID, String Name, String EnergyClass, String Address, int YearOfConstruction }
+class Entry{ String Name, boolean IsPublic }
+class TextEntry{ String TextInformation }
+class NumberEntry{ float Value, String Unit }
+class Image{ String FileName, boolean IsProfilePhoto }
+class User{ String UniqueUserName, String EmailAddress, String Password }
+class Administrator{ String IDCardNumber }
+class Comment{ String Text }
+
+WebPortal "1..1" -- "0..*" Building
+Building "0..*" -- "1..1" User
+User "1..1" -- "0..*" Entry
+Entry <|-- TextEntry
+Entry <|-- NumberEntry
+Building "1..1" -- "0..*" Image
+WebPortal "1..1" -- "0..*" User
+Administrator <|-- User 
+User "1..1" -- "0..*" Comment
+Administrator "1..1" -- "0..*" User
+Building "1..1" -- "0..*" Entry
+
+@enduml

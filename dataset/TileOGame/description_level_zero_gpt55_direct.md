@@ -1,0 +1,52 @@
+## Classes
+
+- TileOApplication — design phase first, play phase second, max one active game, no pause, no save.
+- GameDesigner — whole-game definition, board layout definition, tile placement, connection placement, hidden-tile indication, player starting-position indication, action-tile location indication, 32-card deck definition.
+- BoardGame — hidden-tile objective, 2..4 players, turn-based play, Player 1 first, then Player 2, Player 3 optional, Player 4 optional.
+- GameBoard — layout, placed tiles, board connection pieces.
+- Tile — right/left/top/bottom sides, max one connected tile per side, white/black color, black = visited during game.
+- HiddenTile — Tile role, hidden target, landing outcome: game end and landing player win.
+- ActionTile — Tile role, player-unknown pre-landing status, first-card draw trigger, temporary regular-tile state for designer-specified turn count.
+- RegularTile — Tile role, non-action state.
+- ConnectionPiece — connector between tiles, location on board or in spare pile.
+- SpareConnectionPile — 32 spare connection pieces.
+- ActionCardDeck — 32 action cards, first-card access.
+- ActionCard — one predefined instruction: extra die-roll turn; connect two adjacent tiles with one spare connection piece; remove one board connection piece and place it in spare pile; move piece to arbitrary non-current tile; lose next turn.
+- Player — Player 1..Player 4 identity, turn participant, possible winner.
+- PlayingPiece — one player’s piece, distinct color, current tile, movement along connected tiles.
+- Die — roll source for turn movement and extra-turn instruction.
+- Turn — current player, die roll, movement, possible landing effects, possible lost next turn.
+
+## Relationships
+
+- TileOApplication — BoardGame, 1 -> 0..1 active game, design before play, one game at a time, no pause/save.
+- GameDesigner — BoardGame, 1 -> 1 per defined game, whole game and board layout under its definition.
+- BoardGame — GameBoard, 1 -> 1, layout from its designer.
+- GameDesigner — Tile, 1 -> 0..*, placed on the board by it.
+- GameDesigner — ConnectionPiece, 1 -> 0..*, board connections placed by it.
+- GameBoard — Tile, 1 -> 1..*, placed-tile layout.
+- Tile — Tile, 1 -> 0..1 per right/left/top/bottom side, max one connected tile on each side.
+- ConnectionPiece — Tile, 1 -> 2, tile-pair connection, adjacent-tile connection for the action-card connect instruction.
+- GameBoard — ConnectionPiece, 1 -> 0..*, board connection pieces.
+- BoardGame — HiddenTile, 1 -> 1, designer-indicated target, objective tile.
+- BoardGame — ActionTile, 1 -> 0..*, designer-indicated locations, unknown to players before landing.
+- BoardGame — Player, 1 -> 2..4, turn order Player 1, Player 2, Player 3 optional, Player 4 optional.
+- Player — PlayingPiece, 1 -> 1, piece color different from every other player’s piece color.
+- Player — Tile, 1 -> 1 starting position, designer-indicated.
+- PlayingPiece — Tile, 1 -> 1 current position, movement along connected tiles per die roll.
+- BoardGame — Die, 1 -> 1, roll used for player movement.
+- BoardGame — Turn, 1 -> 0..*, ordered player turns.
+- Turn — Player, 1 -> 1 current player, die roll then piece movement.
+- Turn — Die, 1 -> 1 roll per normal turn, extra roll possible by action-card instruction.
+- Turn — PlayingPiece, 1 -> 1 moved piece, connected-tile path.
+- Player — Tile, 1 -> 0..* landings, any landing changes tile color white to black for visited status.
+- Player — HiddenTile, 1 -> 0..1 landing, game ends and it wins.
+- Player — ActionTile, 1 -> 0..* landings, first action card taken and instruction followed.
+- ActionTile — RegularTile, 1 -> 1 temporary state, after landing, duration = designer-specified number of turns.
+- GameDesigner — ActionCardDeck, 1 -> 1, deck defined by predefined choices, size 32.
+- ActionCardDeck — ActionCard, 1 -> 32, first card taken on action-tile landing.
+- ActionCard — Die, 0..* -> 1, extra-turn instruction uses another die roll.
+- ActionCard — ConnectionPiece, 0..* -> 1, connect instruction takes one from spare pile; remove instruction moves one from board to spare pile.
+- SpareConnectionPile — ConnectionPiece, 1 -> 32, spare pieces available for connect/remove instructions.
+- ActionCard — PlayingPiece, 0..* -> 1, arbitrary-move instruction moves it to a non-current tile.
+- ActionCard — Turn, 0..* -> 1, lose-next-turn instruction skips the player’s next turn.

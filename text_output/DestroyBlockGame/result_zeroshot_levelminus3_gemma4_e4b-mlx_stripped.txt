@@ -1,0 +1,24 @@
+@startuml
+class User{ String username, String password }
+class Admin{ }
+class Player{ lives, highScore }
+class Game{ name, minimumspeed, speedIncreaseFactor, maximumlength, minimumlength, numberofblocks, published, totalScore }
+class HallOfFame{ highscoreEntry }
+class Block{ color, points, gridposition }
+class Level{ levelnumber, startingArrangement, random, numberofblocks }
+class Ball{ speed, direction }
+class Paddle{ maximumlength, minimumlength }
+class PlayArea{}
+
+Admin "1" -- "0..*" Game : creates/designs
+Game "1" -- "1" HallOfFame : has own
+Admin "1" -- "0..*" Block : defines set of
+Game "1" -- "1..*" Level : has
+Level "1" -- "1..*" Block : places
+
+Player "0..*" -- "0..*" Game : plays
+Ball "1" -- "1..*" Block : hits
+Ball "1" -- PlayArea : interacts with
+Paddle "1" -- PlayArea : moves in
+
+@enduml

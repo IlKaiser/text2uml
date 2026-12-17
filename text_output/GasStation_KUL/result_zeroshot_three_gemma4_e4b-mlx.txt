@@ -1,0 +1,16 @@
+@startuml
+class GasStation{ String ID, String Name }
+class GasPump{ Real CurrentLevel, Real ReorderingLevel, Real CriticalLevel }
+class GasolineType{ String TypeName }
+class Customer{ String CustomerID, Boolean IsSuspended }
+class RefuelTurn{ Date TurnDate, Real Amount}
+class Invoice{ Date IssueDate, Real AmountDue}
+
+GasStation "1" -- "0..*" GasPump
+GasolineType "1" -- "0..*" GasPump
+Customer "1" -- "0..*" RefuelTurn
+Customer "1" -- "0..*" Invoice
+GasPump "1" -- "0..*" RefuelTurn
+RefuelTurn "0..*" -- "1..*" Invoice
+
+@enduml

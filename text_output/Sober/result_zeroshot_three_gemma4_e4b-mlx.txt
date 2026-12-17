@@ -1,0 +1,20 @@
+@startuml
+abstract class Ride{ String TimePickUp, String TimeDropOff, String LocationPickup, String LocationDropoff, String Duration, String Distance }
+class Car{ }
+class Owner{ String Name }
+class Customer{ String Name }
+class AccidentRecord{ String Date, String Location, String DamageAmount }
+
+class RideHailing{ String Fee, String RequestType, String LeadCustomerName }
+class RideSharing{ String NegotiatedFee, String CustomerNamesList }
+
+Owner "1" -- "0..*" Car
+Car "1" -- "0..*" AccidentRecord
+
+Ride <|-- RideHailing
+Ride <|-- RideSharing
+
+RideHailing "1" -- "1" Customer : (Lead Customer)
+RideSharing "1" -- "1..*" Customer
+
+@enduml

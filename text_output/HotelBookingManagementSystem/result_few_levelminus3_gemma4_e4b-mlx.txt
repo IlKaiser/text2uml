@@ -1,0 +1,52 @@
+@startuml
+class BookingSystem{
+    String PastBookingInfo
+}
+class Traveller{
+    String Name
+    String BillingInformation
+    Float ReliabilityRating
+    String CreditCardInformation
+}
+class Search{
+    String City
+    Date ArrivalDate
+    Date DepartureDate
+    Int NeededRooms
+    Double Budget
+}
+abstract class Offer{
+    Boolean Available
+    Date TravelPeriod
+}
+class SpecialOffer {
+    String Within24Hours
+    String FiveBest
+}
+class Booking{
+    String BookingIdentifier
+    Double Price
+    String CityArea
+    Float HotelRating
+    Date CancellationDeadline
+}
+class Hotel{
+    String City
+    String Address
+    String RoomTypes
+    Boolean FullyBooked
+}
+class HotelChain{}
+class Confirmation{}
+
+Traveller "1" -- "0..*" BookingSystem
+Traveller "1" -- "0..*" Search
+HotelChain "1" -- "1..*" Hotel
+Offer <|-- SpecialOffer
+Booking "1" -- "0..1" Confirmation
+Traveller "1" -- "0..*" Booking
+Hotel "1" -- "0..*" Booking
+Hotel "0..*" -- "0..*" Offer
+Booking "0..*" -- "0..*" Offer
+
+@enduml

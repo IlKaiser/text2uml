@@ -1,0 +1,30 @@
+@startuml
+class App{}
+class Account{}
+class User{ String uniqueIdentifier, Date birthday, String name, String address }
+class BusinessOwner{ String linkedinAccount, String professionNetwork }
+class HungryCustomer{ String deliveryAddress }
+class Entertainer{ String stageName, String shortBio, Decimal pricePer30Minutes }
+class PizzaRestaurant{ String zipCode, String address, String phoneNumber, String website, Time openingHours }
+class Pizza{ String name, String crustStructure, Decimal price}
+class Order{ Integer id, DateTime orderPlacementDateTime, DateTime latestDeliveryTime, Integer peopleCount, String deliveryAddress}
+class EntertainmentOrder{ String entertainmentTypeRequest, Time duration}
+
+App "1" -- "0..*" Account
+App "1" -- "0..*" User
+Account "1" -- "1" User
+User "1" -- "0..1" BusinessOwner
+User "1" -- "0..1" HungryCustomer
+User "1" -- "0..1" Entertainer
+BusinessOwner "1" -- "0..*" PizzaRestaurant
+BusinessOwner "1" -- "0..*" Pizza
+HungryCustomer "1" -- "0..*" Order
+HungryCustomer "1" -- "1..*" Pizza
+Order "1" -- "0..1" EntertainmentOrder
+EntertainmentOrder "1" -- "1" Entertainer
+Entertainer "1" -- "0..*" PizzaRestaurant
+
+' Inheritance: EntertainmentOrder is a specialized type of Order
+EntertainmentOrder --|> Order
+
+@enduml

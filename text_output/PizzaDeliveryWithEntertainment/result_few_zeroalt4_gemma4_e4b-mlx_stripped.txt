@@ -1,0 +1,39 @@
+@startuml
+class AppUser {
+  birthday, name, address, unique identifier
+}
+class BusinessOwner {
+  LinkedIn account, profession network inclusion
+}
+class HungryCustomer {
+  delivery address
+}
+class Entertainer {
+  stage name, short bio, price per 30 minutes
+}
+class PizzaRestaurant {
+  zip code, address, phone number, website, opening hours
+}
+class Pizza {
+  name, crust structure, price
+}
+class Order {
+  ID, date/time placed, latest delivery time, number of people
+}
+class EntertainmentOrder {
+  type of entertainment, duration
+}
+
+AppUser <|-- BusinessOwner
+AppUser <|-- HungryCustomer
+AppUser <|-- Entertainer
+Order <|-- EntertainmentOrder
+
+BusinessOwner "1" -- "0..*" PizzaRestaurant
+PizzaRestaurant "1" -- "0..*" Pizza
+HungryCustomer "1" -- "0..*" Order
+Order "1" -- "1..*" Pizza
+EntertainmentOrder "1" -- "1" Entertainer
+Entertainer "0..*" -- "0..*" PizzaRestaurant
+
+@enduml

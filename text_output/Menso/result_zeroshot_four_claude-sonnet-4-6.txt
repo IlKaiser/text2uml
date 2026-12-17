@@ -1,0 +1,37 @@
+@startuml
+
+class DeLijn { String name }
+class Bus { int lineNumber }
+class BusLine { String name, String category }
+class Destination { String name }
+class Trajectory { String status, Date operationalDate }
+class Approval { Date approvalDate }
+class Refusal { String reason }
+class Suspension { Date startDate, Date endDate, String reason }
+class TownAuthority { String name }
+class Season_Ticket_MENSO { Date validityStart, Date validityEnd }
+class Customer { String homeAddress, String officeAddress, String workingHours }
+class Trip { Date tripDate, Time tripTime, float price }
+class Invoice { Date invoiceDate, float totalAmount, float discount }
+class TicketMachine { String location }
+
+DeLijn "1..1" -- "0..*" Bus
+DeLijn "1..1" -- "0..*" BusLine
+DeLijn "1..1" -- "0..*" Trajectory
+BusLine "1..1" -- "1..1" Destination
+BusLine "0..*" -- "1..*" Trajectory
+Bus "0..*" -- "0..*" Trajectory
+Trajectory "0..*" -- "0..*" TownAuthority
+Trajectory "0..1" -- "0..*" Approval
+Trajectory "0..1" -- "0..*" Refusal
+Trajectory "0..1" -- "0..*" Suspension
+Customer "1..1" -- "0..*" Season_Ticket_MENSO
+Season_Ticket_MENSO "0..*" -- "0..*" BusLine
+Customer "1..1" -- "0..*" Trip
+Trip "0..*" -- "1..1" BusLine
+Trip "0..*" -- "1..1" TicketMachine
+Invoice "1..1" -- "1..*" Trip
+Invoice "0..*" -- "1..1" Customer
+TicketMachine "1..1" -- "1..1" Bus
+
+@enduml

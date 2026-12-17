@@ -1,0 +1,23 @@
+@startuml
+class User{ String username, String password }
+class Player
+class Admin
+class Game{ String name, float minSpeed, float speedIncreaseFactor, float maxLength, float minLength }
+class HallOfFame
+class Block{ String color, int points }
+class Level{ int levelNumber, boolean isRandom }
+
+Player --|> User
+Admin --|> User
+
+' Relations: Admin manages Game (1 admin per game)
+Game "1" -- "1" Admin
+
+' Relations: Game structure and records
+Game "1" -- "1" HallOfFame
+Game "1" -- "1..*" Level
+
+' Relations: Blocks used in Levels
+Level "1" -- "0..*" Block
+
+@enduml

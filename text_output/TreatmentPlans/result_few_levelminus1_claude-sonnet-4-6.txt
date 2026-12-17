@@ -1,0 +1,69 @@
+@startuml
+
+class Hospital {
+    String Name
+    String Address
+}
+class Doctor {
+    String Name
+    String Specialization
+}
+class Patient {
+    String Name
+    Date BirthDate
+}
+class Examination {
+    Date Date
+    String Result
+}
+class ExaminationType {
+    String Name
+}
+class AdvisedExamination {}
+class FreeExamination {}
+class AdvisedExaminationType {}
+class Permission {}
+class ProblemType {
+    String Description
+}
+class TreatmentPlan {}
+class ActualTreatment {
+    Boolean DeviatesFromPlan
+}
+class Diagnosis {
+    String Description
+    Date Date
+}
+class Consultation {
+    Date Date
+}
+class Affiliation {
+    Date StartDate
+}
+
+AdvisedExamination --|> Examination
+FreeExamination --|> Examination
+
+Doctor "0..*" -- "0..*" Patient
+Doctor "1..1" -- "0..*" Examination
+Patient "1..1" -- "0..*" Examination
+Examination "1..1" -- "1..1" ExaminationType
+Doctor "1..1" -- "0..*" Diagnosis
+Patient "1..1" -- "0..*" Diagnosis
+Diagnosis "1..1" -- "1..1" ProblemType
+Patient "0..*" -- "0..*" Hospital
+(Patient, Hospital) .. Consultation
+Consultation "0..*" -- "1..1" Doctor
+Doctor "0..*" -- "0..*" Hospital
+(Doctor, Hospital) .. Affiliation
+Hospital "0..*" -- "0..*" ExaminationType
+(Hospital, ExaminationType) .. Permission
+TreatmentPlan "0..*" -- "1..1" ProblemType
+TreatmentPlan "1..1" -- "0..*" AdvisedExaminationType
+AdvisedExaminationType "1..1" -- "1..1" ExaminationType
+ActualTreatment "0..*" -- "1..1" TreatmentPlan
+ActualTreatment "1..1" -- "0..*" AdvisedExamination
+ActualTreatment "1..1" -- "0..*" FreeExamination
+Diagnosis "1..1" -- "0..1" ActualTreatment
+
+@enduml

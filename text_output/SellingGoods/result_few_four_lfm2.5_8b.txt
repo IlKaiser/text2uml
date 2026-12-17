@@ -1,0 +1,38 @@
+@startuml
+
+class Customer {
+    String Name
+}
+
+class Order {
+    String OrderId
+    Date PlaceDate
+    Boolean Paid
+}
+
+class OrderLine {
+    String LineNumber
+    Int Quantity
+    Double UnitPrice
+}
+
+class Shipment {
+    String ShipmentId
+    Date ShipmentDate
+    String Status
+}
+
+class Delivery {
+    String DeliveryId
+    DateTime DeliveryDate
+    String Status
+}
+
+Customer "1" -- "0..n" Order
+Order "1..n" -- "1..*" OrderLine
+OrderLine "1..*" Order
+Shipment "1..*" OrderLine
+Delivery "1..*" Shipment
+Delivery "0..n" Customer
+
+@enduml

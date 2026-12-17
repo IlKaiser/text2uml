@@ -1,0 +1,76 @@
+```plantuml
+@startuml
+abstract class User{
+  + uniqueID: String
+  + Name: String
+  + Birthday: Date
+  + Address: String
+}
+
+class BusinessOwner{
+  + LinkedInAccount: String
+}
+
+class Customer{
+  + DeliveryAddress: String
+}
+
+class Entertainer{
+  + StageName: String
+  + Bio: String
+  + PricePer30Minutes: Money
+}
+
+class Restaurant{
+  + ZipCode: String
+  + Address: String
+  + PhoneNumber: String
+  + Website: String
+  + OpeningHours: String
+}
+
+class Pizza{
+  + Name: String
+  + CrustStructure: String
+  + Price: Money
+}
+
+class Order{
+  + orderID: String
+  + DatePlaced: Date
+  + TimePlaced: Time
+  + LatestDeliveryTime: Time
+  + NumberOfPeople: Integer
+}
+
+class EntertainmentOrder{
+  + EntertainmentType: String
+  + Duration: Time
+}
+
+' Inheritance relationships
+User <|-- BusinessOwner
+User <|-- Customer
+User <|-- Entertainer
+
+' Class definitions (Attributes)
+BusinessOwner --|> User
+Customer --|> User
+Entertainer --|> User
+
+
+' Relations
+BusinessOwner "1" -- "0..*" Restaurant: owns
+Restaurant "1" -- "0..*" Pizza: offers
+
+Customer "1" -- "0..*" Order: places
+
+Order "1" -- "1..*" Pizza: contains
+
+Entertainer "1" -- "1..*" EntertainmentOrder: fulfills
+
+' Special relation for Entertainer availability at a Restaurant
+Entertainer "*" -- "*" Restaurant: worksAt
+
+@enduml
+```

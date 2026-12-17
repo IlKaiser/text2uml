@@ -1,15 +1,13 @@
 @startuml
 
-class TaxiCompany {
+class Customer {
     String Name
+    String PhoneNumber
 }
-class SelfDrivingCab {
-    String LicensePlate
+class TaxiService {
+    String Type
 }
-class CarOwner {
-    String Name
-}
-class RideHailService {
+class RideHail {
     Date PickUpTime
     Date DropOffTime
     String PickUpLocation
@@ -19,9 +17,8 @@ class RideHailService {
     Int NumberOfPassengers
     Double Fee
     String RequestType
-    String LeadCustomerName
 }
-class RideShareService {
+class RideShare {
     Date PickUpTime
     Date DropOffTime
     String PickUpLocation
@@ -31,18 +28,24 @@ class RideShareService {
     Int NumberOfPassengers
     Double NegotiatedFee
 }
+class SelfDrivingCar {
+    String LicensePlate
+    String Model
+}
+class CarOwner {
+    String Name
+}
 class Accident {
     Date AccidentDate
     String Location
     Double DamageAmount
 }
 
-TaxiCompany "1" -- "0..*" SelfDrivingCab
-CarOwner "1" -- "0..*" SelfDrivingCab
-SelfDrivingCab "0..*" -- "0..*" RideHailService
-SelfDrivingCab "0..*" -- "0..*" RideShareService
-SelfDrivingCab "0..*" -- "0..*" Accident
-RideHailService "1" -- "0..*" CarOwner
-RideShareService "1" -- "0..*" CarOwner
+Customer "1" -- "0..*" RideHail
+Customer "1" -- "0..*" RideShare
+CarOwner "1" -- "0..*" SelfDrivingCar
+SelfDrivingCar "1" -- "0..*" Accident
+TaxiService "1" -- "0..*" RideHail
+TaxiService "1" -- "0..*" RideShare
 
 @enduml

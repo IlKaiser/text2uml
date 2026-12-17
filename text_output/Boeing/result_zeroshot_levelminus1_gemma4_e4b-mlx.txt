@@ -1,0 +1,26 @@
+@startuml
+class Boeing{}
+class AirlineCompany{ String name }
+class Contract{ String contractid, String deliveryConditions, String legalAspects, String text }
+class Acquisition{ String acquisitionid, double negotiatedPrice, String optionsAndCustomizations, Date deliveryDate }
+class Airplane{ String airplaneid }
+class Model{ String modelid }
+class Employee{ String employeeid }
+
+' R6: Inheritance (Mother-Daughter)
+AirlineCompany <|-- AirlineCompany
+
+' R1/R3: Contract regulates sales w/ AirlineCompany
+AirlineCompany "1" -- "0..*" Contract
+
+' R5: salesperson manages several Contracts
+Employee "1" -- "0..*" Contract
+
+' R3: Contract consists of several Acquisitions
+Contract "1" -- "1..*" Acquisition
+
+' R4: Acquisition involves Airplane and Model
+Airplane "0..*" -- "1" Acquisition
+Model "1" -- "0..*" Acquisition
+
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+class SHAS{}
+class InfrastructureMap{}
+class User{}
+class SmartHome{ String physicalAddress }
+class Room{}
+class DeviceType{ String type }
+class SensorDevice{ String deviceIdentifier, Boolean activated, Boolean deactivated }
+class ActuatorDevice{ String deviceIdentifier, Boolean activated, Boolean deactivated }
+class SensorReading{ double measuredValue, Date timestamp }
+class ControlCommand{ String name, Date timestamp, String status }
+class ActivityLog{}
+class Alert{}
+class AutomationRule{ Date triggeredTimestamp, String status_created, String status_edited, Boolean activated, Boolean deactivated }
+class Precondition{}
+class Action{}
+class BooleanExpression{}
+class RelationalTerm{}
+class BooleanOperator{ String operator }
+class Owner{}
+
+SHAS "1" -- "0..*" User
+SHAS "1" -- "1" InfrastructureMap
+SHAS "1" -- "0..*" SmartHome
+SmartHome "1" -- "1..*" Room
+Room "1" -- "0..*" SensorDevice
+Room "1" -- "0..*" ActuatorDevice
+SensorDevice "0..*" -- "1" DeviceType
+ActuatorDevice "0..*" -- "1" DeviceType
+SensorDevice "1" -- "0..*" SensorReading
+ActuatorDevice "1" -- "0..*" ControlCommand
+SmartHome "1" -- "1" ActivityLog
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+SmartHome "1" -- "1..*" Owner
+Owner "1" -- "0..*" AutomationRule
+Owner "1" -- "0..*" Alert
+Alert "0..*" -- "1..*" AutomationRule
+AutomationRule "1" -- "1" Precondition
+AutomationRule "1" -- "1" Action
+Precondition "1" -- "1" BooleanExpression
+BooleanExpression "1" -- "1..*" RelationalTerm
+BooleanExpression "1" -- "0..*" BooleanOperator
+Action "1" -- "1..*" ControlCommand
+RelationalTerm "0..*" -- "0..*" Room
+RelationalTerm "0..*" -- "0..*" SensorDevice
+RelationalTerm "0..*" -- "0..*" ActuatorDevice
+RelationalTerm "0..*" -- "0..*" SensorReading
+RelationalTerm "0..*" -- "0..*" ControlCommand
+AutomationRule "0..*" -- "0..*" AutomationRule
+
+@enduml

@@ -1,0 +1,47 @@
+@startuml
+class Aircraft{ String name, String type, Integer yearOfManufacture, Date dateOfNextInspection }
+class Flight{ Integer flightNumber, Date date }
+class Passenger{ String name, String passportNumber }
+class Ticket{ Integer ticketNumber, Decimal price, Boolean upgradeDesired }
+class PassengerAircraft{ Integer numberOfSeats }
+class SeatCategory{ String designation, Boolean entertainmentProgramOffered, Integer numberOfSeats }
+class Airline{ String name }
+class FlightAttendant{ String name, Date dateOfEmployment, Boolean chiefStewardFlag }
+class Pilot{ String name, Date dateOfEmployment, String license }
+class Airport{ String name, String address, Integer numberOfRunways }
+
+Flight "1..1" -- "0..*" Aircraft
+Aircraft "0..*" -- "0..*" Flight : (Note: This is the inverse of R1. The constraint was 1->0.* for F to A. We must ensure bi-directionality.)
+
+' Re-evaluating R1: Each flight assigned to one aircraft (1 -> 0..*).
+Flight "1..1" -- "0..*" Aircraft
+
+' Passenger <-> Ticket
+Passenger "0..*" -- "0..*" Ticket
+
+' Flight <-> Ticket
+Flight "0..*" -- "0..*" Ticket
+
+' R3: Ticket to SeatCategory (each ticket for one specific category).
+Ticket "1..1" -- "0..*" SeatCategory
+
+' R4: PassengerAircraft to SeatCategory (1 -> 0..*, several categories).
+PassengerAircraft "1..*" -- "0..*" SeatCategory
+
+' R5: Aircraft to Airline (0..1, optional membership), it employs...
+Aircraft "0..1" -- "0..*" Airline
+
+' R7: FlightAttendant to Flight (several of them work on it).
+FlightAttendant "0..*" -- "1..*" Flight
+
+' R8: Pilot to Flight (1 captain, 1..2 co-pilots). Total 1..3.
+Pilot "0..*" -- "1..3" Flight
+
+' R9: Aircraft to Airport (0..1 home airport).
+Aircraft "0..1" -- "0..*" Airport
+
+' R10: Flight to Airport (one departure, one destination). We model two separate relationships for the required cardinality.
+Flight "1..1" -- "0..*" Airport : Departure
+Flight "1..1" -- "0..*" Airport : Destination
+
+@enduml

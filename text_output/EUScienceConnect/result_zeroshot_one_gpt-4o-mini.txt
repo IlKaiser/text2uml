@@ -1,0 +1,23 @@
+@startuml
+
+class Database{ String Name }
+class ResearchInstitution{ String InstitutionCode }
+class Person{ String PersonID, String PhoneNumber, String Keywords }
+class ScientificArticle{ String DOI, String Title }
+class PeerReviewedPaper{ int CitationCount }
+class TechnicalReport{}
+class Publisher{ String Name }
+class Journal{ String Name, float ImpactFactor }
+
+Database "1..1" -- "0..*" ResearchInstitution
+ResearchInstitution "1..*" -- "0..*" Person
+Person "1..1" -- "0..1" ScientificArticle
+ScientificArticle "1..*" -- "0..*" Person : author
+Person "0..*" -- "0..*" ScientificArticle : reviewer
+ScientificArticle <|-- PeerReviewedPaper
+ScientificArticle <|-- TechnicalReport
+ResearchInstitution "1..1" -- "0..*" TechnicalReport
+Publisher "1..*" -- "0..*" Journal
+ResearchInstitution "0..*" -- "0..*" Journal
+
+@enduml

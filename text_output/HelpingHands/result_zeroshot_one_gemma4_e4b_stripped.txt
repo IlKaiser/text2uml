@@ -1,0 +1,77 @@
+@startuml
+class Resident{
+  String Name
+  String StreetAddress
+  String PhoneNumber
+  String EmailAddress
+  String ItemDescription
+}
+
+class H2S{
+  String LocationID
+}
+
+class Booking{
+  Date PickupDate
+  DayOfWeek Weekday
+}
+
+class Article{
+  String RFIDTagID
+  Integer Size
+  Float Weight
+}
+
+class Category{
+  Integer CategoryID
+  String Name
+}
+
+class Vehicle{
+  String LicensePlate
+  Integer StorageCapacity
+}
+
+class Driver{
+  String Name
+  List<Day> AvailableDays
+}
+
+class Route{
+  Date RouteDate
+}
+
+class PickupSchedule{
+  TimeSlot StartTime
+  TimeSlot EndTime
+}
+
+class Employee{
+  String EmployeeID
+}
+
+class Client{
+  String ClientID
+  String HomeAddress
+}
+
+Booking "1" -- "0..*" Resident : books items from >
+Resident "1" -- "0..*" Booking
+
+H2S "1" -- "1..*" Location : operates in >
+
+Resident "1" -- "0..*" PickupSchedule : schedules pickup for >
+Vehicle "1" -- "0..*" Route : used by >
+Driver "1" -- "0..*" Route : assigned to >
+
+Route "1" -- "0..*" PickupSchedule : contains >
+PickupSchedule "1" -- "1" Resident : from >
+Article "0..*" -- "1" Category : belongs to >
+
+Employee "1" -- "0..*" Article : processes >
+Vehicle "1" -- "0..*" Article : collects >
+
+Client "1" -- "0..*" DeliveryRequest : requests delivery of >
+Employee "1" -- "0..*" Client : contacts client about >
+
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+class Address{ String Street, String City }
+class Customer{ String VATNumber, Address HeadOfficeAddress }
+class Product{ Int CurrentStock}
+class Order{ DateTime PaymentTime, DateTime ShippingTime}
+class OrderLine{ Int QuantityOrdered}
+class Invoice{}
+class Shipment{ Enum Status}
+
+Customer "1" -- "0..*" Order
+Customer "1" -- "1" Address : has_head_office
+
+Order "1" -- "1..*" OrderLine
+Order "0..1" -- "0..*" Invoice
+
+Product "1" -- "0..*" OrderLine
+
+OrderLine "0..*" -- "0..*" Shipment
+
+@enduml

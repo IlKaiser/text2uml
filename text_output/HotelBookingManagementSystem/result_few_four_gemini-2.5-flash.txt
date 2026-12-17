@@ -1,0 +1,95 @@
+@startuml
+
+class Traveller {
+    String Name
+    Double ReliabilityRating
+}
+class BillingInformation {
+    String CompanyName
+}
+class Address {
+    String Street
+    String City
+    String PostalCode
+    String Country
+}
+class TravelPreference {
+    String Name
+}
+class Hotel {
+    String Name
+    Int RatingStars
+}
+class HotelChain {
+    String Name
+}
+class RoomType {
+    String Name
+}
+class Offer {
+    Double Price
+    Date ValidFrom
+    Date ValidTo
+    String Description
+}
+class SpecialOffer {
+}
+class Booking {
+    String BookingIdentifier
+    Date ArrivalDate
+    Date DepartureDate
+    Int NumberOfRooms
+    String Status
+}
+class PreliminaryBooking {
+    String City
+    Int MinHotelRating
+    Double TentativeBudget
+}
+class FinalizedBooking {
+    String PaymentMethod
+    Date CancellationDeadline
+}
+class CreditCardInformation {
+    String Details
+}
+class CancellationRecord {
+    Date Date
+    Boolean ChargedForNight
+}
+class Charge {
+    Double Amount
+    Date Date
+}
+class Reimbursement {
+    Double Amount
+    Date Date
+}
+class FinancialCompensation {
+    Double Amount
+    String Reason
+}
+
+SpecialOffer --|> Offer
+PreliminaryBooking --|> Booking
+FinalizedBooking --|> Booking
+
+Traveller "1" -- "1" BillingInformation
+BillingInformation "1" -- "1" Address
+Traveller "1" -- "0..*" TravelPreference
+Hotel "1" -- "1" Address
+HotelChain "1" -- "0..*" Hotel
+Hotel "1" -- "0..*" RoomType
+Hotel "1" -- "0..*" Offer
+Traveller "1" -- "0..*" Booking
+Booking "0..*" -- "1" Offer
+PreliminaryBooking "1" -- "0..*" RoomType
+PreliminaryBooking "1" -- "0..*" TravelPreference
+FinalizedBooking "1" -- "1" CreditCardInformation
+FinalizedBooking "0..*" -- "1" Hotel
+FinalizedBooking "1" -- "0..1" CancellationRecord
+CancellationRecord "1" -- "0..1" Charge
+FinalizedBooking "1" -- "0..1" Reimbursement
+FinalizedBooking "1" -- "0..1" FinancialCompensation
+
+@enduml

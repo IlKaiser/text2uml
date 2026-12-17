@@ -1,0 +1,83 @@
+@startuml
+class HelpingHandsStore{}
+class City{ String operatingArea }
+class H2SLocation{}
+class Resident{ String name, String streetAddress, String phoneNumber, String emailAddress, String itemDescription }
+class H2SWebsite{}
+class PickupAndDeliveryService{}
+class ScheduledPickup{ String requestedWeekday, Time pickupWindow, String morningFrontDoorPlacementInstruction }
+class StreetAddress{ String statedPickupAddress }
+class PickupItem{ String itemDescription, Dimension dimensions, Weight weight }
+class SecondHandArticle{ Boolean qualityStatus, String residentProvidedDescription, String correctedDescription, Boolean rfidTagEligibility }
+class NonPerishableFood{}
+class PickupVehicle{ Double availableStorageSpace }
+class VolunteerDriver{}
+class AvailabilityDay{ String weekday }
+class PickupRoute{ Date startOfDayDetermination}
+class DistributionCenter{}
+class FoodBank{}
+class H2SEmployee{}
+class RFIDDevice{}
+class Category{ String example}
+class StandardCategoryList{ Int count}
+class Client{}
+class DailyClientCall{ Date endOfDay}
+class ArticleDelivery{}
+class ClientHomeAddress{ String streetAddress}
+
+HelpingHandsStore "1" -- "0..*" City
+HelpingHandsStore "1" -- "1..*" H2SLocation
+H2SLocation "1" -- "1" City
+HelpingHandsStore "1" -- "0..*" Resident
+HelpingHandsStore "1" -- "0..*" SecondHandArticle
+HelpingHandsStore "1" -- "0..*" NonPerishableFood
+HelpingHandsStore "1" -- "0..1" PickupAndDeliveryService
+
+PickupAndDeliveryService "1" -- "0..*" Resident
+Resident "0..*" -- "1" H2SWebsite
+Resident "1" -- "0..*" ScheduledPickup
+
+ScheduledPickup "1" -- "1" StreetAddress
+ScheduledPickup "1" -- "1..*" PickupItem
+
+HelpingHandsStore "1" -- "0..*" PickupVehicle
+VolunteerDriver "0..*" -- "1" H2SWebsite
+VolunteerDriver "1" -- "0..*" AvailabilityDay
+
+PickupVehicle "1" -- "0..1" PickupRoute
+VolunteerDriver "1" -- "0..*" PickupRoute
+
+PickupRoute "1" -- "0..*" ScheduledPickup
+PickupRoute "1" -- "1" PickupVehicle
+PickupRoute "1" -- "0..*" PickupItem
+
+VolunteerDriver "0..*" -- "1" DistributionCenter
+VolunteerDriver "0..*" -- "1" FoodBank
+
+FoodBank "1" -- "0..*" NonPerishableFood
+DistributionCenter "1" -- "0..*" SecondHandArticle
+H2SEmployee "0..*" -- "1" DistributionCenter
+H2SEmployee "1" -- "0..*" SecondHandArticle
+
+SecondHandArticle "1" -- "0..1" RFIDDevice
+H2SEmployee "1" -- "0..*" Category
+SecondHandArticle "1" -- "1" Category
+StandardCategoryList "1" -- "134" Category
+
+DistributionCenter "1" -- "0..*" ArticleDelivery
+DistributionCenter "1" -- "0..*" Client
+Client "1" -- "0..*" Category
+
+H2SEmployee "1" -- "0..*" DailyClientCall
+DailyClientCall "1" -- "1" Client
+DailyClientCall "1" -- "0..*" SecondHandArticle
+
+H2SEmployee "1" -- "0..*" ArticleDelivery
+ArticleDelivery "1" -- "1" SecondHandArticle
+ArticleDelivery "1" -- "1" Client
+ArticleDelivery "1" -- "1" ClientHomeAddress
+VolunteerDriver "1" -- "0..*" ArticleDelivery
+
+ArticleDelivery "0..*" -- "1" PickupRoute
+
+@enduml

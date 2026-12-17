@@ -1,0 +1,30 @@
+@startuml
+
+class SmartHomeAutomationSystem { String activityLog }
+class SmartHome { String physicalAddress }
+class Room { String roomName }
+class SensorDevice { String deviceIdentifier }
+class ActuatorDevice { String deviceIdentifier }
+class SensorReading { Float measuredValue, Date timestamp }
+class ControlCommand { Date timestamp, String status }
+class AutomationRule { String preconditionExpr, String actionExpr }
+class Precondition { String booleanExpression }
+class Action { int sequenceOrder }
+
+SmartHomeAutomationSystem "1..1" -- "1..1" SmartHome
+SmartHome "1..1" -- "1..*" Room
+Room "1..1" -- "0..*" SensorDevice
+Room "1..1" -- "0..*" ActuatorDevice
+SensorDevice "1..1" -- "0..*" SensorReading
+ActuatorDevice "1..1" -- "0..*" ControlCommand
+AutomationRule "0..*" -- "1..1" Precondition
+AutomationRule "0..*" -- "1..1" Action
+Precondition "0..*" -- "0..*" Room
+Precondition "0..*" -- "0..*" SensorDevice
+Precondition "0..*" -- "0..*" ActuatorDevice
+Precondition "0..*" -- "0..*" SensorReading
+Precondition "0..*" -- "0..*" ControlCommand
+Action "0..*" -- "0..*" ControlCommand
+AutomationRule "0..*" -- "0..*" AutomationRule
+
+@enduml

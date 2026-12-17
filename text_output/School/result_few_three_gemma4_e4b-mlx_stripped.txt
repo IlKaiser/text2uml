@@ -1,0 +1,42 @@
+@startuml
+abstract class Person {
+    String FirstName
+    String LastName
+}
+class Teacher {
+    String Email
+}
+class Student {
+}
+Person <|-- Teacher
+Person <|-- Student
+
+class School {
+    String Name
+}
+class Room {
+    String Name
+}
+class Classroom {
+    Int Capacity
+}
+class Gym {
+    Int SizeInSquareMeters
+}
+Room <|-- Classroom
+Room <|-- Gym
+
+class ClassGroup {
+    String Name
+}
+
+Student "1" -- "1" ClassGroup
+ClassGroup "1" -- "1" Room
+
+' Modeling the complex School/Teacher relationship (Principal and Teaching)
+' We model the general teaching link first, which is many-to-many.
+' The principal constraint (1:0..1) must be represented as a specific role association.
+School "1" -- "0..*" Teacher : teaches at
+Student "1" -- "1" ClassGroup
+
+@enduml

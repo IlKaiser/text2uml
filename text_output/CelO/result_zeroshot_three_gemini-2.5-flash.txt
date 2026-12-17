@@ -1,0 +1,75 @@
+@startuml
+
+abstract class User{
+    String Email
+    String Password
+    String FirstName
+    String LastName
+}
+
+class Organizer{
+    String PostalAddress
+    String PhoneNumber
+}
+
+class Attendee{
+}
+
+class Event{
+    DateTime StartDateTime
+    DateTime EndDateTime
+    String Occasion
+}
+
+class EventType{
+    String Name
+}
+
+class Location{
+    String Name
+    String Address
+}
+
+class Invitation{
+    InvitationStatus Status
+}
+
+enum InvitationStatus{
+    WillAttend
+    MaybeAttend
+    CannotAttend
+}
+
+class TaskTemplate{
+    String Description
+}
+
+class EventTask{
+    TaskStatus Status
+    Boolean DesignatedForAttendees
+}
+
+enum TaskStatus{
+    NeedsToDo
+    Done
+    NotApplicable
+}
+
+User <|-- Organizer
+User <|-- Attendee
+
+Organizer "1..*" -- "1..*" Event
+Event "1" -- "0..*" EventType
+Event "1" -- "0..*" Location
+
+Event "1" -- "0..*" Invitation
+Attendee "1" -- "0..*" Invitation
+Organizer "1" -- "0..*" Invitation
+
+Event "1" -- "0..*" EventTask
+TaskTemplate "1" -- "0..*" EventTask
+EventType "0..*" -- "0..*" TaskTemplate
+Organizer "0..*" -- "0..*" TaskTemplate
+Attendee "0..1" -- "0..*" EventTask
+
+@enduml

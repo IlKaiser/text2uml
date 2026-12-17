@@ -1,0 +1,70 @@
+@startuml
+' 1 & 2. Classes and Attributes (including inheritance)
+abstract class Person{ String firstName, String lastName, String email, String password }
+class Organizer {
+    String postalAddress
+    String phonenumber
+}
+class Attendee {
+    AttendeeStatus attendancestatus
+}
+class Event {
+    DateTime startDateTime
+    DateTime endDateTime
+    String occasion
+    InvitationStatus invitationStatus
+}
+class EventType {
+    String name
+    String description
+}
+class Invitation {
+    String firstName
+    String lastName
+    String email
+}
+class Location {
+    String name
+    String address
+}
+class Checklist {}
+class Task {
+    TaskStatus taskstatus
+    ' Note: The relationship to Attendee is modeled via the association below, 
+    ' but we keep 'forAttendee' as an attribute placeholder if required by strict interpretation.
+    Attendee forAttendee 
+}
+
+' Inheritance relationships (Generalization)
+Person <|-- Organizer
+Person <|-- Attendee
+
+' 3, 4 & 5. Relations and Cardinality
+' R1: Organizer organizes Event (one small, several large)
+Organizer "1" -- "0..*" Event
+
+' R2: Event isOfType EventType
+Event "1" -- "1" EventType
+
+' R3: Event heldAt Location
+Event "1" -- "0..*" Location
+
+' R4/R5: Organizer sends Invitation to Attendee (via Event)
+Event "1" -- "0..*" Invitation
+Attendee "0..*" -- "0..*" Invitation ' An attendee can receive many invitations
+
+' R7: Attendee repliesTo Event
+Attendee "0..*" -- "0..*" Event
+
+' R9: Event has Checklist; EventType has Checklist
+Event "1" -- "0..*" Checklist
+EventType "1" -- "0..*" Checklist
+
+' R10: Checklist contains Task
+Checklist "1" -- "0..*" Task
+
+' R13/R14: Organizer manages Task for Attendee
+Organizer "0..*" -- "0..*" Task
+Attendee "0..*" -- "0..*" Task
+
+@enduml

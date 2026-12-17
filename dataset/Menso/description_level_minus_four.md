@@ -1,0 +1,33 @@
+## Classes
+- De Lijn: bus company
+- Bus: line number
+- Line: category; groups overlapping trajectories; routes, frequency; end points, bifurcation (Line 2 Campus, Line 2 Boskant)
+- trajectory: approved/operational/suspended/cancelled; operational at start of next calendar year
+- TownAuthorities: approve/refuse(no appeal)/request change
+- mensoticket: valid one year; price per trip by line category; not known in advance
+- ticketmachine: next to bus door; registers time, date, line
+- trip: time, date, line
+- Invoice: monthly; total amount; discount up to 20%
+- Payment
+- customer/MENSO user: home address, office address, working hours; travelling habits patterns
+- mensocard
+
+## Relationships
+- De Lijn owns Bus
+- De Lijn possesses trajectory
+- Bus used for Line
+- Bus assigned to trajectory
+- Line groups trajectory
+- TownAuthorities approve/refuse/change trajectory; De Lijn asks TownAuthorities approval (repeatable)
+- Line assigned category
+- mensoticket price depends on Line category
+- customer holds mensocard
+- mensocard introduced in ticketmachine on Bus
+- ticketmachine registers trip
+- trip via mensocard registers time/date/line
+- mensoticket invoiced to customer monthly
+- mensoticket valid for trip
+- trip generates Invoice
+- customer makes Payment for Invoice (any order)
+- Invoice grants customer discount (≤20%)
+- De Lijn combines customer data + mensocard info to optimise Line routes/frequency

@@ -1,0 +1,31 @@
+@startuml
+class Doctor{ String practitionerNumber, String fullName, String address, String phoneNumber, Image digitalSignature }
+class Patient{ String healthNumber, String firstName, String lastName, Date dateOfBirth, String address, String phoneNumber }
+class Requisition{ Date validFromDate }
+class Test{ String duration }
+class TestGroup { String name }
+class Result { String status }
+class Report {}
+class Appointment { String confirmationNumber, Date appointmentDate, Time startTime, Time endTime }
+class Lab { String address, Time businessHours, String registrationNumber, Money fee }
+class RepetitionPattern { Integer frequency, Enum intervalType }
+class Sample { String type }
+
+Doctor "1..1" -- "0..*" Requisition: provides details for
+Patient "1..1" -- "0..*" Requisition: is the subject of
+
+Requisition "1..1" -- "1" TestGroup: must belong to group
+Requisition "1..*" -- "1..*" Test: includes tests from this group
+
+Requisition "0..1" -- "1" RepetitionPattern: specifies pattern for all included tests
+
+Test "0..*" -- "1..*" Result: yields result
+Test "0..*" -- "0..*" Report: has accompanying report
+Lab "1..*" -- "1..*" Test: offers test at lab
+
+Patient "1..1" -- "0..*" Appointment: books appointment for
+Requisition "1..1" -- "0..1" Appointment: requires appointment
+
+Test "0..*" -- "0..*" Sample: may require sample
+
+@enduml

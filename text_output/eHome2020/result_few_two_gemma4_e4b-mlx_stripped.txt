@@ -1,0 +1,40 @@
+@startuml
+class Apartment {
+    String address
+}
+class Room {
+    String description
+}
+class Inhabitant {
+    String username
+    String password
+}
+abstract class Sensor {
+    String vendorId
+    String description
+    String unit
+}
+class TemperatureSensor {
+    Double minValue
+    Double maxValue
+}
+class PowerSensor {
+    // Stores total power consumption as a counter reading. (Attribute is implied by the type)
+}
+class MeasuredValue {
+    Date timestamp
+    Float value
+}
+class SensorController {
+    // No specific attributes listed beyond storing info about apartment/inhabitants
+}
+
+Apartment "1" -- "2..*" Room
+Room "1" -- "0..*" Sensor
+Sensor "1" -- "0..*" MeasuredValue
+Inhabitant "1" -- "1..*" SensorController
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+class University{ }
+class Department{ }
+class ResearchGroup{ }
+class Researcher{ }
+class Project{ }
+class WorkPackage{ }
+class servicedelivery{ }
+class teammember{ }
+class wpleader{ }
+
+University "1" -- "0..*" ResearchGroup
+Department "1" -- "0..*" ResearchGroup
+Researcher "1..1" -- "1..1" ResearchGroup
+Project "1" -- "1..*" WorkPackage
+WorkPackage "1..1" -- "1..1" ResearchGroup
+
+' Modeling the teammember association (M:N)
+Researcher "0..*" -- "1" teammember
+WorkPackage "0..*" -- "1" teammember
+
+' Servicedelivery traceability (linking high-level concepts)
+servicedelivery "1" -- "0..*" Project
+servicedelivery "1" -- "0..*" ResearchGroup
+
+@enduml

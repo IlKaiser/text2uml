@@ -1,0 +1,83 @@
+```plantuml
+@startuml
+
+class Employee{
+  String name
+  String socialSecurityNumber
+}
+class Driver{
+  String name
+  String socialSecurityNumber
+}
+class Planner{
+  String name
+  String socialSecurityNumber
+  String username
+  String password
+}
+class AdministrativeStaff{
+  String name
+  String socialSecurityNumber
+  String username
+  String password
+  String fieldOfActivity
+}
+Employee <|-- Driver
+Employee <|-- Planner
+Employee <|-- AdministrativeStaff
+
+class Customer{
+  String name
+  String billingAddress
+}
+class Vehicle{
+  String licensePlateNumber
+  String mileage
+}
+class RefrigeratedTruck{
+}
+class SmallVan{
+}
+class LoadingPlatform{
+}
+class BoxTruck{
+}
+Vehicle <|-- RefrigeratedTruck
+Vehicle <|-- SmallVan
+Vehicle <|-- LoadingPlatform
+Vehicle <|-- BoxTruck
+
+class RepairShop{
+  String name
+  String address
+}
+class Repair{
+  Double duration
+  Double cost
+}
+class Order{
+  String comment
+  Date startTime
+  Date finishTime
+  String pickUpAddress
+  String deliveryAddress
+}
+class PartnerCompany{
+  String name
+  String address
+}
+
+' Relationships
+Driver "1" -- "0..*" Order: assigned
+Planner "1" -- "0..*" Order: assigned
+AdministrativeStaff "1" -- "0..*" Order: placed_by
+Customer "1" -- "0..*" Order: client
+Vehicle "1" -- "0..*" Order: used_for
+
+' Repair relationships
+RepairShop "1" -- "0..*" Repair
+Employee "1" -- "0..*" Repair: recorded_by
+Vehicle "1" -- "0..*" Repair: serviced
+
+@enduml
+```

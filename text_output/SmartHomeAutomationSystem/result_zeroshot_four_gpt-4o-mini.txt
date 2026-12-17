@@ -1,0 +1,34 @@
+@startuml
+
+class SHAS{ String Name, String InfrastructureMap }
+class User{ String Name }
+class SmartHome{ String Address }
+class Room{ String Name }
+class Device{ String DeviceIdentifier }
+class Sensor{ String Type, String DeviceIdentifier }
+class Actuator{ String Type, String DeviceIdentifier }
+class SensorReading{ String MeasuredValue, Date Timestamp }
+class ControlCommand{ String Command, Date Timestamp, String Status }
+class Alert{ String Name }
+class AutomationRule{ String Preconditions, String Action }
+class BooleanExpression{ String Expression }
+class RelationalTerm{ String Term }
+class Sequence{ String Commands }
+
+User "1..*" -- "1..*" SmartHome
+SmartHome "1..1" -- "0..*" Room
+Room "1..*" -- "0..*" Device
+Room "1..*" -- "0..*" Sensor
+Room "1..*" -- "0..*" Actuator
+Device <|-- Sensor
+Device <|-- Actuator
+Sensor "1..*" -- "0..*" SensorReading
+SmartHome "1..*" -- "0..*" ControlCommand
+SmartHome "1..*" -- "0..*" Alert
+SmartHome "1..*" -- "0..*" AutomationRule
+AutomationRule "0..*" -- "0..*" BooleanExpression
+BooleanExpression "0..*" -- "0..*" RelationalTerm
+BooleanExpression "1..1" -- "1..*" Sequence
+Sequence "0..*" -- "0..*" ControlCommand
+
+@enduml

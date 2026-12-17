@@ -1,0 +1,80 @@
+@startuml
+class DeLijn{}
+class Bus{ String LineNumber}
+class BusLine{ String LineNumber, String Frequency}
+class Destination{}
+class Trajectory{ Date OperationalStart, Date CancellationMoment}
+class TownAuthority{}
+class ApprovalProcedure{}
+class ApprovalRequest{}
+class ChangeRequest{}
+class Approval{}
+class Suspension{}
+class Cancellation{ Date EventTime}
+class MENSOProject{}
+class LineCategory{ String PriceBasis}
+class MENSO_Ticket{ Date ValidityEnd}
+class Customer{}
+class MENSO_Card{}
+class TicketMachine{ Date RegistrationTime}
+class BusDoor{}
+class Trip{ DateTime EventTime, Double Price}
+class TripRegistration{ Date RegisteredTime}
+class Usual_Ticket{}
+class Other_Card{}
+class Monthly_Invoice{ Double TotalAmount}
+class Payment{}
+class Discount{ Double Percentage}
+class PersonalData{ String HomeAddress, String OfficeAddress}
+class MENSO_System{}
+class CustomerBehaviourInformation{}
+class TravelHabitPattern{}
+class RouteAndFrequencyOptimisation{}
+
+DeLijn "1" -- "0..*" Bus
+Bus "0..*" -- "0..*" BusLine
+BusLine "1" -- "1..*" Destination
+DeLijn "1" -- "0..*" Trajectory
+Trajectory "0..*" -- "1..*" TownAuthority
+DeLijn "1" -- "0..*" ApprovalRequest
+ApprovalRequest "1" -- "1" Trajectory
+TownAuthority "1..*" -- "0..*" ApprovalRequest
+TownAuthority "1..*" -- "0..*" ChangeRequest
+ChangeRequest "0..*" -- "1" Trajectory
+ApprovalProcedure "1" -- "1..*" ApprovalRequest
+ApprovalProcedure "1" -- "0..1" Approval
+Approval "1" -- "1" Trajectory
+Bus "0..*" -- "0..*" Trajectory
+Trajectory "1" -- "0..*" Suspension
+Trajectory "1" -- "1" Cancellation
+BusLine "1" -- "1..*" Trajectory
+DeLijn "1" -- "1" MENSOProject
+MENSOProject "1" -- "0..*" BusLine
+BusLine "0..*" -- "1" LineCategory
+LineCategory "1" -- "0..*" Trip
+MENSO_Ticket "1" -- "1" MENSOProject
+Customer "0..*" -- "0..*" MENSO_Ticket
+Customer "1" -- "1" MENSO_Card
+Customer "1" -- "0..*" Trip
+Trip "0..*" -- "1" BusLine
+Trip "0..*" -- "1" Bus
+MENSO_Card "1" -- "0..*" TicketMachine
+TicketMachine "1" -- "1" BusDoor
+Bus "1" -- "1..*" BusDoor
+TicketMachine "1" -- "0..*" TripRegistration
+MENSO_System "1" -- "0..*" TripRegistration
+MENSO_Card "1" -- "0..*" TripRegistration
+Customer "1" -- "0..*" Usual_Ticket
+Customer "1" -- "0..*" Other_Card
+Monthly_Invoice "1" -- "0..*" TripRegistration
+Customer "1" -- "0..*" Monthly_Invoice
+Monthly_Invoice "1" -- "0..1" Discount
+Monthly_Invoice "1" -- "0..*" Payment
+Customer "1" -- "0..1" PersonalData
+MENSO_System "1" -- "0..*" CustomerBehaviourInformation
+PersonalData "0..*" -- "0..*" TravelHabitPattern
+TripRegistration "0..*" -- "0..*" TravelHabitPattern
+TravelHabitPattern "0..*" -- "0..*" RouteAndFrequencyOptimisation
+RouteAndFrequencyOptimisation "0..*" -- "0..*" BusLine
+
+@enduml

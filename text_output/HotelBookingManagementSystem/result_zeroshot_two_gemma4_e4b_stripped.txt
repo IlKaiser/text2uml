@@ -1,0 +1,19 @@
+@startuml
+class Traveller{ String Name, String CompanyName, String CompanyAddress }
+class City{ String Name, String Address }
+class Hotel{ String Name, Integer Rating }
+class RoomType{ String Type}
+class Booking{ String BookingIdentifier, String PaymentStatus, Date CancellationDeadline, Float ReliabilityRating }
+class TravelPreferences{ Boolean BreakfastIncluded, Boolean FreeWifi, Boolean FrontDesk247 }
+class CreditCard{ String CardNumber, Date ExpiryDate }
+
+Traveller "1" -- "0..*" Booking: makes
+City "1" -- "1..*" Hotel: located in
+Hotel "1" -- "1..*" RoomType: offers
+Traveller "1" -- "0..*" TravelPreferences: has
+Booking "1" -- "1" Traveller: for
+Booking "1" -- "1" Hotel: concerns
+Booking "1" -- "1" RoomType: is_for
+Booking "1" -- "1" CreditCard: requires
+
+@enduml

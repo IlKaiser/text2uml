@@ -1,0 +1,96 @@
+@startuml
+class EBike {
+    String Title
+    String Author
+    Date PublicationDate
+}
+class Frame {
+    String Material
+}
+class Wheel {}
+class DriveSystem {
+    String Type
+    "1..1" Motor
+}
+class Motor {}
+class Battery {
+    Double EnergyWh
+}
+class Controller {
+    String State
+}
+class BasicController < Controller {}
+class AdvancedController < Controller {}
+
+class Invoice {
+    Int Number
+    Double Discount
+    String status
+}
+class InvoiceLine {}
+class GasStation {
+    String Name
+}
+class Pump {
+    String Type
+    Boolean InUse
+    Double RefillThreshold
+    Boolean Blocked
+}
+class RefuelTurn {
+    Int RefuelTurnNumber
+}
+class CashTurn {}
+class CardHolder {
+    String Name
+    Boolean Suspended
+}
+class Claim {
+    Double CompensationTotal
+    "0..*" calculateCompenstationSum()
+}
+class ClaimCase {
+    String Status
+    "0..*" CompensationPayment
+}
+class Estimator {
+    String AreaOfExpertise
+}
+class CompensationPayment {
+    Date PaymentDate
+}
+
+EBike "1..1" Frame
+EBike "1..1" DriveSystem
+EBike "1..1" Controller
+
+Frame "1..0" Steel
+
+DriveSystem "1..1" Motor
+
+Controller "1..1" DriveSystem
+
+BasicController < Controller
+AdvancedController < Controller
+
+Invoice "0..*" Number
+Invoice "0..*" Discount
+Invoice "0..*" Status
+
+InvoiceLine "0..*" Number
+
+GasStation "1..0" Name
+
+Pump "1..1" Type
+Pump "0..*" RefuelTurn
+Pump "0..*" CashTurn
+
+Customer "1" "0..1" Broker
+
+Contract "1" "0..*" InsurancePolicy
+InsurancePolicy "1" "0..*" Contract
+Contract "1" "0..*" ClaimCase
+Claim "1" "0..*" ClaimCase
+ClaimCase "1" "0..*" CompensationPayment
+Estimator "0..*" ClaimCase
+@enduml

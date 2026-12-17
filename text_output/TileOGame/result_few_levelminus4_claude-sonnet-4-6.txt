@@ -1,0 +1,61 @@
+@startuml
+
+class TileO {
+    Boolean GameOver
+}
+class Designer {
+    String Name
+}
+class Player {
+    String Color
+    Int TurnOrder
+}
+class PlayingPiece {
+    String Color
+}
+class Board {}
+class Tile {
+    String Color
+    String SideRight
+    String SideLeft
+    String SideTop
+    String SideBottom
+}
+class HiddenTile {}
+class ActionTile {
+    Int RegularTurnsCount
+    Boolean Revealed
+}
+class Die {
+    Int Value
+}
+class ConnectionPiece {}
+class SpareConnectionPile {
+    Int Quantity
+}
+class Deck {
+    Int Size
+}
+class ActionCard {
+    String Instructions
+}
+
+Tile <|-- HiddenTile
+Tile <|-- ActionTile
+
+Designer "1" -- "1" TileO
+Player "2..4" -- "1" TileO
+TileO "1" -- "1" Deck
+TileO "1" -- "1" Die
+Designer "1" -- "0..*" Tile
+Designer "1" -- "0..*" ConnectionPiece
+Board "1" -- "0..*" Tile
+Board "1" -- "0..*" ConnectionPiece
+Tile "0..*" -- "0..*" ConnectionPiece
+Player "1" -- "1" PlayingPiece
+Player "0..*" -- "1" Die
+Player "0..*" -- "1" Deck
+Deck "1" -- "32" ActionCard
+SpareConnectionPile "1" -- "0..*" ConnectionPiece
+
+@enduml

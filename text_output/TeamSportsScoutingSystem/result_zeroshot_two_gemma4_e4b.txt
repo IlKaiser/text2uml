@@ -1,0 +1,54 @@
+@startuml
+abstract class Employee {
+}
+
+class HeadCoach {
+}
+
+class Scout {
+}
+
+class Director {
+}
+
+class Player {
+    String Name
+    String Position
+}
+
+class PlayerProfile {
+    String targetPositions
+    Attribute "0..*" Attributes
+}
+
+class Attribute {
+    String name
+    String value
+}
+
+class ScoutingReport {
+    String pros
+    String cons
+    Recommendation recommendation
+}
+
+class Offer {
+    Date offerDate
+    String details
+}
+
+Employee <|-- HeadCoach
+Employee <|-- Scout
+Employee <|-- Director
+
+PlayerProfile "1..*" -- "0..*" Attribute : contains
+
+Scout "1..*" -- "0..*" Player : notes
+
+HeadCoach "1..*" -- "0..*" PlayerProfile : identifies_for
+
+Player "1..*" -- "0..*" ScoutingReport : generates
+
+Director "1..*" -- "0..*" Offer : makes
+
+@enduml

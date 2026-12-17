@@ -1,0 +1,64 @@
+## Classes
+
+- SHAS — it offers automatic smart home automation task management to various users; its operational state; its infrastructure-map recognition/update duties; its activity-log and rule-trigger records.
+- User — it has automatic smart home automation task management via the system.
+- AutomationTask — it is a smart home automation task.
+- SmartHome — it has physical address.
+- Owner — it is user role; its smart home ownership; its alert/rule setup and management duties.
+- Room — it is home area.
+- SensorDevice — it has unique device identifier; activation state; type.
+- ActuatorDevice — it is controller device; its unique device identifier; activation state; type.
+- DeviceType — it names device type; examples: temperature sensor, movement sensor, light controller, lock controller.
+- InfrastructureMap — it is current sensor/actuator infrastructure map.
+- SensorReading — it has value from measurement; timestamp.
+- ControlCommand — it has command name from predefined set, examples: lockDoor, turnOnHeating; timestamp; status, examples: requested, completed, failed, etc.
+- ActivityLog — it is SHAS record of sensor readings and control commands for a smart home.
+- Alert — it is relevant smart home alert.
+- AutomationRule — it has precondition; action; lifecycle operations: create, edit, activate, deactivate; edit constraint: deactivated only; sample: actualTemperature by Device #1244 in Living Room < 18 AND window is closed → turnOnHeating in Living Room.
+- Precondition — it is Boolean expression.
+- BooleanExpression — it has relational terms; basic Boolean operators.
+- RelationalTerm — it is atomic term; its allowed reference targets: rooms, sensors, actuators, sensor readings, control commands.
+- BooleanOperator — it is AND, OR, NOT.
+- Action — it is sequence of control commands.
+- RuleHierarchy — it is complex rule hierarchy from dependency/conflict links.
+- RuleTrigger — it is active-rule trigger event record; timestamp.
+
+## Relationships
+
+- SHAS to User, 1 -> 0..* (it offers them automatic smart home automation task management).
+- User to AutomationTask, 0..* -> 0..* (they manage them automatically via the system).
+- SHAS to SmartHome, 1 -> 0..* (its smart home automation scope).
+- SmartHome to Owner, 1 -> 1 (its owner).
+- SmartHome to Room, 1 -> 1..* (it consists of several of them).
+- Room to SensorDevice, 1 -> 0..* (it may contain them).
+- Room to ActuatorDevice, 1 -> 0..* (it may contain them).
+- SensorDevice to DeviceType, 1 -> 1 (its sensor type; examples: temperature sensor, movement sensor).
+- ActuatorDevice to DeviceType, 1 -> 1 (its controller type; examples: light controller, lock controller).
+- SHAS to InfrastructureMap, 1 -> 1 (its map; update on new sensor/actuator activation/deactivation).
+- SHAS to SensorDevice, 1 -> 0..* (new activation/deactivation recognition; its infrastructure-map update).
+- SHAS to ActuatorDevice, 1 -> 0..* (new activation/deactivation recognition; its infrastructure-map update).
+- SensorDevice to SensorReading, 1 -> 0..*, periodically providing them (SHAS operational; value from measurement; timestamp).
+- ActuatorDevice to ControlCommand, 1 -> 0..* (it may receive them from predefined set; timestamp; status).
+- SHAS to ActivityLog, 1 -> 0..* (it records them for smart homes).
+- SmartHome to ActivityLog, 1 -> 1 (its log; SHAS record of all its readings and commands).
+- ActivityLog to SensorReading, 1 -> 0..* (all of them for its home).
+- ActivityLog to ControlCommand, 1 -> 0..* (all of them for its home).
+- SmartHome to Alert, 1 -> 0..* (its relevant alerts).
+- Owner to Alert, 1 -> 0..* (it sets up/manages them for its home via rules).
+- Alert to AutomationRule, 0..* -> 0..* (it uses them for setup/management).
+- Owner to AutomationRule, 1 -> 0..* (it creates/edits/activates/deactivates them; edit constraint: deactivated rules only).
+- AutomationRule to Precondition, 1 -> 1 (it has one).
+- AutomationRule to Action, 1 -> 1 (it has one).
+- Precondition to BooleanExpression, 1 -> 1 (it is one).
+- BooleanExpression to RelationalTerm, 1 -> 1..* (its relational-term base).
+- BooleanExpression to BooleanOperator, 1 -> 0..* (it uses them as connectors: AND, OR, NOT).
+- RelationalTerm to Room, 0..* -> 0..* (its atomic reference target may be them).
+- RelationalTerm to SensorDevice, 0..* -> 0..* (its atomic reference target may be them).
+- RelationalTerm to ActuatorDevice, 0..* -> 0..* (its atomic reference target may be them).
+- RelationalTerm to SensorReading, 0..* -> 0..* (its atomic reference target may be them).
+- RelationalTerm to ControlCommand, 0..* -> 0..* (its atomic reference target may be them).
+- Action to ControlCommand, 1 -> 1..* (its sequence).
+- AutomationRule to AutomationRule, 0..* -> 0..* (they may depend on or conflict with them).
+- RuleHierarchy to AutomationRule, 1 -> 0..* (its complex design from their dependency/conflict links).
+- SHAS to RuleTrigger, 1 -> 0..* (it records them; active-rule trigger timestamp).
+- AutomationRule to RuleTrigger, 1 -> 0..* (active rules only; timestamp).

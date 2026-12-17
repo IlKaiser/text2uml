@@ -1,0 +1,34 @@
+@startuml
+class Museum{ String Name, String Location }
+class Room{ String ID, String Description }
+class Location{ String Name, String AreaDescription }
+class Exhibition{ Date OpeningDate, Date PlanningStartDate, String Status }
+class Employee{ String EmployeeID, String Name }
+class ExhibitionItem{ String ItemType, String Description }
+class Piece{ String PieceID, String Title, String Medium }
+class Collector{ String CollectorID, String Name }
+
+' Association Class for tracking the request: (ExhibitionItem needs Piece from Collector)
+class RequestedPiece {
+    String RequestDetails
+}
+
+' Relations
+Museum "1" -- "*" Room : contains
+Room "1" -- "*" Exhibition : holds
+Location "1" -- "*" Exhibition : hosts
+
+Employee "1" -- "*" Exhibition : coordinates >
+Exhibition "1" -- "*" ExhibitionItem : defines
+
+Collector "1" -- "*" Piece : owns
+
+' The complex relationship: Item requires a piece from a collector.
+ExhibitionItem "*" -- "*" RequestedPiece
+Piece "*" -- "*" RequestedPiece
+Collector "*" -- "*" RequestedPiece
+
+' Coaching Relationship (Self-association on Employee)
+Employee "*" -- "0..1" Employee : coached by >
+
+@enduml

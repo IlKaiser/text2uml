@@ -1,0 +1,37 @@
+@startuml
+class Object{ ID }
+class Game { }
+class Player { }
+class Deck { Cards <=48 }
+class Card { suit }
+class ScoringTable { }
+class Round { winningPlayers, pointsValue, roundType }
+class doubleround { }
+class JackRound { }
+class SoloRound { typeOfSolo }
+class MandatorySoloRound { }
+
+Object <|-- Game
+Object <|-- Player
+Object <|-- ScoringTable
+Object <|-- Round
+Object <|-- doubleround
+Object <|-- SoloRound
+Object <|-- MandatorySoloRound
+
+Game "1" -- "4..*" Player
+Game "1" -- "1" Deck
+Game "1" -- "1" ScoringTable
+
+Deck "1" -- "0..*" Card
+
+ScoringTable "1" -- "0..*" Round
+
+Round "1" -- "1..*" Player
+
+Round <|-- JackRound
+Round <|-- SoloRound
+
+SoloRound <|-- MandatorySoloRound
+
+@enduml

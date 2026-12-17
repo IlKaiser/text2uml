@@ -1,0 +1,25 @@
+@startuml
+
+class TeamSportsScoutingSystem{}
+class Employee{ String Name }
+class HeadCoach extends Employee{}
+class Director extends Employee{}
+class Scout extends Employee{}
+class PlayerProfile{ String DesignatedPositions }
+class PlayerAttribute{ String Name, String Value }
+class LongList{ }
+class ScoutingReport{ String Pros, String Cons, String Recommendation }
+class ShortList{ }
+
+HeadCoach "1..1" -- "0..*" PlayerProfile
+PlayerProfile "1..*" -- "1..*" PlayerAttribute
+Scout "1..*" -- "0..*" LongList
+HeadCoach "1..1" -- "0..*" LongList
+Scout "1..1" -- "0..*" ScoutingReport
+LongList "0..*" -- "0..*" PlayerProfile
+ShortList "0..*" -- "0..*" PlayerProfile
+HeadCoach "1..1" -- "0..*" ShortList
+Scout "1..1" -- "1..*" ScoutingReport
+Director "1..1" -- "0..*" PlayerProfile
+
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+
+class smart home automation system{ infrastructure map, activity log }
+class user
+class owner{
+}
+class smart home{ physical address }
+class room{
+}
+class sensor device{ device identifier, activated/deactivated }
+class actuator device{ device identifier, activated/deactivated }
+class sensor reading{ measured value, timestamp }
+class control command{ timestamp, status (requested, completed, failed) }
+class alert{
+}
+class automation rule{ precondition, action, triggered timestamp}
+class precondition{ Boolean expression, Boolean operators (AND, OR, NOT)}
+class relational term{
+}
+class action{
+}
+
+smart home "1" -- "*" room : consists of
+room "1" -- "*" sensor device : contains
+room "1" -- "*" actuator device : contains
+sensor device "1" -- "*" sensor reading : provides
+control command "1" -- "1" actuator device : sent to
+smart home automation system "1" -- "*" sensor reading : records
+smart home automation system "1" -- "*" control command : records
+owner "1" -- "1" smart home : owns
+owner "1" -- "*" automation rule : sets up
+automation rule "1" -- "1" precondition : has
+precondition "0..*" -- "1" relational term : built from
+action "1" -- "*" control command : sequence of
+
+' Rule hierarchy implies a relationship between rules, often generalization or association. Using association for conflict/dependency.
+automation rule "*" -- "*" automation rule : depends on / conflicts with
+
+@enduml

@@ -1,0 +1,34 @@
+```plantuml
+@startuml
+
+class User{ ID, name, address }
+class RegularUser{ }
+class BusinessUser{ VATNumber, uploadsDeliversContent }
+
+class Song{ title, year, length, genre }
+class Single{ }
+class Hit{ }
+
+class Artist{ name, dateOfBirth, URL }
+class Album{ }
+class Suggestion{ }
+
+
+' Inheritance
+User <|-- RegularUser
+User <|-- BusinessUser
+Song <|-- Single
+Song <|-- Hit
+
+' Relations
+Artist "1" -- "1..*" Song : has
+BusinessUser "1" -- "0..*" Single : uploads
+BusinessUser "1" -- "0..*" Hit : uploads
+
+RegularUser "1" -- "0..*" Single : buys
+Album "1" -- "1..*" Hit : contains
+RegularUser "1" -- "0..*" Album : composes
+Album "1" -- "0..*" Suggestion : generates
+
+@enduml
+```

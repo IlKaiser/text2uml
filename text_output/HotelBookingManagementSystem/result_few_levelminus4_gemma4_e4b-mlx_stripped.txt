@@ -1,0 +1,36 @@
+@startuml
+class HBMS {}
+class Traveller{ String name, String reliability rating }
+class BillingInformation{ String company name, String address }
+class TravelPreferences{ Boolean breakfast included, Boolean free wifi, Boolean 24/7 front desk }
+class Search{ String city, Date date of arrival, Date date of departure, Int number of rooms, Int minimum hotel rating(stars), Double budget(max cost/night) }
+class RoomType{ String type}
+class Offer{}
+class Booking{ String booking identifier, Date cancellation deadline }
+class PreliminaryBooking{}
+class SpecialOffer{ Double price, String city area, Int hotel rating, String key preferences, Date 24h-deadline, String five best }
+class Payment{ Boolean pre-paid, Boolean paid at hotel}
+class CreditCardInformation{}
+class Confirmation{}
+class Hotel{ String address, String city}
+class HotelChain{}
+class Room{ Date period, Boolean fully booked}
+
+Traveller "1" -- "1" BillingInformation
+Traveller "1" -- "1" TravelPreferences
+Traveller "0..*" -- "0..*" Search
+Search "0..*" -- "1" RoomType
+Room "1" -- "1" RoomType
+Search "0..*" -- "0..*" Offer
+Hotel "0..*" -- "0..*" Offer
+Traveller "0..*" -- "0..*" PreliminaryBooking
+Traveller "0..*" -- "0..*" Booking
+PreliminaryBooking "0..1" -- "0..1" SpecialOffer
+Booking "1" -- "1" CreditCardInformation
+Booking "1" -- "1..*" Payment
+Booking "1" -- "1" Confirmation
+Booking "1" -- "1" PreliminaryBooking
+Hotel "1" -- "0..*" HotelChain
+Hotel "0..*" -- "0..*" Room
+
+@enduml

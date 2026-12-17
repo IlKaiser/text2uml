@@ -1,0 +1,61 @@
+@startuml
+class BusCompany{ String name, String goals }
+class Bus{ String lineNumber, String operationalTrajectoryAssignment }
+class BusLine{ String lineNumber, String routeOptimizationTarget }
+class Destination{}
+class Trajectory{ String approvalStatus, String operationalStart, String suspensionInfo, String cancellationInfo }
+class TownAuthority{}
+class ApprovalRequest{ String repeatableProcedure, String outcomes }
+class Suspension{ String timeInterval, String reason }
+class Cancellation{ String timeOfEnd }
+class MENSOProject{}
+class LineCategory{}
+class MENSOTicket{ String validity, String advanceTotalPrice }
+class MENSOCard{}
+class Customer{}
+class PersonalData{ String homeAddress, String officeAddress, String workingHours }
+class Trip{ String time, String date, Double price, String invoiceItem }
+class TicketMachine{}
+class MENSOSystem{}
+class MonthlyInvoice{ Double totalAmount, String discount, String paymentStatus }
+class Payment{}
+class Discount{ Double reductionPercentage }
+class UsualPaymentOption{}
+class TravelPattern{}
+
+BusCompany "1" -- "0..*" Bus
+BusCompany "1" -- "0..*" BusLine
+BusLine "1" -- "1..*" Destination
+BusCompany "1" -- "0..*" Trajectory
+BusCompany "1" -- "0..*" ApprovalRequest
+TownAuthority "1..*" -- "0..*" ApprovalRequest
+Trajectory "1" -- "0..*" ApprovalRequest
+Trajectory "1" -- "0..*" Bus
+Trajectory "1" -- "1" Cancellation
+BusLine "1" -- "1..*" Trajectory
+Bus "0..*" -- "0..*" BusLine
+BusCompany "1" -- "1" MENSOProject
+BusCompany "1" -- "1" MENSOSystem
+MENSOProject "1" -- "1" MENSOTicket
+MENSOProject "1" -- "0..*" BusLine
+BusLine "1" -- "1" LineCategory
+Customer "1" -- "1" MENSOTicket
+Customer "1" -- "1" PersonalData
+Customer "1" -- "0..*" MENSOCard
+MENSOCard "0..*" -- "0..*" TicketMachine
+MENSOCard "1" -- "0..*" Trip
+MENSOSystem "1" -- "0..*" Trip
+Trip "0..*" -- "1" BusLine
+Trip "0..*" -- "1" LineCategory
+Trip "1" -- "0..1" UsualPaymentOption
+Customer "1" -- "0..*" MonthlyInvoice
+MonthlyInvoice "1" -- "0..*" Trip
+MonthlyInvoice "1" -- "0..1" Discount
+MonthlyInvoice "1" -- "0..*" Payment
+MENSOSystem "1" -- "0..*" MonthlyInvoice
+MENSOSystem "1" -- "0..*" TravelPattern
+TravelPattern "0..*" -- "0..*" PersonalData
+TravelPattern "0..*" -- "0..*" Trip
+BusCompany "1" -- "0..*" TravelPattern
+
+@enduml

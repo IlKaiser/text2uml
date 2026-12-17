@@ -1,0 +1,56 @@
+@startuml
+class Customer {
+    String Name;
+    String Email;
+    String VATNumber
+}
+class Invoice {
+    Int Number;
+    Double Discount;
+    String Status;
+    Date IssueDate
+}
+class InvoiceLine {
+    Int Number;
+    Product Product;
+    Int Quantity;
+    Double UnitPrice
+}
+class Product {
+    String Name;
+    String SKU;
+    Double Price;
+    int StockQuantity
+}
+class OrderLine {
+    Int LineNumber;
+    Invoice Invoice;
+    Product Product;
+    int Quantity
+}
+class Order {
+    Date OrderDate;
+    boolean FullyShipped;
+    List<OrderLine> Lines
+}
+class GasStation {
+    String LocationName;
+    List<Pump> Pumps
+}
+class Pump {
+    String Type;
+    boolean InUse;
+    double RefillThreshold;
+    boolean Blocked
+}
+class Stock {
+    Product Product;
+    int Quantity
+}
+Customer "1" -- "0..*" Invoice
+Invoice "1" -- "0..*" OrderLine
+OrderLine "1" -- "1..*" Invoice
+GasStation "1" -- "0..*" Pump
+Product "1" -- "0..*" Stock
+Stock "1" -- "0..*" Product
+@enduml

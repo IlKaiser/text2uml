@@ -1,0 +1,44 @@
+@startuml
+
+class GasStation {
+    String ID
+    String Address
+    Boolean IsSelfService
+    1..* FuelPump
+}
+
+class FuelPump {
+    String Number
+    Boolean InUse
+    Double RefillThreshold
+    Boolean Blocked
+}
+
+class Invoice {
+    Int Number
+    Double Discount
+    String Status
+    1..* RefuelTurn
+}
+
+class RefuelTurn {
+    Int RefuelTurnNumber
+    0..1 CashTurn
+}
+
+class CashTurn {}
+
+class Fuel {
+    String Name
+    Double OctaneRating
+}
+
+class InvoiceLine {
+    Int Number
+    FuelPump
+    Fuel
+    CardHolder
+    0..1 Invoice
+}
+
+@enduml

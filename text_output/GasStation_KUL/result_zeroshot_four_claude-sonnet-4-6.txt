@@ -1,0 +1,38 @@
+@startuml
+
+class OilCompany { String Name }
+class GasStation { String Location }
+class Pump { int Number, float CurrentGasolineLevel, float ReorderingLevel, float CriticalLevel, float QuantityToOrder, boolean Blocked }
+class Reservoir { float Capacity, float CurrentLevel }
+class GasolineType { String Name }
+class Customer { String Name, String Status, float MonthlyTurnover }
+class RefuelCard { String CardNumber, boolean Blocked }
+class RefuelTurn { Date DateTime, float Quantity, float Amount }
+class Payment { float Amount, Date Date }
+class CashPayment { float AmountPaid }
+class CreditCardPayment { String CardNumber }
+class Counter { String Location }
+class Invoice { Date Month, float TotalAmount, float Discount, String Status }
+class DailyReport { Date ReportDate }
+
+OilCompany "1..1" -- "1..*" GasStation
+GasStation "1..1" -- "1..*" Pump
+Pump "1..1" -- "1..1" Reservoir
+Reservoir "1..1" -- "1..1" GasolineType
+Customer "1..1" -- "0..*" RefuelCard
+Customer "1..1" -- "0..*" RefuelTurn
+Customer "1..1" -- "0..*" Invoice
+Customer "1..1" -- "0..*" Payment
+RefuelCard "1..1" -- "0..*" RefuelTurn
+RefuelCard "1..1" -- "0..*" Invoice
+RefuelTurn "1..*" -- "1..1" Invoice
+RefuelTurn "0..*" -- "1..1" Pump
+Invoice "0..*" -- "0..*" Payment
+Payment <|-- CashPayment
+Payment <|-- CreditCardPayment
+CashPayment "0..*" -- "1..1" Counter
+CreditCardPayment "0..*" -- "1..1" Counter
+GasStation "1..1" -- "0..*" DailyReport
+DailyReport "1..1" -- "1..*" Pump
+
+@enduml

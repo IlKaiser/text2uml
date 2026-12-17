@@ -1,0 +1,43 @@
+@startuml
+class H2S{}
+class DistributionCenter{}
+class Resident{ String Name, String StreetAddress, String PhoneNumber, String EmailAddress }
+class ScheduledPickup{ String Description, String WeekdayRequested, TimeTime }
+class Item{ String Description, String Dimensions, Double Weight }
+class NonPerishableFood {
+}
+class SecondHandArticle{
+}
+class RFIDDevice{}
+class Category{ Int StandardListID }
+class PickupVehicle{ String StorageSpace }
+class VolunteerDriver{ List<String> AvailableDays }
+class PickupRoute{ String Weekday }
+class H2SEmployee{}
+class FoodBank{}
+class Client{ String HomeAddress, List<Category> NeededCategories }
+class Delivery{}
+
+Item <|-- SecondHandArticle
+Item <|-- NonPerishableFood
+
+H2S "1" -- "1" DistributionCenter
+H2S "1" -- "0..*" PickupVehicle
+DistributionCenter "1" -- "0..*" H2SEmployee
+Resident "1" -- "0..*" ScheduledPickup
+Resident "1" -- "1..*" Item
+PickupRoute "1" -- "0..*" Resident
+ScheduledPickup "1" -- "1..*" Item
+
+SecondHandArticle "1" -- "1" RFIDDevice
+Category "1" -- "0..*" SecondHandArticle
+Client "1" -- "0..*" Category
+
+H2SEmployee "1" -- "0..*" Client
+Delivery "1" -- "1" SecondHandArticle
+VolunteerDriver "1" -- "0..*" Delivery
+PickupRoute "1" -- "0..*" VolunteerDriver
+
+DistributionCenter "1" -- "0..*" Client
+NonPerishableFood "0..*" -- "0..*" FoodBank
+@enduml

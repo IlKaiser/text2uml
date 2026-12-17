@@ -1,0 +1,48 @@
+## Classes
+- HBMS
+- Traveller: name, reliability rating
+- billing information: company name, address
+- travel preferences: breakfast included, free wifi, 24/7 front desk
+- Search: city, date of arrival, date of departure, number of rooms, minimum hotel rating(stars), budget(max cost/night), travel preferences
+- roomtype: single/double/twin
+- Offer
+- Booking: booking identifier, cancellation deadline
+- PreliminaryBooking
+- SpecialOffer: price, city area, hotel rating, key preferences, 24h-deadline, five best
+- Payment: pre-paid, paid at hotel
+- CreditCardInformation
+- Confirmation
+- Hotel: address, city
+- HotelChain
+- Room: period, fully booked
+
+## Relationships
+- Traveller registers HBMS
+- Traveller has billing information
+- Traveller has travel preferences
+- Traveller performs Search
+- Search filters roomtype
+- Room has roomtype
+- Search lists Offer in HBMS for travel period
+- Hotel offers Offer/special accommodation deals to Traveller
+- Traveller creates PreliminaryBooking
+- Traveller completes Booking
+- HBMS forwards PreliminaryBooking key parameters to competitor Hotel
+- competitor Hotel competes SpecialOffer for Traveller within 24h
+- HBMS sends five best SpecialOffer to Traveller
+- PreliminaryBooking switches to SpecialOffer or proceeds
+- Booking finalized with CreditCardInformation
+- Booking has Payment(pre-paid/paid at hotel)
+- Booking has Confirmation
+- Booking includes PreliminaryBooking
+- Traveller cancels Booking before cancellation deadline: none; after: 1-night charged
+- HBMS stores past Booking of Traveller for reliability rating
+- Hotel located city at address
+- Hotel run by HotelChain
+- Hotel announces Room period to HBMS
+- Hotel informs HBMS Room fully booked
+- HBMS sends PreliminaryBooking + travel preferences + reliability rating to competitor Hotel
+- Hotel confirms Booking within 24h
+- Hotel sends Confirmation to Traveller
+- HBMS cancels unconfirmed Booking, reimburses pre-paid Traveller
+- Hotel cancels Booking, financial compensation to Traveller

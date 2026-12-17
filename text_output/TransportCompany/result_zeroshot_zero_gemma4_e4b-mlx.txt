@@ -1,0 +1,50 @@
+@startuml
+class Employee{ String name, String socialSecurityNumber }
+class Driver{ String name, String socialSecurityNumber }
+class Planner{ String name, String socialSecurityNumber, String username, String password }
+class AdministrativeStaff{ String name, String socialSecurityNumber, String username, String password, String fieldOfActivity }
+class Customer{ String name, String billingAddress }
+class Vehicle{ String licensePlateNumber, Integer mileage }
+class RefrigeratedTruck{ }
+class SmallVan{ }
+class LoadingPlatform{ }
+class BoxTruck{ }
+class RepairShop{ String name, String address }
+class Repair{ Float duration, Float cost }
+class Order{ String comment, DateTime startTime, DateTime finishTime, String pickupAddress, String deliveryAddress }
+class PartnerCompany{ String name, String address }
+
+Employee <|-- Driver
+Employee <|-- Planner
+Employee <|-- AdministrativeStaff
+Vehicle <|-- RefrigeratedTruck
+Vehicle <|-- SmallVan
+Vehicle <|-- LoadingPlatform
+Vehicle <|-- BoxTruck
+
+' Vehicle and Repair (1 -> 0..*)
+Vehicle "1" -- "0..*" Repair
+
+' Repair recording an Employee (who took it to the shop)
+Employee "1" -- "0..*" Repair
+
+' RepairShop and Repair (1 -> 0..*)
+RepairShop "1" -- "0..*" Repair
+
+' Driver and Order (1 -> 0..*, assigned)
+Driver "1" -- "0..*" Order
+
+' Planner and Order (1 -> 0..*)
+Planner "1" -- "0..*" Order
+
+' Vehicle and Order (1 -> 0..*)
+Vehicle "1" -- "0..*" Order
+
+' Customer and Order (1, client -> 0..*)
+Customer "1" -- "0..*" Order
+
+' Order placement: AdministrativeStaff (1) or PartnerCompany (1)
+AdministrativeStaff "1" -- "1" Order
+PartnerCompany "1" -- "1" Order
+
+@enduml

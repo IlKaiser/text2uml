@@ -1,0 +1,23 @@
+```plantuml
+@startuml
+
+class Organizer{ String firstName, String lastName, String emailAddress, String postalAddress, String phoneNumber, String password }
+class Attendee{ String firstName, String lastName, String emailAddress, String password, AttendanceStatus attendanceStatus }
+class Event{ String occasion, DateTime startDate, DateTime endDate, InvitationStatus invitationStatus }
+class EventKind{ String name }
+class Location{ String name, String address }
+class Checklist{ String description }
+class Task{ String status, String designation }
+
+Organizer "1" -- "0..*" Event : manages >
+Event "0..*" -- "1" EventKind
+Event "0..*" -- "1" Location
+Event "1" -- "1" Checklist
+Checklist "1" -- "0..*" Task
+Task "0..*" -- "0..*" Attendee
+
+Organizer "1" -- "0..*" Attendee : invites >
+Event "0..*" -- "0..*" Attendee : participates in >
+
+@enduml
+```

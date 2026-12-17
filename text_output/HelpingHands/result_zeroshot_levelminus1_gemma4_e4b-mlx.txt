@@ -1,0 +1,48 @@
+@startuml
+' 1. Extract Classes & Attributes
+class H2S{ String location, String cities, PickupAndDeliveryService, website }
+abstract class FoodItem_Article{ String description, String dimensions, String weightrestriction }
+class SecondHandArticle{ String coderfid_RFID, String quality, String correctedDescription, Category category }
+class Category{ String code, String name, String neededcategories }
+class Client{ String homeaddress, String neededcategories }
+class Resident{ String name, String streetaddress, String phonenumber, String emailaddress, String description, userrole }
+class Pickup{ String description, Date requestedpickeddate, String weekday, String time_8h00_14h00 }
+class PickupVehicle{ String storage_space, String fleet }
+class PickupRoute{ String perweekday, String pervehicle }
+class VolunteerDriver{ String availabledays }
+class H2SEmployee{}
+class DistributionCenter{}
+class FoodBank{}
+
+' 2. & 3. Extract Relations and Inheritance (and assign cardinality)
+
+' Inheritance: SecondHandArticle is a type of FoodItem_Article
+FoodItem_Article <|-- SecondHandArticle
+
+' R1: Resident schedules Pickup
+Resident "1" -- "0..*" Pickup : schedules
+
+' R2: Pickup contains Article
+Pickup "1" -- "1..*" FoodItem_Article : contains
+
+' R3: H2S owns Vehicle
+H2S "1" -- "0..*" PickupVehicle : owns
+
+' R4/R5/R10: Driver, Route, Pickup interaction (Driver performs Pickups and drives Routes)
+VolunteerDriver "1..*" -- "1..*" PickupRoute : manages
+VolunteerDriver "1" -- "0..*" Pickup : performs
+
+' R6: Driver drops Article at DC
+SecondHandArticle "1" -- "1" DistributionCenter : dropped_at
+
+' R7: FoodItem -> FoodBank (non-perishable foods)
+FoodItem_Article "0..*" -- "0..*" FoodBank : delivered_to
+
+' R8: Employee examines Article/Category
+H2SEmployee "1" -- "0..*" SecondHandArticle : handles
+SecondHandArticle "0..*" -- "1..*" Category : assigned_category
+
+' R9: Client <-> Employee interaction (Client needs categories, Employee arranges delivery)
+Client "1" -- "0..*" H2SEmployee : interacts_with
+
+@enduml

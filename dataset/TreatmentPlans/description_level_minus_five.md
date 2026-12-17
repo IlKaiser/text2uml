@@ -1,0 +1,31 @@
+## Classes
+- Hospital
+- Doctor
+- Patient
+- Examination
+- ExaminationType ("cardiologic test","echography","radiology","scanner",NMR)
+- Diagnosis
+- Problem
+- TreatmentPlan
+- ActualTreatment (advised examinations + freely chosen medical actions)
+- MedicalAction
+- Permission
+
+## Relationships
+- Doctor prescribes Examination — 1:many
+- Doctor affiliated Hospital — many:1
+- Patient visits Hospital — many:1
+- Examination for Patient — many:1
+- Examination of ExaminationType — many:1
+- Hospital applies Permission for ExaminationType — 1:many
+- TreatmentPlan per Problem — 1:1
+- TreatmentPlan lists ExaminationType — 1:many
+- Doctor poses Diagnosis — 1:many
+- Diagnosis of Problem — many:1
+- ActualTreatment based on TreatmentPlan — many:1
+- Doctor defines ActualTreatment — 1:many
+- ActualTreatment for Patient — 1:1
+- ActualTreatment consists of Examination — 1:many
+- ActualTreatment consists of MedicalAction — 1:many
+- Doctor sends Patient to Hospital lacking Permission — 1:many
+- Examination performed at Hospital — many:1

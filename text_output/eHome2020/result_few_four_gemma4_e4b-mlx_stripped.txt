@@ -1,0 +1,43 @@
+@startuml
+abstract class Sensor {
+    String vendorId
+    String description
+    String unit
+}
+class TemperatureSensor extends Sensor {
+    Double min
+    Double max
+}
+class PowerSensor extends Sensor {
+    CounterReading totalPowerConsumption
+}
+
+class Apartment {
+    String address
+}
+class Room {
+    String description
+}
+class Inhabitant {
+    String username
+    String password
+}
+class Value {
+    Date timestamp
+    Double value
+}
+class SensorController {
+    // Stores information about the apartment and inhabitants
+}
+class E_Monitor {
+    // External system that checks thresholds
+}
+
+Apartment "1" -- "2..*" Room
+Inhabitant "0..*" -- "1" Apartment
+SensorController "1" -- "0..*" Sensor
+Room "1" -- "0..*" Sensor
+Sensor "1" -- "0..*" Value
+E_Monitor "1" -- "0..*" Sensor
+
+@enduml

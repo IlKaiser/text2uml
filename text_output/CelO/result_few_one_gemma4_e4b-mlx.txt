@@ -1,0 +1,35 @@
+@startuml
+class Person {
+    String FirstName
+    String LastName
+    String EmailAddress
+    String Password
+}
+class Organizer extends Person
+class Attendee extends Person
+class Location {
+    String Name
+    String Address
+}
+class Event {
+    Date StartDate
+    Time StartTime
+    Date EndDate
+    Time EndTime
+    String Occasion
+}
+class TaskDefinition {
+    String Description
+}
+class EventTaskInstance {
+    Enum State
+}
+
+Event "1" -- "1" Location
+Organizer "0..*" -- "0..*" Event
+Attendee "0..*" -- "0..*" Event
+TaskDefinition "1" -- "0..*" EventTaskInstance
+Event "1" -- "0..*" EventTaskInstance
+Attendee "0..*" -- "0..*" EventTaskInstance
+
+@enduml

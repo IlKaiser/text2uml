@@ -1,0 +1,25 @@
+@startuml
+
+class HospitalHouseMD{ String }
+class Doctor{ String }
+class HeadDoctor{ String }
+class Nurse{ String }
+class Patient{ String, String}
+class Diagnosis{ String}
+class Illness{ String, String}
+class Treatment{ String, String, String, String}
+class Consent{ String}
+
+Patient "1..*" -- "1" Doctor : assigned
+Doctor "1..*" -- "0..*" Patient : makes Diagnosis for
+HeadDoctor "1..*" -- "0..*" Diagnosis : approves
+Illness "1" -- "0..*" Treatment : has
+Diagnosis "1" -- "0..*" Illness : applied
+
+Patient "1" -- "0..*" Nurse : checked by
+Treatment "0..*" -- "0..*" Patient : applies to (implied via illness/patient state)
+
+Consent "0..*" -- "1..*" Treatment : needs for upgrade
+Consent "0..*" -- "1..*" Patient : relates to
+
+@enduml

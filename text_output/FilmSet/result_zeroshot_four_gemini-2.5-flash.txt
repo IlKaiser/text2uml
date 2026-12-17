@@ -1,0 +1,77 @@
+@startuml
+
+class Employee{
+  String Name
+  String SocialSecurityNumber
+  String OscarStatus
+}
+
+class CreativeEmployee{
+}
+
+class Director{
+}
+
+class Actor{
+  String CompletedEducation
+}
+
+class Assistant{
+  String Name
+}
+
+class Technician{
+  String FieldOfActivity
+}
+
+class FilmSet{
+  String Location
+}
+
+class Film{
+  String Title
+  Int YearOfRelease
+}
+
+class Genre{
+  String Name
+}
+
+class Screenwriter{
+  String Name
+}
+
+class Screenplay{
+  String Title
+  String Version
+  Date Date
+  Int NumberOfScenes
+  String Plot
+}
+
+class Novel{
+  String Title
+  String Author
+}
+
+class Concept{
+}
+
+Employee <|-- CreativeEmployee
+CreativeEmployee <|-- Director
+CreativeEmployee <|-- Actor
+Employee <|-- Technician
+
+Employee "0..*" -- "0..*" FilmSet
+Director "0..1" -- "1..1" Assistant
+FilmSet "0..*" -- "0..*" Film
+Film "1..1" -- "0..*" Genre
+Screenwriter "0..1" -- "0..1" Film
+Screenwriter "0..*" -- "1..1" Screenplay
+Screenplay "0..*" -- "0..1" Novel
+Screenplay "0..*" -- "0..1" Concept
+Film "1..1" -- "1..1" Screenplay
+Actor "0..*" -- "0..*" Film
+Film "1..1" -- "0..*" Director
+
+@enduml

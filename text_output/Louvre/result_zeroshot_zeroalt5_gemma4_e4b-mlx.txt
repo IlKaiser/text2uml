@@ -1,0 +1,38 @@
+@startuml
+class ManagementSystem{ String logType }
+class Museum{}
+class Location{}
+class Room{ advancementStage }
+class Exhibition{ actualOpeningDate, planningPhaseStart, advancementStage }
+class Employee{ roleType }
+class DesiredExhibitionItem{ availabilityMode }
+class Piece{ possessionStatus }
+class Collector{}
+class PieceRequest{ requestID }
+class CoachingRelationship{ relationshipPurpose }
+
+ManagementSystem "1" -- "0..*" Exhibition
+ManagementSystem "1" -- "0..*" PieceRequest
+ManagementSystem "1" -- "0..*" CoachingRelationship
+
+Museum "1" -- "0..*" Room
+Museum "1" -- "0..*" Location
+Museum "1" -- "0..*" Exhibition
+
+Location "1" -- "0..*" Exhibition
+Room "1" -- "0..*" Exhibition
+
+Exhibition "1" -- "1" Employee
+Exhibition "1" -- "1..*" DesiredExhibitionItem
+
+DesiredExhibitionItem "1" -- "1..*" PieceRequest
+
+PieceRequest "1" -- "1" Piece
+PieceRequest "1" -- "1" Collector
+
+Collector "1" -- "0..*" Piece
+
+CoachingRelationship "1" -- "1" Employee
+CoachingRelationship "1" -- "1" Employee
+
+@enduml

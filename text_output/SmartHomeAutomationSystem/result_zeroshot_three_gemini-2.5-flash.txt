@@ -1,0 +1,55 @@
+@startuml
+
+class SHAS{}
+class User{}
+class SmartHome{ String physicalAddress }
+class Room{ String name }
+abstract class Device{ String deviceIdentifier }
+class Sensor{ String type }
+class Actuator{ String type }
+class SensorReading{ Object measuredValue, Date timestamp }
+class ControlCommand{ String name, Date timestamp, String status }
+class ActivityLog{}
+class AutomationRule{ boolean isActive }
+class Precondition{ String expressionText }
+class Action{}
+class RelationalTerm{ String expressionPart }
+class RuleTriggerLog{ Date timestamp }
+
+Device <|-- Sensor
+Device <|-- Actuator
+
+SHAS "1" -- "0..*" User
+SHAS "1" -- "0..*" SmartHome
+SHAS "1" -- "0..*" RuleTriggerLog
+
+User "1" -- "0..*" AutomationRule
+
+SmartHome "1" -- "1..*" Room
+SmartHome "1" -- "1" ActivityLog
+
+Room "1" -- "0..*" Device
+
+Sensor "1" -- "0..*" SensorReading
+Actuator "1" -- "0..*" ControlCommand
+
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+
+AutomationRule "1" -- "1" Precondition
+AutomationRule "1" -- "1" Action
+AutomationRule "0..*" -- "0..*" AutomationRule
+
+Precondition "1" -- "1..*" RelationalTerm
+
+Action "1" -- "1..*" ControlCommand
+
+RelationalTerm "0..*" -- "0..*" Room
+RelationalTerm "0..*" -- "0..*" Sensor
+RelationalTerm "0..*" -- "0..*" Actuator
+RelationalTerm "0..*" -- "0..*" SensorReading
+RelationalTerm "0..*" -- "0..*" ControlCommand
+
+RuleTriggerLog "0..*" -- "1" AutomationRule
+
+@enduml

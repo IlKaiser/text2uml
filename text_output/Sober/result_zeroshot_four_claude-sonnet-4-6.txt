@@ -1,0 +1,30 @@
+@startuml
+
+class SoberApp {}
+class ImageRecognitionSystem { String DeepLearningModel }
+class Car { String LicensePlate }
+class SelfDrivingCar { String Model }
+class CustomerOwnedCar { String Model }
+class Fleet {}
+class CarOwner { String Name, String ContactNumber }
+class Customer { String Name, String ContactNumber, Int RideSharingUseCount }
+class RideHailService { Time PickUpTime, Time DropOffTime, String PickUpLocation, String DropOffLocation, Duration RideDuration, Float Distance, Int PassengerCount, Float Fee, String RequestType, String LeadCustomerNumber, String LeadCustomerName, Int MaxPassengers }
+class RideSharingService { Time PickUpTime, Time DropOffTime, String PickUpLocation, String DropOffLocation, Duration RideDuration, Float Distance, Int CustomerCount, String CustomerNames, Float NegotiatedFee, Int MaxPassengers }
+class Accident { Date AccidentDate, String AccidentLocation, Float DamageAmount }
+class Tree {}
+
+SelfDrivingCar --|> Car
+CustomerOwnedCar --|> Car
+
+Fleet "1..1" -- "1..*" SelfDrivingCar
+CarOwner "1..1" -- "1..*" CustomerOwnedCar
+Customer "1..1" -- "0..*" RideHailService
+Customer "1..*" -- "0..*" RideSharingService
+Customer "1..1" -- "0..*" Tree
+Car "1..1" -- "0..*" RideHailService
+Car "1..1" -- "0..*" RideSharingService
+Car "1..1" -- "0..*" Accident
+SoberApp "1..1" -- "0..*" RideHailService
+ImageRecognitionSystem "1..1" -- "0..*" RideHailService
+
+@enduml

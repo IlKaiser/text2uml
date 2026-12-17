@@ -1,0 +1,21 @@
+@startuml
+class Company{ String name, String systemType }
+class Customer{ String address, String vatNumber }
+class Product{ Integer currentStock, String track }
+class Order{ Boolean paidStatus, Boolean shippedStatus, String paymentTerms }
+class OrderLine{ Integer quantity, String status }
+class Invoice{}
+class DeliveryAddress{}
+class Warehouse{}
+class Shipment{ String status, String track }
+class Service{}
+
+Customer "1" -- "0..*" Order : places
+Order "1" -- "1..*" OrderLine : consists_of
+Product "1" -- "0..*" OrderLine : records
+Customer "1" -- "1..*" DeliveryAddress : has
+Customer "1" -- "0..*" Warehouse : uses
+Order "1" -- "0..1" Invoice : generates
+Shipment "1" -- "1..*" OrderLine : groups
+
+@enduml

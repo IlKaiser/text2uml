@@ -1,0 +1,84 @@
+@startuml
+
+class H2S {
+    String Name
+    String URL
+}
+class Location {
+    String Name
+    String Address
+}
+class Resident {
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String EmailAddress
+    String ItemDescription
+}
+class Item {
+    String Description
+    String Dimensions
+    Double Weight
+}
+class SecondHandArticle {}
+class NonPerishableFood {}
+class ScheduledPickup {
+    String WeekdayRequested
+    Time PickupTime
+}
+class PickupRoute {
+    Date Day
+}
+class PickupVehicle {
+    Double StorageSpace
+}
+class VolunteerDriver {
+    String AvailableDays
+}
+class H2SEmployee {
+    String Name
+}
+class DistributionCenter {
+    String Name
+    String Address
+}
+class FoodBank {
+    String Name
+    String Address
+}
+class Client {
+    String HomeAddress
+}
+class Category {
+    String Name
+}
+class RFIDDevice {
+    String TagID
+}
+class Delivery {
+    Date DeliveryDate
+}
+
+Item <|-- SecondHandArticle
+Item <|-- NonPerishableFood
+
+H2S "1" -- "0..*" Location
+H2S "1" -- "0..*" PickupVehicle
+Resident "1" -- "0..*" ScheduledPickup
+ScheduledPickup "1" -- "0..*" Item
+ScheduledPickup "0..*" -- "1" PickupRoute
+PickupRoute "0..*" -- "1" PickupVehicle
+PickupRoute "0..*" -- "1" VolunteerDriver
+VolunteerDriver "0..*" -- "0..*" DistributionCenter
+VolunteerDriver "0..*" -- "0..*" FoodBank
+VolunteerDriver "1" -- "0..*" Delivery
+H2SEmployee "0..*" -- "0..*" SecondHandArticle
+SecondHandArticle "1" -- "0..1" RFIDDevice
+SecondHandArticle "0..*" -- "1" Category
+DistributionCenter "1" -- "0..*" Client
+Client "0..*" -- "0..*" Category
+H2SEmployee "1" -- "0..*" Delivery
+Delivery "1" -- "0..*" SecondHandArticle
+Delivery "0..*" -- "1" Client
+
+@enduml

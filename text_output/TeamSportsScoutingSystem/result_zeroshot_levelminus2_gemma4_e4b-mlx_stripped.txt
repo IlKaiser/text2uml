@@ -1,0 +1,38 @@
+@startuml
+' 1. Extract Classes and Attributes
+class TeamSportsScoutingSystem
+class Club{ }
+abstract class Employee{ }
+class HeadCoach { inherit Employee }
+class Director { inherit Employee }
+class Scout { inherit Employee }
+class HeadScout { inherit Employee }
+class Player{ }
+class PlayerProfile{ designated, future_signings }
+class TargetPosition{ }
+class PlayerAttribute{ name, value }
+class LongList{ }
+class ShortList{ }
+class ScoutingAssignment{ }
+class ScoutingReport{ pros, cons, recommendation }
+class Offer{ official}
+
+' 2. Extract Relations and Assign Cardinality
+Club "1" -- "1..*" Employee : employs
+HeadCoach "1" -- "0..*" PlayerProfile : identifies
+PlayerProfile "1" -- "1..*" PlayerAttribute : has
+Scout "0..*" -- "0..*" LongList : notes
+Player "0..*" -- "0..*" LongList : is_on
+HeadScout "1" -- "0..*" LongList : evaluates
+HeadScout "1" -- "0..*" ScoutingAssignment : sets_up
+ScoutingAssignment "1" -- "1..*" Player : investigates
+ScoutingAssignment "1" -- "0..*" Employee : by
+Player "1" -- "0..*" ScoutingReport : is_reported_in
+ScoutingAssignment "1" -- "1..*" ScoutingReport : generates
+HeadCoach "0..*" -- "0..*" ShortList : moves_to
+Player "1" -- "0..*" ShortList : is_shortlisted
+Player "1" -- "1..*" ScoutingAssignment : undergoes
+HeadScout "1" -- "0..*" Offer : recommends
+Director "1" -- "0..*" Offer : makes
+
+@enduml

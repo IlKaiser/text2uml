@@ -1,0 +1,25 @@
+@startuml
+class University{ int counter }
+class Faculty{ String name }
+class Institute{ String name, String address }
+class Employee{ String ssno, String name, String email }
+class RA{ String fieldofstudy }
+class AdministrativeEmployee{ }
+class Lecturer{ }
+class Project{ String name, Date start, Date end }
+class Course{ String ID, String name, int weeklyDurationHours }
+
+' Inheritance relationships
+Employee <|-- RA
+Employee <|-- AdministrativeEmployee
+Employee <|-- Lecturer
+
+' Association relationships (Bi-directional)
+University "1" -- "0..*" Faculty
+Faculty "1" -- "1..*" Institute
+Faculty "0..1" -- "1" Employee
+RA "1..*" -- "1..*" Institute
+RA "0..*" -- "0..*" Project
+RA "0..*" -- "1..*" Course
+
+@enduml

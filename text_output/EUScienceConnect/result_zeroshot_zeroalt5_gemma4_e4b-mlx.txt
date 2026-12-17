@@ -1,0 +1,57 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class EuropeanUnion{}
+class ScienceConnect{}
+class ResearchDatabase{}
+class Person{ String personID, String phoneNumber, String researchTopicKeywords }
+class ResearchInstitution{ String institutionCode }
+class ScientificArticle{ String DOI, String title }
+class Authorship{}
+class PeerReviewedPaper{ Integer citationCount }
+class TechnicalReport{}
+class Publisher{ String name, String scientificPublisher }
+class Journal{ Double impactFactor, String subscriptionTarget }
+
+' Inheritance (Generalization/Specialization)
+ScientificArticle <|-- PeerReviewedPaper
+ScientificArticle <|-- TechnicalReport
+
+' Relationships
+
+' R1 & R2: EU and SC to ResearchDatabase (1..1)
+EuropeanUnion "1" -- "1" ResearchDatabase
+ScienceConnect "1" -- "1" ResearchDatabase
+
+' R3-R7: Database relationships
+ResearchDatabase "1" -- "0..*" Person
+ResearchDatabase "1" -- "0..*" ResearchInstitution
+ResearchDatabase "1" -- "0..*" ScientificArticle
+ResearchDatabase "1" -- "0..*" Publisher
+ResearchDatabase "1" -- "0..*" Journal
+
+' R8: Institution and Person (Workplace)
+ResearchInstitution "1" -- "0..*" Person
+
+' R9 & R10: Authorship links
+Person "1" -- "0..*" Authorship
+ScientificArticle "1" -- "1..*" Authorship
+
+' R11 & R12: Subtype constraints (Specialization)
+ScientificArticle "0..1" -- "1" PeerReviewedPaper
+ScientificArticle "0..1" -- "1" TechnicalReport
+
+' R13: Person and PeerReviewedPaper (Reviewer role)
+Person "0..*" -- "0..*" PeerReviewedPaper
+
+' R14: Institution and TechnicalReport (Publication)
+ResearchInstitution "1" -- "0..*" TechnicalReport
+
+' R15 & R16: Publisher, Journal, ResearchInstitution relationships
+Publisher "1" -- "0..*" Journal
+ResearchInstitution "0..*" -- "0..*" Journal
+
+' R17: Journal and PeerReviewedPaper (Publication)
+Journal "0..*" -- "0..*" PeerReviewedPaper
+
+@enduml

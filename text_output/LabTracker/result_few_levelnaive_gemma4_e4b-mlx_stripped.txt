@@ -1,0 +1,46 @@
+@startuml
+abstract class Person {
+    String address
+    String phoneNumber
+}
+class Doctor {
+    String numericPractitionerNumber
+    String fullName
+}
+class Patient {
+    String healthNumber
+    String firstName
+    String lastName
+    Date dateOfBirth
+}
+class TestGroup {}
+class Test {
+    Int duration
+}
+class Requisition {
+    Date validityStartDate
+}
+class Lab {
+    String name
+    String registrationNumber
+}
+class Appointment {
+    Int confirmationNumber
+    Date date
+    Time startTime
+    Time endTime
+}
+class Result {}
+
+Person <|-- Doctor
+Person <|-- Patient
+
+Doctor "1" -- "0..*" Requisition
+Patient "1" -- "0..*" Requisition
+TestGroup "1" -- "0..*" Test
+Requisition "1" -- "1..*" Test
+Lab "1" -- "0..*" Appointment
+Requisition "1" -- "0..*" Appointment
+Test "1" -- "0..*" Result
+
+@enduml

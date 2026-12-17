@@ -1,0 +1,54 @@
+@startuml
+class Person {
+  String firstname
+  String lastname
+}
+class Employee {
+  // Roles are defined by specialization
+}
+class HeadCoach {
+}
+class Director {
+}
+class Scout {
+}
+class HeadScout {
+}
+class Club {}
+class PlayerProfile {
+  String targetPosition
+  PlayerAttribute name
+  PlayerAttribute value
+}
+class PlayerAttribute {
+  String name
+  String value
+}
+class Player {}
+class ScoutingAssignment {
+  String status
+}
+class ScoutReport {
+  String pros
+  String cons
+  String recommendation
+}
+class Offer {}
+
+Person <|-- Employee
+Employee <|-- HeadCoach
+Employee <|-- Director
+Employee <|-- Scout
+Employee <|-- HeadScout
+
+Club "1" -- "0..*" Employee
+Player "1" -- "1" PlayerProfile
+PlayerProfile "1" -- "0..*" PlayerAttribute
+HeadCoach "1" -- "0..*" PlayerProfile
+Scout "1" -- "0..*" ScoutReport
+ScoutingAssignment "1" -- "0..*" ScoutReport
+Director "1" -- "0..*" Offer
+Player "1" -- "0..*" Offer
+Player "0..*" -- "0..*" ScoutingAssignment
+
+@enduml

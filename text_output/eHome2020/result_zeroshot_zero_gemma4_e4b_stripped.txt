@@ -1,0 +1,52 @@
+```plantuml
+@startuml
+class SensorController{
+}
+class Sensor{
+    + vendorId: String
+    + description: String
+    + unit: String
+    + threshold: Float
+}
+class TemperatureSensor{
+    + minValue: Float
+    + maxValue: Float
+}
+class PowerSensor{
+    + totalPowerConsumption: Float
+}
+class Apartment{
+    + address: String
+    + emailAddress: String
+}
+class Inhabitant{
+    + username: String
+    + password: String
+    + administrativeRights: Boolean
+}
+class Room{
+    + description: String
+}
+class Value{
+    + timestamp: Date
+    + value: Float
+    + lastValue: Float
+}
+class E_Monitor{
+}
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+' Relations
+Sensor "1" -- "1..*" SensorController : reports to
+Sensor "1" -- "0..*" Value : measures
+E_Monitor "1" -- "1..*" Sensor : checks thresholds
+
+Apartment "1" -- "1" SensorController : stores info for
+Apartment "1" -- "2..*" Room : contains
+Inhabitant "1..*" -- "1" Apartment : belongs to
+
+Room "1" -- "1..*" Sensor : has
+@enduml
+```

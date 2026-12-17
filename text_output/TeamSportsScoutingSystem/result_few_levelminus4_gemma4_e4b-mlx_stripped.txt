@@ -1,0 +1,35 @@
+@startuml
+class Club{}
+class Employee{}
+class HeadCoach{}
+class Director{}
+class Scout{}
+class HeadScout{}
+class Player{}
+class PlayerProfile{designated}
+class PlayerAttribute{name, value}
+class LongList{}
+class ShortList{}
+class ScoutingAssignment{}
+class ScoutingReport{pros, cons, recommendation}
+class Offer{official}
+
+HeadScout <|-- Scout
+
+Club "1" -- "0..*" Employee
+PlayerProfile "1" -- "0..*" PlayerAttribute
+Player "1" -- "0..*" ScoutingAssignment
+ScoutingAssignment "1" -- "0..*" ScoutingReport
+ScoutingReport "1" -- "1" Player
+Director "1..*" -- "0..*" Offer
+Offer "1" -- "1" Player
+
+HeadCoach "1..*" -- "0..*" PlayerProfile
+PlayerProfile "1" -- "0..*" LongList
+LongList "1" -- "0..*" Player
+ScoutingAssignment "1" -- "0..*" ShortList
+ShortList "1" -- "0..*" ScoutingAssignment
+
+HeadScout "1..*" -- "0..*" LongList
+HeadScout "1..*" -- "0..*" ShortList
+@enduml

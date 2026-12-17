@@ -1,0 +1,34 @@
+## Classes
+- oil company
+- gas station: country-spread
+- customer: state(normal/suspended), turnover, blockThreshold(good vs new)
+- credit card: personal
+- refuel card: blocked/active
+- refuel turn: month; paid cash/credit card
+- monthly invoice: amounts, sent, paid/unpaid, resent
+- discount: by turnover
+- payment
+- pump: available/blocked, current level, quantity to order, reordering level, critical level
+- nozzle: taken/put back
+- reservoir/tank: gasoline type, quantity
+- daily report: pump-to-refill, current level, quantity to order
+
+## Relationships
+- oil company possesses gas station
+- gas station has pump
+- gas station blocks pump ~1hr on refill above critical, releases when safe
+- gas station produces daily report
+- daily report reports pump refill needs
+- customer refuels at pump (one at a time)
+- customer asks/holds refuel card
+- customer pays with credit card
+- customer pays refuel turn (cash/credit immediate; via refuel card deferred)
+- customer receives monthly invoice
+- refuel card blocked when customer suspended
+- monthly invoice lists refuel turn (only its month)
+- monthly invoice gives discount
+- monthly invoice sent before payment received; payment settles it, else resent
+- pump contains reservoir/tank
+- pump dispenses refuel turn
+- reservoir/tank holds gasoline type; refilled below reordering level; pump auto-blocked below critical level
+- pump has nozzle (taken=start refuel, put back=stop→available)

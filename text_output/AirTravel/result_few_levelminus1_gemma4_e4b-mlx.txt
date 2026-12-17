@@ -1,0 +1,72 @@
+@startuml
+abstract class Employee {
+    String name
+    Date startdate
+}
+class Pilot extends Employee {
+    String license
+}
+class FlightAttendant extends Employee {
+    String purser/chief steward/stewardess
+}
+
+class aircraft {
+    String name
+    String type
+    Int constructionyear
+    Date nextinspection
+}
+class passengeraircraft extends aircraft {
+    Int seatcount
+}
+
+class flight {
+    Int flightnumber
+    Date date
+}
+class flightexecution {}
+class passenger {
+    String name
+    String passportnumber
+}
+class ticket {
+    Int ticketid
+    Double price
+    Boolean upgrade
+}
+class seatcategory {
+    String description/designation
+    String enterainment/entertainment
+    Int seatcount
+}
+class airline {
+    String name
+}
+class airport {
+    String name
+    String address
+    Int runwaycount
+}
+
+' Relationships
+airline "1" -- "0..*" aircraft
+aircraft "0..1" -- "1" airport : home_airport
+flight "1" -- "1" airport : departure_airport
+flight "1" -- "1" airport : destination_airport
+aircraft "1" -- "0..*" flight
+
+' Passenger/Ticket/Flight relationships (TICKET mediates M:N)
+passenger "1" -- "0..*" ticket
+ticket "1" -- "0..*" seatcategory
+ticket "0..*" -- "1" flight
+
+' PA and SC relationship
+passengeraircraft "1" -- "1..*" seatcategory
+
+' Employee relationships
+airline "1" -- "0..*" Employee
+flightattendant "1" -- "0..*" flight
+Pilot "1" -- "0..*" aircraft : flies_as_captain
+Pilot "0..2" -- "1" Pilot : co-pilot
+
+@enduml

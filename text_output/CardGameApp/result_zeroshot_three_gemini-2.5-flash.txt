@@ -1,0 +1,74 @@
+@startuml
+
+class Game {
+    String ID
+}
+
+class Player {
+    String ID
+}
+
+class Deck {
+    String ID
+}
+
+enum Suit {
+    Diamonds
+    Hearts
+    Spades
+    Clubs
+}
+
+class Card {
+    String ID
+    Suit Suit
+    String Rank
+}
+
+class ScoringTable {
+    String ID
+}
+
+class Round {
+    String ID
+    int PointValue
+}
+
+class JackRound {
+}
+
+class SoloRound {
+    SoloType TypeOfSolo
+}
+
+enum SoloType {
+    TrumpSolo
+    JackSolo
+    QueenSolo
+}
+
+class MandatorySoloRound {
+}
+
+class JackSoloRound {
+}
+
+Game "1" -- "4" Player
+Game "1" -- "1" Deck
+Game "1" -- "1" ScoringTable
+
+Deck "1" -- "0..48" Card
+
+ScoringTable "1" -- "0..*" Round
+
+Round "1" -- "1..*" Player
+
+SoloRound "1" -- "1" Player
+
+Round <|-- JackRound
+Round <|-- SoloRound
+SoloRound <|-- MandatorySoloRound
+JackRound <|-- JackSoloRound
+SoloRound <|-- JackSoloRound
+
+@enduml

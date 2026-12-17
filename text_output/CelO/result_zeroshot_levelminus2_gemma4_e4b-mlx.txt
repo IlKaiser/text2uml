@@ -1,0 +1,44 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class Person{ String firstName, String lastName, String email, String postalAddress, String phoneNumber, String password }
+
+' Inheritance (Organizer and Attendee inherit from Person)
+Person <|-- Organizer
+Person <|-- Attendee
+
+class Organizer{
+}
+class Attendee{ String account, String invitationStatus }
+
+class Event{ String startDateTime, String endDateTime, String occasion }
+class KindOfEvent{}
+class Location{ String name, String address }
+class Checklist{}
+class Task{ String status, String nextEvent, String example }
+
+' 3, 4 & 5. Extract Relations and Assign Cardinality
+' Event has 1..* Organizer
+Event "1" -- "1..*" Organizer
+
+' Organizer invites 0..* Attendee
+Organizer "1" -- "0..*" Attendee
+
+' Event of KindOfEvent (Assuming an event is classified by one type)
+Event "1" -- "1" KindOfEvent
+
+' Event at Location
+Event "1..*" -- "1..*" Location
+
+' Event has Checklist
+Event "1" -- "0..1" Checklist
+
+' Checklist contains 0..* Task
+Checklist "1" -- "0..*" Task
+
+' Organizer adds/completes Task (Organizer manages Task)
+Organizer "1" -- "0..*" Task
+
+' Attendee selects/brings Task
+Task "1" -- "0..*" Attendee
+
+@enduml

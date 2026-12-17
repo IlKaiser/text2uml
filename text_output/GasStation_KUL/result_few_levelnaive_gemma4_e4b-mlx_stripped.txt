@@ -1,0 +1,18 @@
+@startuml
+class GasStation { String Name, String Location }
+class Customer { String Name, Boolean IsSuspended }
+class RefuelCard { String CardNumber, Boolean IsBlocked }
+class RefuelTurn { Int TurnID, Double Amount, Date Timestamp }
+class Invoice { Int InvoiceID, Date DateIssued, Double DiscountRate, String PaymentStatus }
+class Pump { Int PumpID, String GasolineType, Double RefillThreshold, Boolean IsBlocked }
+class Reservoir { Double CurrentLevel, Double CriticalLevel }
+class DailyReport { Date ReportDate, List<Int> NeedsRefillingList }
+
+GasStation "1" -- "0..*" Pump
+Customer "1" -- "0..*" RefuelCard
+RefuelCard "1" -- "0..*" RefuelTurn
+RefuelCard "1" -- "0..*" Invoice
+Pump "1" -- "1" Reservoir
+DailyReport "1" -- "0..*" Pump
+
+@enduml

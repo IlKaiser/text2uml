@@ -1,0 +1,28 @@
+@startuml
+class HospitalHouseMD{ String hospital }
+class Patient{ String symptoms }
+class Doctor{}
+class HeadDoctor{ }
+class Nurse{}
+class Diagnosis{}
+class Illness{ String priorityScore }
+class Treatment{ Integer stage, String followUpRate }
+class Consent{ Boolean signed, String formType }
+
+HeadDoctor --|> Doctor
+
+HospitalHouseMD "1" -- "0..*" Patient
+Patient "0..*" -- "1..*" Doctor
+Doctor "1..*" -- "0..*" Diagnosis
+Patient "1" -- "0..*" Diagnosis
+Diagnosis "0..*" -- "1" Illness
+HeadDoctor "1" -- "0..*" Diagnosis
+HospitalHouseMD "1" -- "0..*" Illness
+Illness "1" -- "0..*" Treatment
+Treatment "0..*" -- "0..*" Diagnosis
+Patient "1" -- "0..1" Consent
+Nurse "0..*" -- "0..*" Patient
+Doctor "0..*" -- "0..*" Patient
+Illness "1" -- "1..*" Treatment
+
+@enduml

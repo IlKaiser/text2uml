@@ -1,0 +1,23 @@
+@startuml
+
+class Sober{ String Name }
+class Car{ String CarID, String OwnerName }
+class SelfDrivingCar{ String Technology }
+class TaxiService{ String ServiceType, double Fee, int MaxPassengerNumber }
+class RideHailing{ String RequestType, String PickUpTime, String DropOffTime, String PickUpLocation, String DropOffLocation, int RideDuration, double Distance, int PassengerCount }
+class RideSharing{ String UpfrontNegotiatedFee, String CustomerNames }
+class Customer{ String CustomerID, String CustomerName }
+class Request{ String RequestType, String EstimatedWaitTime, String Notification }
+class Accident{ String AccidentDate, String AccidentLocation, double DamageAmount }
+
+Sober "1..1" -- "0..*" Car
+Sober "1..1" -- "0..*" SelfDrivingCar
+Sober "1..1" -- "0..*" TaxiService
+TaxiService "1..1" -- "0..*" RideHailing
+TaxiService "1..1" -- "0..*" RideSharing
+RideHailing "1..*" -- "1..*" Customer
+RideSharing "1..*" -- "1..*" Customer
+Car "1..*" -- "0..*" Request
+Car "1..1" -- "0..*" Accident
+
+@enduml

@@ -1,0 +1,35 @@
+## Classes
+- Home
+- Department
+- Room
+- Bed
+- Category: price, name; RH, RNH, SF
+- Inhabitant/Person: name, birthdate, identification data, registrationdate, status
+- Stay: type, status, suspended/ended, intakedate, enddate, discount
+- Registration: questions, registrationdate
+- Assessment/re-assessment: abilities, needs (eating, dressing, personal care/shower)
+- WaitingList: position (by registrationdate)
+- Proposal: status accepted/refused (3 days), invalidated, requested type
+- Invoice: invoicedate, outstandingamount, remaining amount, amount paid, status paid, invoiceitem, invoiceline
+- Payment (event)
+- CreditNote: refund
+- Representative
+
+## Relationships
+- Home divided in Departments
+- Department consists of Rooms
+- Room has Beds
+- Bed belongs to Category; Category has price
+- Inhabitant assigned Bed for Stay
+- Inhabitant does many Stays concurrently; one suspended while other active (no proposal for switch)
+- Person goes through Registration → data registered
+- Assessment defines type of stay → Person on WaitingList
+- Free Bed of Category proposed to highest Person
+- Refused Proposal → next Person requesting type; stays on list
+- Accepted Proposal → re-assessment validates requested type → intakedate, Stay starts
+- Re-assessment changes type → Proposal invalidated, requested type updated, position kept
+- Stay invoiced monthly; type determines amount
+- Payment reduces outstandingamount; zero → paid; positive → adjust, re-send; overpay → outstandingamount=0, paid, CreditNote, immediate refund
+- Unpaid Invoice modifiable; Inhabitant/Representative complains → invoiceitem corrected
+- Stay ends (death/move) → invoicing continues until all paid
+- Concurrent SF + RNH both invoiced, discount on SF

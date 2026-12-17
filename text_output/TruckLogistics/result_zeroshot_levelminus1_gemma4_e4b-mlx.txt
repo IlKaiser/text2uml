@@ -1,0 +1,28 @@
+@startuml
+class Location{ String address }
+class Driver{ String firstName, String lastName }
+class Vehicle{ String vehicleNumber }
+class Truck{ double weight }
+class Car{ int seats }
+class Van{}
+class Order{ Date dateOfExecution}
+
+Truck <|-- Vehicle
+Car <|-- Vehicle
+Van <|-- Vehicle
+
+' R1: Location has Drivers, Vehicles (Assuming a driver/vehicle is associated with a location)
+Driver "1..*" -- "1..*" Location
+Vehicle "1..*" -- "1..*" Location
+
+' R3: Order carried out by Driver (>=1); Driver carries <=1 Order/assignment at a time
+Order "1..1" -- "0..1" Driver
+
+' R4: Order has origin Location, destination/to Location
+Order "1..1" -- "1..*" Location : Origin
+Order "1..1" -- "1..*" Location : Destination
+
+' R5: Vehicle driven by <=1 Driver
+Vehicle "0..1" -- "0..1" Driver
+
+@enduml

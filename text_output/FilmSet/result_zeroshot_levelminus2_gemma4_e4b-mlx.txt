@@ -1,0 +1,48 @@
+@startuml
+' 1. Extract Classes and Attributes
+class Employee{ String name, String socialSecurityNumber }
+class CreativeEmployee {
+}
+class Director{ String assistantName, Boolean hasOscar }
+class Actor{ String education, Boolean hasOscar }
+class Technician{ String fieldOfActivity }
+class FilmSet{ String location }
+class Film{ String title, Integer yearOfRelease }
+class Genre{ String type }
+class Screenwriter{ String name, String mostSuccessfulFilm }
+class Screenplay{ String title, String version, Date date, Integer numberOfScenes, String plot }
+class Novel{ String title, String author }
+class Concept{}
+
+' 2. Extract and Assign Relations (including inheritance)
+Employee <|-- CreativeEmployee
+CreativeEmployee <|-- Director
+CreativeEmployee <|-- Actor
+
+' Relationships based on specification:
+' R1: Employee works on FilmSet (Default M:N)
+Employee "0..*" -- "0..*" FilmSet
+
+' R2: FilmSet used for several Films; Film shot at several FilmSets
+FilmSet "1..*" -- "1..*" Film
+
+' R3: Film assigned one Genre
+Film "1..1" -- "0..*" Genre
+
+' R4: Screenwriter creates several Screenplays; Screenplay from exactly 1 Screenwriter
+Screenwriter "1..*" -- "1..1" Screenplay
+
+' R5: Screenplay based on Novel or Concept (Disjoint relationships)
+Screenplay "0..*" -- "0..1" Novel
+Screenplay "0..*" -- "0..1" Concept
+
+' R6: Film based on Screenplay; Screenplay written for exactly 1 Film
+Screenplay "1..*" -- "1..1" Film
+
+' R7: Actor prepares roles reading Screenplay (M:N)
+Actor "0..*" -- "0..*" Screenplay
+
+' R8: Director implements Screenplay (M:N)
+Director "0..*" -- "0..*" Screenplay
+
+@enduml

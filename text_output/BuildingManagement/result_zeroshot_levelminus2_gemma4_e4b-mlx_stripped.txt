@@ -1,0 +1,24 @@
+@startuml
+class WebPortal{ String versionNumber, String URL }
+class Building{ String ID, String name, String energyClass, String address, Integer yearOfConstruction }
+class Entry{ String name, String public/released }
+class TextualEntry{ String information }
+class NumberEntry{ String floatingPoint, String unit[freeText] }
+class Image{ String fileName, String profilePhoto }
+class User{ String userName, String email, String password, Boolean activated }
+class Administrator{ String idCardNumber }
+class Visitor
+class Comment
+class UseCase
+
+User <|-- Administrator
+Entry <|-- TextualEntry
+Entry <|-- NumberEntry
+
+WebPortal "1" -- "0..*" Building : provides catalog of
+Building "1" -- "0..*" Image : has
+Building "1" -- "0..*" Entry : contains
+User "1" -- "0..*" Entry : adds
+Comment "0..*" -- "1" Building : belongs to
+
+@enduml

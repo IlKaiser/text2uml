@@ -1,0 +1,35 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class Person{ String firstName, String lastName }
+class Teacher{ String emailAddress }
+class Student{}
+class Room{ String name }
+class Classroom{ Integer capacity }
+class OtherRoom{ Double sizeM2 }
+class School{ String name }
+class ClassGroup{ String name }
+
+' Inheritance (Generalization)
+Room <|-- Classroom
+Room <|-- OtherRoom
+
+' 3, 4 & 5. Extract and Assign Relations with Multiplicity
+' R3: Principal relationship (Teacher to School)
+School "1" -- "0..1" Teacher : isPrincipalOf
+
+' R2: Student attends School
+Student "1" -- "0..*" School
+
+' R1: Teacher teaches Schools
+Teacher "1..3" -- "0..*" School
+
+' R4: School consists of Rooms (assuming a room belongs to one school for simplicity, though 1..* is used)
+School "1" -- "1..*" Room
+
+' R6: ClassGroup and Student relationship
+ClassGroup "1" -- "10..31" Student
+
+' R7: ClassGroup and Classroom relationship (1-to-1)
+ClassGroup "1" -- "1" Classroom
+
+@enduml

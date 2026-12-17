@@ -1,0 +1,91 @@
+@startuml
+class Doctor {
+    practitionerNumber
+    signature
+    fullName
+    address
+    phoneNumber
+}
+class Patient {
+    healthNumber
+    firstName
+    lastName
+    dateOfBirth
+    address
+    phoneNumber
+}
+class Requisition {
+    validFromDate
+    repetition
+    interval
+}
+class Test {
+    group
+    duration
+    accessType
+}
+class Appointment {
+    confirmationNumber
+    date
+    startTime
+    endTime
+    changeCancellationFee
+}
+class Lab {
+    name
+    businessHours
+    refillThreshold
+    blocked
+}
+class RefuelTurn {
+    refuelTurnNumber
+}
+class CashTurn {}
+class Invoice {
+    Number
+    discount
+    status
+}
+class InvoiceLine {}
+class GasStation {
+    Name
+}
+class CardHolder {
+    Suspended
+}
+class CompensationPayment {
+    PaymentDate
+}
+class Estimator {
+    AreaOfExpertise
+}
+class Claim {
+    CompensationTotal
+    calculateCompensationSum
+}
+class ClaimCase {
+    Status
+    CompensationDecision
+}
+class Report {}
+class Customer
+
+Doctor "1" -- "0..*" Requisition
+Doctor "1" -- "0..*" Patient
+Requisition "1" -- "1" Patient
+Requisition "1" -- "1..*" Test
+LabNetwork "1" -- "0..*" Test
+Doctor "1" -- "0..*" Patient
+Patient "1" -- "0..*" Requisition
+Appointment "1" -- "1..*" Lab
+Lab "0..*" -- "1..*" Test
+Customer "1" -- "0..*" Requisition
+Patient "1" -- "0..*" Appointment
+Appointment "1" -- "1..*" GasStation
+RefuelTurn "1" -- "0..*" CashTurn
+Invoice "1" -- "0..*" InvoiceLine
+GasStation "1" -- "0..*" Pump
+CardHolder "1" -- "0..*" Invoice
+CompensationPayment "1" -- "0..*" ClaimCase
+Estimator "1" -- "0..*" ClaimCase
+@enduml

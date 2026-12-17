@@ -1,0 +1,27 @@
+@startuml
+
+class HomeTec{ String Name, String Location }
+class EHome2020{ }
+class SensorController{ String Username, String Password }
+class Inhabitant{ String Username, String Password }
+class Sensor{ String VendorId, String Description, String Unit }
+class TemperatureSensor{ float MinValue, float MaxValue }
+class PowerSensor{ float TotalPowerConsumption }
+class Room{ String Description }
+class Apartment{ String Address }
+class MeasuredValue{ float Value, Date Timestamp }
+class EMonitor{ }
+
+HomeTec "1..1" -- "1..*" EHome2020
+EHome2020 "1..1" -- "1..*" SensorController
+SensorController "1..*" -- "0..*" Inhabitant
+Inhabitant "0..*" -- "0..*" Sensor
+Sensor "1..1" -- "1..*" MeasuredValue
+MeasuredValue "1..1" -- "1..1" Sensor
+Apartment "1..1" -- "2..*" Room
+Room "1..1" -- "1..*" Sensor
+EHome2020 "1..1" -- "1..1" EMonitor
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+@enduml

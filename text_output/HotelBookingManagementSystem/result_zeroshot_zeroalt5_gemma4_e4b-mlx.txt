@@ -1,0 +1,64 @@
+@startuml
+class BusinessTraveller{ String name, String businessRole, Boolean creditCardProvisionAtFinalization, String reliabilityRatingBasis }
+class HBMS{ String registration, String search, String offerListing, String preliminaryBookingCompetition, String finalization, String storage, String cancellation, String reimbursement }
+class BillingInformation{ String companyName, String companyAddress }
+class TravelPreference{ Boolean breakfastIncluded, Boolean freeWifi, Boolean frontDesk247, String otherFilters }
+class AccommodationSearch{ String city, Date arrivalDate, Date departureDate, Integer neededRoomCount, String requestedRoomType, Integer minimumHotelRatingStars, Double tentativeBudgetMaxCostPerNight, String optionalPreferenceFilters }
+class AccommodationOffer{ String availableDeal, String searchResult, Boolean travelPeriodAvailability }
+class PreliminaryBooking{ String originalOption, Boolean competitionTrigger, String switchProceedDecisionPoint }
+class PreliminaryBookingInformation{ Double price, String cityArea, Integer hotelRating, String keyPreferences, String uniqueBookingIdentifier }
+class SpecialOffer{ String competitorHotelOffer, String next24HourResponse, String bestFiveCandidate }
+class FinalizedBooking{ Boolean prePaidOrPaidAtHotel, String confirmationState, String cancellationState }
+class CreditCardInformation{ String requiredFinalizationData }
+class PaymentMode{ Boolean immediatePaymentNoReimbursement, Boolean travellerPaysDuringStay }
+class CancellationDeadline{ Date optionalBookingDeadline, String beforeDeadlineEffects, String afterDeadlineEffects }
+class PastBookingInformation{ String storedTravellerBookingHistory }
+class ReliabilityRating{ Double ratingValue }
+class Hotel{ String participantRole, String competitorRole, String city, String address, Integer ratingStars, Boolean roomAvailabilityNotices, Boolean confirmationDuty, Boolean hotelCancellationDuty }
+class HotelChain{ String optionalOperatorDetails }
+class RoomType{ String typeName }
+class Period{ Date travelPeriodStart, Date travelPeriodEnd, Boolean isRoomAvailabilityPeriod }
+class RoomAvailability{ Integer availableStatus, Boolean fullyBookedStatus }
+class Confirmation{ String hotelConfirmationDetails, Date deadline }
+class FinancialCompensation{ Double requiredCompensationAmount }
+
+BusinessTraveller "0..*" -- "1..1" HBMS
+BusinessTraveller "1..1" -- "1..1" BillingInformation
+BusinessTraveller "1..1" -- "0..*" TravelPreference
+BusinessTraveller "1..1" -- "0..*" AccommodationSearch
+AccommodationSearch "1..1" -- "0..*" TravelPreference
+AccommodationSearch "1..1" -- "1..1" RoomType
+AccommodationSearch "1..1" -- "1..1" Period
+HBMS "1..1" -- "0..*" AccommodationSearch
+AccommodationSearch "1..1" -- "0..*" AccommodationOffer
+Hotel "1..1" -- "0..*" AccommodationOffer
+BusinessTraveller "1..1" -- "0..*" PreliminaryBooking
+BusinessTraveller "1..1" -- "0..*" FinalizedBooking
+PreliminaryBooking "1..1" -- "1..1" PreliminaryBookingInformation
+HBMS "1..1" -- "0..*" PreliminaryBookingInformation
+PreliminaryBookingInformation "0..*" -- "0..*" Hotel
+Hotel "1..1" -- "0..*" SpecialOffer
+PreliminaryBooking "1..1" -- "0..*" SpecialOffer
+HBMS "1..1" -- "5" SpecialOffer
+BusinessTraveller "1..1" -- "0..*" SpecialOffer
+FinalizedBooking "1..1" -- "1..1" CreditCardInformation
+BusinessTraveller "1..1" -- "0..*" CreditCardInformation
+FinalizedBooking "1..1" -- "1..1" PaymentMode
+FinalizedBooking "0..*" -- "1..1" Hotel
+Hotel "1..1" -- "0..*" Confirmation
+Confirmation "0..*" -- "1..1" BusinessTraveller
+FinalizedBooking "1..1" -- "0..1" CancellationDeadline
+HBMS "1..1" -- "0..*" FinalizedBooking
+HBMS "1..1" -- "0..*" BusinessTraveller
+FinalizedBooking "1..1" -- "0..1" CancellationDeadline
+BusinessTraveller "1..1" -- "0..*" PastBookingInformation
+PastBookingInformation "0..*" -- "1..1" ReliabilityRating
+BusinessTraveller "1..1" -- "1..1" ReliabilityRating
+Hotel "1..1" -- "0..*" RoomAvailability
+RoomAvailability "0..*" -- "1..1" RoomType
+RoomAvailability "0..*" -- "1..1" Period
+Hotel "1..1" -- "0..*" FinancialCompensation
+FinancialCompensation "0..*" -- "1..1" BusinessTraveller
+Hotel "0..*" -- "0..1" HotelChain
+
+@enduml

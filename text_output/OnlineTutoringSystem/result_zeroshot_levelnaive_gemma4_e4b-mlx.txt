@@ -1,0 +1,20 @@
+@startuml
+class Student{ String Name, String Email }
+class Tutor{ String Name, String Email, String BankAccount }
+class Subject{ String Name }
+class TutoringRequest{ Date TargetDate, Time TargetTime }
+class Session{ DateTime ScheduledTime }
+
+Tutor "1" -- "0..*" TutoringRequest
+Student "1" -- "0..*" TutoringRequest
+TutoringRequest "1" -- "0..1" Session
+Student "1" -- "0..*" Session
+Tutor "1" -- "0..*" Session
+
+Tutor "0..*" -- "0..*" Subject
+note right of Tutor
+* Expertise Level (via Offer)
+* Hourly Price (via Offer)
+end note
+
+@enduml

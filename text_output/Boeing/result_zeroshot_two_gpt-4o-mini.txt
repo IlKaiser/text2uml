@@ -1,0 +1,17 @@
+@startuml
+
+class Boeing{ }
+class AirlineCompany{ String Name }
+class Aircraft{ String Model, String NegotiatedPrice, String Options, String Customizations, Date DeliveryDate }
+class Contract{ String DeliveryConditions, String LegalAspects }
+class Acquisition{ }
+
+Boeing "1..1" -- "0..*" Aircraft
+Boeing "1..1" -- "0..*" Contract
+AirlineCompany "1..1" -- "0..*" Contract
+Contract "1..1" -- "0..*" Acquisition
+Acquisition "0..1" -- "1..1" Aircraft
+Contract "0..*" -- "1..*" AirlineCompany
+AirlineCompany "0..*" -- "0..*" AirlineCompany : relatedTo
+
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+
+class House {
+    String Address
+    String BuildingMaterial
+}
+class Basement {
+    String Type
+    Double HumidityLevel
+}
+class SemiDetached {
+    Boolean HasGarden
+    Int NumberOfWindows
+}
+class Carport {
+    Boolean IsDouble
+    Boolean HasFlatRoof
+}
+class Garage {
+    Boolean HasAutomaticDoor
+}
+class Company {
+    String Name
+    String Address
+}
+class JobLog {
+    Int NumberOfHours
+    Double AgreedPrice
+}
+
+House <|-- Basement
+House <|-- SemiDetached
+SemiDetached "1" -- "0..2" Carport
+SemiDetached "1" -- "0..1" Garage
+House "0..*" -- "1" Company
+Company "1" -- "0..*" JobLog
+JobLog "0..*" -- "1" House
+
+@enduml

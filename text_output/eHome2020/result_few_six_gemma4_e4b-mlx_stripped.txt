@@ -1,0 +1,46 @@
+@startuml
+class Sensor {
+    String vendorId
+    String description
+    String unit
+}
+class TemperatureSensor {
+    Float minValue
+    Float maxValue
+}
+class PowerSensor {
+    Float counterReading
+}
+class Apartment {
+    String address
+}
+class Room {
+    String description
+}
+class Inhabitant {
+    String username
+    String password
+}
+class SensorController {
+    // Stores information about the apartment (implicit association)
+}
+class MeasuredValue {
+    Date timestamp
+    Float value
+}
+class EMonitor {
+}
+class AlertMessage {
+}
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+Room "1" -- "0..*" Sensor
+Apartment "1" -- "2..*" Room
+SensorController "1" -- "0..*" Inhabitant
+Inhabitant "0..*" -- "0..*" Sensor
+Sensor "1" -- "0..*" MeasuredValue
+EMonitor "1" -- "0..*" AlertMessage
+
+@enduml

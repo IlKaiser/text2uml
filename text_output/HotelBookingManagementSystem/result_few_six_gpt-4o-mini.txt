@@ -1,0 +1,69 @@
+```plantuml
+@startuml
+
+class Traveller {
+    String Name
+}
+class BillingInformation {
+    String CompanyName
+    String Address
+}
+class TravelPreference {
+    Boolean BreakfastIncluded
+    Boolean FreeWifi
+    Boolean FrontDesk247
+}
+class AccommodationSearch {
+    String City
+    Date ArrivalDate
+    Date DepartureDate
+    Int NumberOfRooms
+    String RoomType
+    Int MinimumHotelRating
+    Double TentativeBudget
+}
+class Booking {
+    String Identifier
+    Double Price
+    String CityArea
+    Int HotelRating
+}
+class SpecialOffer {
+    String OfferDetails
+}
+class Hotel {
+    String Name
+    String Address
+}
+class RoomType {
+    String Type
+}
+class KeyParameters {
+    Double Price
+    String CityArea
+    Int HotelRating
+}
+class CreditCardInformation {
+    String CardNumber
+}
+class Confirmation {}
+class CancellationDeadline {
+    Date DeadlineDate
+}
+
+Traveller "1" -- "1" BillingInformation
+Traveller "1" -- "0..*" TravelPreference
+Traveller "1" -- "0..*" AccommodationSearch
+AccommodationSearch "1" -- "0..*" SpecialOffer
+Hotel "1" -- "0..*" RoomType
+Hotel "1" -- "1" City
+RoomType "1" -- "0..*" Booking
+Booking "1" -- "1" KeyParameters
+Traveller "1" -- "0..*" Booking
+Booking "1" -- "0..1" CreditCardInformation
+Booking "1" -- "0..1" CancellationDeadline
+Hotel "1" -- "0..*" SpecialOffer
+Traveller "1" -- "0..*" Confirmation
+
+@enduml
+```

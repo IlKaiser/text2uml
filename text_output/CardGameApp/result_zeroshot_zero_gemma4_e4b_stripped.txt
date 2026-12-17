@@ -1,0 +1,36 @@
+@startuml
+class Object{ String ID }
+class Game{}
+class Player{}
+class Deck{}
+class Card{ String suit, String comparison method for card height }
+class ScoringTable{}
+class Round{ String winning players, String point value }
+class JackRound{}
+class SoloRound{ String type of solo (trump, jack, queen) }
+class MandatorySoloRound{}
+
+Object <|-- Game
+Object <|-- Player
+Object <|-- Deck
+Object <|-- Card
+Object <|-- ScoringTable
+Object <|-- Round
+Object <|-- JackRound
+Object <|-- SoloRound
+Object <|-- MandatorySoloRound
+
+Game "1" -- "4" Player
+Game "1" -- "1" Deck
+Game "1" -- "1" ScoringTable
+Deck "1" -- "0..48" Card
+ScoringTable "1" -- "0..*" Round
+Round "1" -- "1..*" Player
+
+JackRound <|-- Round
+SoloRound <|-- Round
+MandatorySoloRound <|-- SoloRound
+
+SoloRound "1" -- "1" Player
+
+@enduml

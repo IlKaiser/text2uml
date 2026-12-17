@@ -1,0 +1,66 @@
+@startuml
+class HeadCoach{ String Name }
+class Director{ String Name }
+class Scout{ String Name }
+class HeadScout{ String Name }
+
+class Player{
+  String PlayerID
+  String Name
+}
+
+class TargetPosition{
+  String Abbreviation (e.g., GK)
+  String FullName
+}
+
+class PlayerProfile{
+  String ProfileID
+}
+
+class PlayerAttribute{
+  String AttributeName
+  String Value
+}
+
+class LongList{
+  Date DateAdded
+}
+
+class ScoutingAssignment{
+  String AssignmentID
+  Date StartDate
+}
+
+class ScoutingReport{
+  String ReportID
+  String Pros
+  String Cons
+  String Recommendation (e.g., key player)
+}
+
+class ShortList{
+  String ListID
+  Date DateCreated
+}
+
+' --- Relations ---
+
+HeadCoach "1..*" -- "0..*" PlayerProfile: identifies >
+PlayerProfile "1..*" -- "1..*" TargetPosition
+PlayerProfile "1..*" -- "0..*" PlayerAttribute
+
+Scout "0..*" -- "0..*" LongList: notes player on >
+LongList "1" -- "1..*" Player: contains >
+
+HeadScout "0..*" -- "0..*" ScoutingAssignment: sets up >
+Player "1" -- "1" ScoutingAssignment: subject of >
+
+Scout "0..*" -- "0..*" ScoutingReport: submits after >
+ScoutingAssignment "1" -- "0..*" ScoutingReport: results in >
+
+Player "0..*" -- "1..*" ShortList: moved to >
+
+Director "0..*" -- "0..*" Player: makes offer for >
+
+@enduml

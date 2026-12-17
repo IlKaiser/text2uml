@@ -1,0 +1,50 @@
+@startuml
+class Person{ String firstName, String lastName, String emailAddress, String postalAddress, String phoneNumber, String password }
+class Organizer {
+    + manages
+    + mayAttendEvent
+}
+class Attendee {
+    + registrationStatus
+    + bringsTasks
+}
+class Event{
+    String startTime
+    String endTime
+    String occasion
+    String invitationStatus
+}
+class EventType{
+    -- (Classification/Value) --
+}
+class Location{
+    String name
+    String address
+}
+class Registration{}
+class Checklist{}
+class Task{
+    String description
+    String taskStatus
+}
+class ChecklistTask {
+    -- (Specialized Task) --
+}
+
+Person <|-- Organizer
+Person <|-- Attendee
+
+Event "1..*" -- "0..*" Organizer : has
+Event "0..*" -- "1" EventType : of
+Event "0..*" -- "1" Location : at
+
+Attendee "1..*" -- "0..*" Registration : registersTo
+Event "1..*" -- "0..*" Registration : involves
+
+Event "1..*" -- "0..*" Checklist : has
+Checklist "1..*" -- "0..*" ChecklistTask : contains
+
+Organizer "0..*" -- "0..*" Task : creates
+Attendee "0..*" -- "0..*" ChecklistTask : accomplishes
+
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+
+class Employee { String Name, String Role }
+class HeadCoach { }
+class Director { }
+class Scout { }
+class HeadScout { }
+class PlayerProfile { String TargetPosition }
+class PlayerAttribute { String Name, String Value }
+class Player { String Name }
+class LongList { Date CreationDate }
+class ShortList { Date CreationDate }
+class ScoutingAssignment { String Description, Date AssignmentDate }
+class ScoutingReport { String Pros, String Cons, String Recommendation }
+class Offer { Date OfferDate }
+
+Employee <|-- HeadCoach
+Employee <|-- Director
+Employee <|-- Scout
+Scout <|-- HeadScout
+
+HeadCoach "1..1" -- "0..*" PlayerProfile
+PlayerProfile "1..1" -- "1..*" PlayerAttribute
+PlayerProfile "0..*" -- "0..*" Player
+Player "0..*" -- "0..*" LongList
+Player "0..*" -- "0..*" ShortList
+HeadScout "1..1" -- "0..*" ScoutingAssignment
+ScoutingAssignment "1..1" -- "0..*" Scout
+ScoutingAssignment "1..1" -- "1..1" Player
+ScoutingAssignment "1..1" -- "0..1" ScoutingReport
+Scout "1..1" -- "0..*" ScoutingReport
+ScoutingReport "1..1" -- "1..1" Player
+Director "1..1" -- "0..*" Offer
+Offer "0..*" -- "1..1" Player
+
+@enduml

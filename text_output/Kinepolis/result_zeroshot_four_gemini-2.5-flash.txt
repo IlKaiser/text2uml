@@ -1,0 +1,108 @@
+@startuml
+
+class Kinepolis{
+}
+
+class Cinema{
+    String Name
+}
+
+class Town{
+    String Name
+}
+
+class Theatre{
+    String Name
+    Integer Capacity
+}
+
+class Show{
+    DateTime StartTime
+}
+
+class Movie{
+    String Title
+    String Duration
+}
+
+class MovieCopy{
+    String Identifier
+}
+
+class Program{
+    Date PublicationDate
+    Date ValidFrom
+    Date ValidTo
+}
+
+abstract class Reservation{
+    Integer NumberOfSeats
+    DateTime ReservationTime
+    String Status
+}
+
+class OnlineReservation{
+}
+
+class Customer{
+    String Name
+    String Email
+    String Address
+}
+
+class CreditCard{
+    String CardNumber
+    String ExpiryDate
+    String CardholderName
+}
+
+class Offer{
+    DateTime ExpirationTime
+}
+
+abstract class Ticket{
+    String TicketNumber
+}
+
+class FreeTicket{
+}
+
+class EntranceTicket{
+    Boolean Anonymous
+}
+
+class Seat{
+    Integer SeatNumber
+    Integer RowNumber
+}
+
+Kinepolis "1" -- "0..*" Cinema
+Cinema "1..*" -- "1" Town
+Cinema "1" -- "1..*" Theatre
+Theatre "1" -- "0..*" Show
+Show "0..*" -- "1" Movie
+MovieCopy "0..*" -- "1" Cinema
+Movie "1" -- "0..*" MovieCopy
+Show "1" -- "1" MovieCopy
+Kinepolis "1" -- "0..*" Program
+Program "1" -- "1..*" Show
+Customer "0..*" -- "0..*" OnlineReservation
+OnlineReservation "0..*" -- "1" CreditCard
+OnlineReservation "0..*" -- "1" Show
+Customer "1" -- "0..*" Offer
+Offer "0..*" -- "1" Show
+Customer "1" -- "0..*" FreeTicket
+Ticket "0..*" -- "1" Show
+Theatre "1" -- "1..*" Seat
+OnlineReservation "1" -- "1..*" Seat
+Seat "0..*" -- "0..1" OnlineReservation
+EntranceTicket "1" -- "1" Seat
+Seat "0..*" -- "0..1" EntranceTicket
+FreeTicket "1" -- "1" Seat
+Seat "0..*" -- "0..1" FreeTicket
+
+Reservation <|-- OnlineReservation
+Ticket <|-- FreeTicket
+Ticket <|-- EntranceTicket
+
+@enduml

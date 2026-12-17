@@ -1,0 +1,58 @@
+@startuml
+class GameDesigner {
+    String layoutDefinition
+}
+class BoardGame {
+    Boolean isUnpauseable
+    Boolean isUnsavable
+}
+class GameBoard {
+    String connectionLayout
+}
+class Tile {
+    String colorState
+    String connectionSides
+}
+class ConnectionPiece {
+    Int spareCount
+}
+class HiddenTile {
+    String gameEndCondition
+}
+class StartingPosition {}
+class ActionTile {
+    Boolean triggersActionCardDraw
+}
+class ActionCard {
+    String predefinedChoices
+}
+class Deck {
+    Int cardCapacity
+}
+class Player {
+    Int participantCount
+}
+class PlayingPiece {
+    String color
+}
+class Die {}
+class Turn {}
+
+GameDesigner "1" -- "1" BoardGame
+BoardGame "1" -- "1" GameBoard
+GameBoard "1" -- "0..*" Tile
+Tile "1" -- "0..1" ConnectionPiece
+GameDesigner "1" -- "1" HiddenTile
+GameDesigner "1" -- "2..4" StartingPosition
+GameDesigner "1" -- "0..*" ActionTile
+GameDesigner "1" -- "1" Deck
+Deck "1" -- "0..*" ActionCard
+BoardGame "1" -- "2..4" Player
+Player "1" -- "1" PlayingPiece
+PlayingPiece "1" -- "1" Tile
+Player "1" -- "1" Die
+Player "1" -- "1" HiddenTile
+Player "1" -- "1" ActionTile
+ActionTile "1" -- "1" Tile
+
+@enduml

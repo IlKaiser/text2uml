@@ -1,0 +1,52 @@
+@startuml
+class Traveller{
+    String name
+    List<String> travelPreferences
+}
+class BillingInfo{
+    String companyName
+    String address
+}
+class SearchCriteria{
+    String city
+    Date arrivalDate
+    Date departureDate
+    Integer roomsNeeded
+    String roomType
+    Integer minRating
+    Money budget
+}
+class Hotel{
+    String name
+    String city
+    String address
+    String hotelChain
+}
+class RoomType{
+    String type
+    Boolean isAvailable
+}
+class Booking{
+    String bookingId
+    Date confirmationDeadline
+    Date cancellationDeadline
+    String status
+}
+class SpecialOffer{
+    Money price
+    String offerDetails
+}
+class PaymentDetails{
+    String creditCardInfo
+}
+
+Traveller "1" -- "1" BillingInfo : registers with >
+Traveller "1" -- "0..*" SearchCriteria : performs search using >
+Hotel "1" -- "1..*" RoomType : offers >
+Traveller "1" -- "0..*" Booking : makes/completes >
+Hotel "1" -- "0..*" Booking : receives booking for >
+
+Booking "1" -- "1" PaymentDetails : requires final payment via >
+Booking "1" -- "0..*" SpecialOffer : results in special offer from >
+
+@enduml

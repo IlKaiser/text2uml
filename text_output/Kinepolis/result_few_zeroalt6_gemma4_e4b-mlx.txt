@@ -1,0 +1,55 @@
+@startuml
+class Kinepolis{}
+class Cinema{ String PremisesName }
+class Town{}
+class Theatre{ Int SeatCount }
+class Seat{ String SeatNumber }
+class Movie{}
+class MovieCopy{}
+class Show{ DateTime StartTime, Boolean IsPublished, Boolean IsCancelled }
+class WeeklyProgram{}
+class Website{}
+class Person{}
+class Customer{}
+class OnlineSeatReservation{ DateTime CreationDeadline, DateTime CancellationDeadline, Boolean IsCancelled }
+class CreditCard{}
+class CancellationPeriod{}
+class ReplacementSeatOffer{ DateTime Expiry, Boolean IsAccepted}
+class FreeTicket{}
+class EntranceTicket{ String SeatNumber }
+class TicketingDesk{}
+class AvailabilityDisplay{ Int AvailableSeatCount}
+
+Kinepolis "1" -- "1..*" Cinema
+Cinema "1" -- "1" Town
+Cinema "1" -- "1..*" Theatre
+Theatre "1" -- "1..*" Seat
+Theatre "1" -- "0..*" Show
+Show "1" -- "1" Movie
+Movie "1" -- "0..*" MovieCopy
+Cinema "1" -- "0..*" MovieCopy
+MovieCopy "1" -- "1" Cinema
+MovieCopy "1" -- "0..*" Theatre
+WeeklyProgram "1" -- "0..*" Show
+WeeklyProgram "1" -- "1" Website
+Show "0..*" -- "1" Website
+Person "1" -- "0..*" OnlineSeatReservation
+Customer "1" -- "0..*" OnlineSeatReservation
+OnlineSeatReservation "0..*" -- "1" Show
+OnlineSeatReservation "1" -- "1" Seat
+OnlineSeatReservation "1" -- "1" CreditCard
+OnlineSeatReservation "1" -- "1" CancellationPeriod
+CreditCard "1" -- "1" CancellationPeriod
+Kinepolis "1" -- "0..*" Show
+OnlineSeatReservation "1" -- "0..1" ReplacementSeatOffer
+ReplacementSeatOffer "0..*" -- "1" Customer
+ReplacementSeatOffer "1" -- "1" Show
+ReplacementSeatOffer "1" -- "1" Seat
+Customer "1" -- "0..*" FreeTicket
+Person "1" -- "0..*" EntranceTicket
+EntranceTicket "0..*" -- "1" Show
+EntranceTicket "1" -- "1" Seat
+TicketingDesk "1" -- "1" AvailabilityDisplay
+AvailabilityDisplay "1" -- "1" Show
+
+@enduml

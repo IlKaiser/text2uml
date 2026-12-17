@@ -1,0 +1,51 @@
+@startuml
+class WebPortal{
+  String versionNumber
+  String urlAddress
+}
+
+class User{
+  String username
+  String emailAddress
+  String password
+}
+
+class Administrator{
+  String idCardNumber
+}
+
+class Building{
+  String buildingId
+  String name
+  String address
+  Integer yearOfConstruction
+  String energyClass
+}
+
+class AdditionalEntry{
+  String name
+  String textContent
+  Float numericValue
+  String unit
+}
+
+class Image{
+  String fileName
+}
+
+class Comment{
+  String content
+}
+
+' Inheritance
+Administrator --|> User : extends
+
+' Relations
+WebPortal "1" -- "0..*" User
+User "1" -- "0..*" Building : owns
+Building "1" -- "0..*" AdditionalEntry
+Building "1" -- "1..*" Image
+User "1" -- "0..*" Comment : writes
+Building "1" -- "0..*" Comment : targets
+
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+abstract class RideService{ String TimeOfPickup, String DropoffTime, String PickupLocation, String DropoffLocation, Double Duration, Double Distance, Double Fee }
+class RideHailing extends RideService { String RequestType }
+class RideSharing extends RideService { Double NegotiatedFee }
+class Customer{ String Name }
+class Vehicle{ String VIN }
+class CarOwner{ String Name }
+class Accident{ Date, String Location, Double DamageAmount }
+
+CarOwner "1" -- "0..*" Vehicle
+Vehicle "1" -- "0..*" RideService
+RideHailing "1" -- "1" Customer
+RideSharing "1" -- "0..*" Customer
+Vehicle "1" -- "0..*" Accident
+
+@enduml

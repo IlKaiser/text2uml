@@ -1,0 +1,148 @@
+@startuml
+
+class Sober {
+    String CompanyName
+}
+
+class Car {
+    String LicensePlate
+    String Make
+    String Model
+}
+
+class SelfDrivingCar {
+}
+
+class RegisteredCar {
+}
+
+class Owner {
+    String Name
+    String ContactInfo
+}
+
+class Fleet {
+    String FleetID
+}
+
+abstract class TaxiService {
+}
+
+class RideHailing {
+    Integer MaxPassengerNumber = 6
+    Double BaseTimeRate
+    Double BaseDistanceRate
+}
+
+class RideSharing {
+    Integer MaxPassengerNumber = 10
+    Boolean NegotiableFee
+}
+
+class Customer {
+    String Name
+    String CustomerID
+}
+
+class Fee {
+    Double Amount
+}
+
+abstract class Request {
+    String PickUpLocation
+    String DropOffLocation
+    Integer EstimatedWaitTime
+    String RequestType
+}
+
+class AppRequest {
+}
+
+class GestureRequest {
+}
+
+class SoberApp {
+    String Version
+}
+
+class Notification {
+    String Message
+    DateTime Timestamp
+}
+
+class ImageRecognitionSystem {
+    String AlgorithmType
+}
+
+class RideHailingUse {
+    DateTime PickUpTime
+    DateTime DropOffTime
+    Duration RideDuration
+    Double Distance
+    Integer PassengerCount
+}
+
+class RideSharingUse {
+    DateTime PickUpTime
+    DateTime DropOffTime
+    Duration RideDuration
+    Double Distance
+    Integer CustomerCount
+    List<String> CustomerNames
+}
+
+class EcoFriendlyIncentive {
+    Integer UsesRequiredForTree = 20
+}
+
+class Accident {
+    Date AccidentDate
+    String AccidentLocation
+    Double DamageAmount
+}
+
+Sober "1..1" -- "0..*" TaxiService
+Sober "1..1" -- "0..*" Owner
+Sober "1..1" -- "1..1" Fleet
+Sober "1..1" -- "1..1" ImageRecognitionSystem
+Sober "1..1" -- "0..1" EcoFriendlyIncentive
+
+Fleet "1..1" -- "0..*" SelfDrivingCar
+
+Owner "1..1" -- "0..*" RegisteredCar
+
+Customer "0..*" -- "0..*" SoberApp
+Customer "1..1" -- "0..*" Request
+Customer "1..1" -- "0..*" RideHailingUse
+Customer "0..*" -- "0..*" RideSharingUse
+Customer "0..*" -- "0..*" EcoFriendlyIncentive
+Customer "1..1" -- "0..*" Notification
+
+Car "1..1" -- "0..*" Accident
+Car "1..1" -- "0..*" RideHailingUse
+Car "1..1" -- "0..*" RideSharingUse
+
+TaxiService <|-- RideHailing
+TaxiService <|-- RideSharing
+
+Car <|-- SelfDrivingCar
+Car <|-- RegisteredCar
+
+Request <|-- AppRequest
+Request <|-- GestureRequest
+
+SoberApp "1..1" -- "0..*" AppRequest
+ImageRecognitionSystem "1..1" -- "0..*" GestureRequest
+
+RideHailing "1..1" -- "0..*" RideHailingUse
+RideHailingUse "1..1" -- "1..1" Request
+RideHailingUse "1..1" -- "1..1" Fee
+
+RideSharing "1..1" -- "0..*" RideSharingUse
+RideSharingUse "1..1" -- "1..1" Fee
+
+Request "1..1" -- "0..1" Notification
+
+EcoFriendlyIncentive "1..1" -- "0..*" RideSharingUse
+
+@enduml

@@ -1,0 +1,77 @@
+```plantuml
+@startuml
+
+class Sensor{
+  + vendorId: String
+  + description: String
+  + unit: UnitType
+}
+
+class TemperatureSensor {
+  + min: Float
+  + max: Float
+}
+
+class PowerSensor {
+  + counterReading: Integer
+}
+
+class Room{
+  + description: String
+}
+
+class Apartment{
+  + address: String
+}
+
+class SensorController{
+  // System management attributes
+}
+
+class Inhabitant{
+  + username: String
+  + password: String
+  + hasAdminRights: Boolean
+}
+
+class MeasuredValue{
+  + timestamp: Date/Time
+  + value: Float
+}
+
+class AlertMessage{
+  + messageContent: String
+}
+
+class EMonitor{
+  // External system logic
+}
+
+enum UnitType {
+  CELSIUS
+  WATT
+}
+
+' Inheritance relationships
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+' Class definitions (already done above, but listing them for clarity)
+' class Sensor{}
+' class TemperatureSensor{}
+' class PowerSensor{}
+' ... etc.
+
+' Relations
+Apartment "1" -- "2..*" Room: has
+Room "1" -- "0..*" Sensor: contains
+Sensor "1" -- "0..*" MeasuredValue: records
+Inhabitant "1" -- "1..*" SensorController: logs on to
+Apartment "1" -- "1" SensorController: manages
+
+' E-Monitor and Alerting
+EMonitor "1" -- "0..*" Sensor: checks thresholds for
+Sensor "1" -- "0..*" AlertMessage: triggers
+
+@enduml
+```

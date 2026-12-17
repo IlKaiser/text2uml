@@ -1,0 +1,23 @@
+@startuml
+class Basement{ Size, Name }
+class EarthBasement{ HumidityLevel }
+class ConcreteBasement{}
+class House{ Address, BuildingMaterial }
+class SemiDetachedHouse{ HasGarden, NumberOfWindows }
+class Carport{ IsDoubleCarport, HasFlatRoof }
+class Garage{ HasAutomaticGarageDoor }
+class Company{ Name, Address }
+class JobLog{ Hours, Price }
+
+Basement <|-- EarthBasement
+Basement <|-- ConcreteBasement
+House <|-- SemiDetachedHouse
+
+House "0..1" -- "1" Basement
+SemiDetachedHouse "1" -- "1..2" Carport
+SemiDetachedHouse "1" -- "0..1" Garage
+House "1" -- "0..*" Company
+Company "1" -- "0..*" JobLog
+House "1" -- "0..*" JobLog
+
+@enduml

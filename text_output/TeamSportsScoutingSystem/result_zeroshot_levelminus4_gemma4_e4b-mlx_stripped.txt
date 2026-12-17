@@ -1,0 +1,42 @@
+@startuml
+class Club{}
+class Employee{}
+class HeadCoach{}
+class Director{}
+class Scout{}
+class HeadScout{}
+class Player{}
+class PlayerProfile{}
+class TargetPosition{String type}
+class PlayerAttribute{String name, String value}
+class LongList{}
+class ShortList{}
+class ScoutingAssignment{}
+class ScoutingReport{String pros, String cons, String recommendation}
+class Offer{String official}
+
+' Relationships (Associations)
+Club "1" -- "0..*" Employee
+PlayerProfile "1" -- "1..*" TargetPosition
+PlayerProfile "1" -- "0..*" PlayerAttribute
+Scout "1..*" -- "0..*" LongList
+Player "1" -- "0..*" LongList
+
+HeadScout "1" -- "0..*" ScoutingAssignment
+LongList "1" -- "0..*" ScoutingAssignment
+
+Scout "1..*" -- "0..*" ScoutingReport
+Player "1" -- "0..*" ScoutingReport
+
+Director "1..*" -- "0..*" Offer
+Player "1" -- "0..*" Offer
+
+ShortList "1" -- "0..*" Player
+HeadScout "1" -- "0..*" ShortList
+
+' Specialized/Hierarchical relationships modeled as strong associations due to constraint
+HeadCoach "1" -- "0..*" Employee
+Director "1" -- "0..*" Employee
+HeadScout "1" -- "0..*" Scout
+
+@enduml

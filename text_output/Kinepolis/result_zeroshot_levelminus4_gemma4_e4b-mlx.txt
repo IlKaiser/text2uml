@@ -1,0 +1,37 @@
+@startuml
+class Kinepolis
+class Cinema{ town: string }
+class Theatre{ number_of_seats: integer }
+class Show{ day: string, starting_time: time, publish_date: date}
+class Movie
+class Copy{ location: string }
+class Reservation{ made_before_start: boolean, cancel_before_start: boolean, debited_after_cancellation: boolean}
+class Offer{ expires_before_start: boolean, accept_decline: boolean}
+class Ticket{ seat_number: integer, entrance_status: string}
+class FreeTicket
+class Customer
+class creditcard
+class Display{ seats_available: boolean}
+class ticketingdesk
+
+Kinepolis "1" -- "1..*" Cinema
+Cinema "1" -- "1..*" Theatre
+Theatre "1" -- "0..*" Show
+Movie "1" -- "0..*" Show
+Cinema "1" -- "1..*" Copy
+Copy "1" -- "1..*" Theatre
+Customer "1" -- "0..*" Reservation
+Show "1" -- "0..*" Reservation
+Reservation "1" -- "1" creditcard
+Offer "1" -- "1" Customer
+Offer "1" -- "1" Show
+Customer "1" -- "0..*" Offer
+Customer "1" -- "0..*" FreeTicket
+Customer "1" -- "0..*" Ticket
+Customer "1" -- "0..*" ticketingdesk
+Ticket "1" -- "1" Theatre
+ticketingdesk "1" -- "0..*" Ticket
+ticketingdesk "1" -- "1" Display
+Display "1" -- "0..*" Show
+
+@enduml

@@ -1,0 +1,71 @@
+@startuml
+
+class Game{
+    int ActionTileTurnsAsRegularDuration
+}
+class Objective{
+    String Description
+}
+class Designer{
+}
+class Player{
+    int PlayerNumber
+}
+class Board{
+}
+class Tile{
+    boolean IsVisited
+}
+class HiddenTile{
+}
+class ActionTile{
+    int TurnsRemainingAsActionTile
+}
+class RegularTile{
+}
+class PlayingPiece{
+    String Color
+}
+class Die{
+}
+class ConnectionPiece{
+}
+class Deck{
+    int CurrentSize
+}
+class ActionCard{
+    String EffectDescription
+}
+class SpareConnectionPiecePile{
+    int CurrentSize
+}
+
+Tile <|-- HiddenTile
+Tile <|-- ActionTile
+Tile <|-- RegularTile
+
+Designer "1" -- "0..*" Game
+Game "1" -- "2..4" Player
+Game "1" -- "1" Objective
+Game "1" -- "1" Board
+Game "1" -- "1" Die
+Game "1" -- "1" Deck
+Game "1" -- "1" SpareConnectionPiecePile
+
+Objective "1" -- "1" HiddenTile
+
+Player "1" -- "1" PlayingPiece
+Player "1" -- "0..*" Tile
+
+Board "1" -- "1..*" Tile
+Board "1" -- "0..*" ConnectionPiece
+
+ConnectionPiece "2" -- "0..4" Tile
+
+PlayingPiece "1" -- "0..1" Tile
+
+ActionCard "0..1" -- "0..*" Deck
+
+ConnectionPiece "0..1" -- "0..*" SpareConnectionPiecePile
+
+@enduml

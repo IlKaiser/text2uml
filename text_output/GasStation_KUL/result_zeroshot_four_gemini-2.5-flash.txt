@@ -1,0 +1,132 @@
+@startuml
+
+class OilCompany{
+  String name
+  String companyId
+}
+
+class GasStation{
+  String name
+  String stationId
+  String location
+}
+
+class Country{
+  String name
+  String countryCode
+}
+
+class Customer{
+  String name
+  String customerId
+  String customerType
+  boolean isSuspended
+}
+
+class RefuelTurn{
+  Date date
+  double amount
+}
+
+class ImmediatePayment{
+  Date paymentDate
+  double amount
+}
+
+abstract class PaymentMethod{
+}
+
+class Cash{
+}
+
+class PersonalCreditCard{
+  String cardNumber
+  String cardHolderName
+  Date expiryDate
+}
+
+class RefuelCard{
+  String cardNumber
+  String cardHolderName
+  Date expiryDate
+  boolean isBlocked
+}
+
+class Counter{
+  String counterId
+}
+
+class Month{
+  int monthNumber
+  int year
+}
+
+class Invoice{
+  String invoiceId
+  Date issueDate
+  double totalAmount
+  double discountAmount
+  boolean paidStatus
+}
+
+class Discount{
+  String description
+  double percentage
+  double amount
+}
+
+class CustomerMonthlyTurnover{
+  double amount
+}
+
+class Pump{
+  String pumpId
+  boolean isBlocked
+}
+
+class Reservoir{
+  double currentLevel
+  double reorderingLevel
+  double capacity
+  double criticalLevel
+}
+
+class GasolineType{
+  String name
+  double octaneRating
+}
+
+class DailyRefillReport{
+  Date reportDate
+}
+
+class ReportItem{
+  double currentLevel
+  double quantityToOrder
+}
+
+OilCompany "1" -- "1..*" GasStation
+GasStation "0..*" -- "1" Country
+Customer "1" -- "0..*" RefuelTurn
+RefuelTurn "1" -- "0..1" ImmediatePayment
+ImmediatePayment "1" -- "1" PaymentMethod
+PaymentMethod <|-- Cash
+PaymentMethod <|-- PersonalCreditCard
+ImmediatePayment "0..*" -- "1" Counter
+Customer "1" -- "0..*" RefuelCard
+RefuelTurn "0..*" -- "1" RefuelCard
+RefuelTurn "0..*" -- "1" Pump
+Pump "1" -- "1" Reservoir
+Reservoir "0..*" -- "1" GasolineType
+GasStation "1" -- "1..*" Pump
+RefuelTurn "0..*" -- "1" Month
+Customer "1" -- "0..*" Invoice
+Invoice "1" -- "1..*" RefuelTurn
+Invoice "0..1" -- "1" Month
+Invoice "1" -- "0..*" Discount
+Customer "1" -- "0..*" CustomerMonthlyTurnover
+CustomerMonthlyTurnover "0..*" -- "1" Month
+DailyRefillReport "1" -- "0..*" ReportItem
+ReportItem "0..*" -- "1" Pump
+
+@enduml

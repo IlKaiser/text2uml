@@ -1,0 +1,124 @@
+@startuml
+
+class SHAS {
+}
+
+class User {
+}
+
+class SmartHome {
+    String PhysicalAddress
+}
+
+class Room {
+}
+
+abstract class Device {
+    String DeviceIdentifier
+}
+
+abstract class SensorDevice {
+}
+
+class TemperatureSensor {
+}
+
+class MovementSensor {
+}
+
+abstract class ActuatorDevice {
+}
+
+class LightController {
+}
+
+class LockController {
+}
+
+class SensorReading {
+    String MeasuredValue
+    Date Timestamp
+}
+
+class ControlCommand {
+    String Name
+    Date Timestamp
+    String Status
+}
+
+class ActivityLog {
+}
+
+class Owner {
+}
+
+class Alert {
+}
+
+class AutomationRule {
+    String Status
+}
+
+class Precondition {
+}
+
+class BooleanExpression {
+}
+
+class RelationalTerm {
+    String Description
+}
+
+class BooleanOperator {
+    String Symbol
+}
+
+class Action {
+}
+
+class TriggerEvent {
+    Date Timestamp
+}
+
+User <|-- Owner
+Device <|-- SensorDevice
+Device <|-- ActuatorDevice
+SensorDevice <|-- TemperatureSensor
+SensorDevice <|-- MovementSensor
+ActuatorDevice <|-- LightController
+ActuatorDevice <|-- LockController
+
+SHAS "1..1" -- "0..*" User
+SHAS "1..1" -- "1..*" SmartHome
+User "0..*" -- "0..*" SmartHome
+SmartHome "1..1" -- "1..*" Room
+Room "1..1" -- "0..*" SensorDevice
+Room "1..1" -- "0..*" ActuatorDevice
+SmartHome "1..1" -- "0..*" SensorReading
+SmartHome "1..1" -- "0..*" ControlCommand
+SensorDevice "1..1" -- "0..*" SensorReading
+SHAS "1..1" -- "0..*" ControlCommand
+ControlCommand "0..*" -- "0..*" ActuatorDevice
+SHAS "1..1" -- "1..1" ActivityLog
+ActivityLog "1..1" -- "0..*" SensorReading
+ActivityLog "1..1" -- "0..*" ControlCommand
+SmartHome "1..1" -- "0..*" Alert
+Owner "1..1" -- "0..*" Alert
+Owner "1..1" -- "0..*" AutomationRule
+AutomationRule "1..1" -- "1..1" Precondition
+AutomationRule "1..1" -- "1..1" Action
+Precondition "1..1" -- "1..1" BooleanExpression
+BooleanExpression "1..1" -- "1..*" RelationalTerm
+BooleanExpression "1..1" -- "0..*" BooleanOperator
+RelationalTerm "0..*" -- "0..*" Room
+RelationalTerm "0..*" -- "0..*" SensorDevice
+RelationalTerm "0..*" -- "0..*" ActuatorDevice
+RelationalTerm "0..*" -- "0..*" SensorReading
+RelationalTerm "0..*" -- "0..*" ControlCommand
+Action "1..1" -- "1..*" ControlCommand
+AutomationRule "0..*" -- "0..*" AutomationRule
+AutomationRule "0..*" -- "0..*" AutomationRule
+SHAS "1..1" -- "0..*" TriggerEvent
+AutomationRule "1..1" -- "0..*" TriggerEvent
+
+@enduml

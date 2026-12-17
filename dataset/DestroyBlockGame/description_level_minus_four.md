@@ -1,0 +1,34 @@
+## Classes
+- **User**: unique username, password; always Player, optionally Admin; chooses admin mode/play mode at login
+- **Player**: 3 lives, totalscore
+- **Admin**
+- **Game**: unique name; minimumspeed, speedIncreaseFactor, maximumlength, minimumlength; published; saved
+- **HallOfFame**: high score entry, totalscore
+- **Block**: color, points 1–1000
+- **Level**: levelnumber 1–99, maximumnumberoflevels 99; startingArrangement; random; numberofblocks
+- **Grid**: cell, gridPosition 1/1,2/1,1/2
+- **Ball**: speed, direction; center start, drops straight
+- **Paddle**: maximumlength→minimumlength; bottom middle
+- **PlayArea**: top wall, bottom wall, two side walls
+
+## Relationships
+- User is Player mandatory; User is Admin optional
+- Admin creates/designs Game; one Admin per Game
+- Game has HallOfFame
+- Player competes for HallOfFame entry
+- Admin defines Blocks for Game
+- Game has Levels defined by Admin
+- Admin arranges Blocks per Level in Grid cell/gridPosition
+- Level randomly selects Blocks from Admin Block set
+- Admin sets numberofblocks per Level
+- Admin sets Game minimumspeed/speedIncreaseFactor/maximumlength/minimumlength
+- Player plays Game published by Admin; different Games, same Game multiple times; one at a time
+- User Player for one Game, Admin for another; not both same Game
+- Game has Ball; Game has Paddle
+- Player moves Paddle left/right in PlayArea; bounces Ball toward Blocks
+- Ball bounces off PlayArea walls and Block; hit Block disappears; Player scores Block points
+- Ball speed increases per Level from minimumspeed; Paddle length reduced per Level
+- Ball hits last Block → Player advances Level
+- Ball out-of-bounds bottom wall → Player loses life; Player starts 3 lives
+- Game ends when 3 lives lost or last Level finished; Player totalscore shown in HallOfFame
+- Player pauses/resumes/saves Game; Level end saves Game; next Level on player confirmation

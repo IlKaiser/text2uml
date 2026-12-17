@@ -1,0 +1,41 @@
+@startuml
+class Employee{ String name, String socialSecurityNumber }
+class Driver {
+}
+class Planner { String username, String password }
+class AdministrativeStaff { String username, String password, String fieldOfActivity }
+class Customer{ String name, String billingAddress }
+class Vehicle{ String licensePlateNumber, Int mileage }
+class RefrigeratedTruck {
+}
+class SmallVan {
+}
+class LoadingPlatform {
+}
+class BoxTruck {
+}
+class RepairShop{ String name, String address }
+class Repair{ Int duration, Double cost }
+class Order{ String comment, Date startTime, Date finishTime, String pickUpAddress, String deliveryAddress }
+class PartnerCompany{ String name, String address }
+
+Employee <|-- Driver
+Employee <|-- Planner
+Employee <|-- AdministrativeStaff
+Vehicle <|-- RefrigeratedTruck
+Vehicle <|-- SmallVan
+Vehicle <|-- LoadingPlatform
+Vehicle <|-- BoxTruck
+
+Repair "1" -- "1" Vehicle
+Repair "1" -- "1" RepairShop
+Repair "1" -- "1" Employee
+
+Order "0..*" -- "1" Planner
+Order "0..*" -- "1" Driver
+Customer "0..*" -- "1" Order
+Order "0..*" -- "1" AdministrativeStaff
+Order "0..*" -- "1" PartnerCompany
+Order "1" -- "1" Vehicle
+
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+abstract class Person{ name: String, emailAddress: String }
+class Student{ }
+Student --|> Person
+
+class Tutor{ bankAccount: String }
+Tutor --|> Person
+
+class Subject{ }
+class TutoringOffer{ levelOfExpertise: String, hourlyPrice: Float }
+class Availability{ }
+class TutoringRequest{ levelOfTutoring: String, suggestedTargetDateTime: Date }
+class TutoringSession{ targetTime: Time, agreedTurnUpSlot: DateTime }
+class Payment{ paymentMethod: String }
+class Award{ }
+
+' Relations
+Tutor "1" -- "0..*" TutoringOffer
+Subject "1" -- "0..*" TutoringOffer
+Tutor "1" -- "0..*" Availability
+Student "1" -- "0..*" TutoringOffer
+Student "1" -- "0..*" TutoringRequest
+Tutor "1" -- "0..*" TutoringRequest
+
+TutoringRequest "1" -- "1" TutoringSession
+
+' Self-relation for follow-up session
+TutoringSession "1" -- "0..*" TutoringSession : follows up on
+
+Student "1" -- "0..*" TutoringSession
+Tutor "1" -- "0..*" TutoringSession
+
+Student "1" -- "0..*" Payment
+TutoringSession "1" -- "1" Payment
+
+Tutor "1" -- "0..*" Award
+
+@enduml

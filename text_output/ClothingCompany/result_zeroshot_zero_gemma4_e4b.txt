@@ -1,0 +1,17 @@
+@startuml
+class Product{ String uniqueName, String description, Float netPrice, String manufacturingCompany }
+class Country{ Float vatRate, String currency, Float conversionRateToEuro }
+class Representative{ String firstName, String lastName, String ssn, String phoneNumber, String emailAddress }
+class Customer{ String name, String address, String phoneNumber, String emailAddress }
+class Order{ String uniqueId, Integer orderQuantity, Date orderDate, Date desiredDeliveryDate }
+
+Product "1..1" -- "1..1" Country : manufactured in
+Product "0..*" -- "0..*" Country : sold in
+Representative "1..1" -- "1..1" Country : responsible for
+Customer "1" -- "0..*" Country : resells goods in
+Representative "1" -- "0..*" Order : places order for
+Customer "1" -- "1" Order : placed by
+Order "1..1" -- "1..1" Product : refers to
+Representative "0..*" -- "0..*" Product : distributes
+
+@enduml

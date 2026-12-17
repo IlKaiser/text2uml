@@ -1,0 +1,36 @@
+@startuml
+class H2S{}
+class Resident{ String name, String streetAddress, String phoneNumber, String emailAddress, String descriptionOfItems }
+class Item{ String description, String dimensions, Double weight }
+class SecondHandArticle{ Boolean qualityExamined, Boolean rfidTagged, String correctedDescription, String assignedCategory }
+class NonPerishableFood{}
+class PickupVehicle{ Double availableStorageSpace }
+class VolunteerDriver{ String availableDays }
+class PickupRoute{ String determinedPerWeekday, String accountsForStorageAndDimensionsWeights }
+class Pickup{ Date scheduled, String requestedWeekday, Time anytime800_1400 }
+class H2SEmployee{}
+class DistributionCenter{}
+class FoodBank{}
+class Category{}
+class Client{ String homeAddress, List<String> neededCategories }
+class Delivery{ String articleReference}
+
+Resident "1" -- "0..*" Pickup
+Pickup "1" -- "1..*" Item
+H2S "1" -- "1..*" PickupVehicle
+PickupVehicle "1" -- "0..1" VolunteerDriver
+PickupVehicle "1" -- "0..1" PickupRoute
+PickupRoute "1" -- "0..*" Pickup
+VolunteerDriver "1" -- "0..*" SecondHandArticle
+VolunteerDriver "1" -- "0..*" DistributionCenter
+VolunteerDriver "1" -- "0..*" NonPerishableFood
+VolunteerDriver "1" -- "0..*" FoodBank
+DistributionCenter "1" -- "1..*" H2SEmployee
+H2SEmployee "1" -- "0..*" SecondHandArticle
+SecondHandArticle "0..*" -- "1" Category
+Client "1" -- "1..*" Category
+H2SEmployee "1" -- "0..*" Client
+H2SEmployee "1" -- "0..*" Delivery
+SecondHandArticle "1" -- "0..*" Delivery
+
+@enduml

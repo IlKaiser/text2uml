@@ -1,0 +1,91 @@
+@startuml
+
+abstract class User {
+    String id;
+    String name;
+    String address;
+}
+class RegularUser extends User {}
+class BusinessUser extends User {}
+
+class Customer {
+    String Name;
+    Boolean Suspended;
+}
+class InsurancePolicy {
+    String Type;
+    Double MonthlyPrice;
+    Double YearlyPrice;
+}
+class Contract {
+    String Status;
+    String InvoiceFrequency;
+}
+class Invoice {
+    Int Number;
+    Double Discount;
+    String status;
+}
+class Broker {
+    String Name;
+}
+class Claim {
+    Double CompensationTotal;
+    Double calculateCompenstationSum();
+}
+class ClaimCase {
+    String Status;
+    String CompensationDecision;
+}
+class Report {
+}
+class Estimator {
+    String AreaOfExpertise;
+}
+class CompensationPayment {
+    Date PaymentDate;
+}
+class GasStation {
+    String Name;
+}
+class Pump {
+    String Type;
+    Boolean InUse;
+    Double RefillThreshold;
+    Boolean Blocked;
+}
+class RefuelTurn {
+    Int RefuelTurnNumber;
+}
+class CashTurn {}
+
+class Song {
+    String Title;
+    int Year;
+    double Length;
+    String Genre;
+}
+class Artist {
+    String Name;
+    Date dateOfBirth;
+    String url;
+}
+
+Customer "1" -- "0..*" Contract
+Contract "1" -- "0..*" Invoice
+InsurancePolicy "1" -- "0..*" Contract
+Customer "1" -- "0..*" Claim
+Claim "1" -- "0..*" ClaimCase
+ClaimCase "1" -- "0..*" CompensationPayment
+BusinessUser "0..*" - "0..1" Broker
+
+Customer "1" -- "0..*" Broker
+Customer "0..*" -- "0..*" Customer
+
+GasStation "1" -- "0..*" Pump
+Pump "1" -- "0..*" RefuelTurn
+Invoice "1" -- "0..*" Contract
+Invoice "1" -- "0..*" InvoiceLine
+InvoiceLine "1" -- "0..*" CashTurn
+
+@enduml

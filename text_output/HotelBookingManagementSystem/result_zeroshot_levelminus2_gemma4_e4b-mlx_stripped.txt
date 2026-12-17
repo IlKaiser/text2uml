@@ -1,0 +1,37 @@
+@startuml
+class HBMS{ }
+class Traveller{ String name, String companyName, String address, Boolean breakfastIncluded, Boolean freeWifi, Boolean frontDesk247, Float reliabilityRating, String creditCardInformation }
+class Search{ String city, Date arrivalDate, Date departureDate, Integer numberOfRooms, String roomType, Float minHotelRating, Float budgetMaxCostNight, String travelPreferences }
+class Offer{ Boolean available, Date travelPeriod }
+class SpecialOffer{ String competitorHotels, String deadline24Hour }
+class Booking{ String bookingIdentifier, Float price, String cityArea, Float hotelRating, String keyPreferences, Date cancellationDeadline }
+class PreliminaryBooking { }
+class FinalizedBooking { }
+class Hotel{ String city, String address, Boolean participating, Boolean competitor }
+class HotelChain{ }
+class RoomType{ Boolean availableForPeriod, Boolean fullyBooked }
+class Confirmation{ }
+
+PreliminaryBooking --|> Booking
+FinalizedBooking --|> Booking
+
+Traveller "1" -- "0..*" Booking : creates
+HBMS "1" -- "0..*" Offer : lists
+Traveller "1" -- "0..*" Search : performs
+Search "1" -- "0..*" Offer : resultsIn
+
+HotelChain "1" -- "0..*" Hotel : runs
+Hotel "1" -- "0..*" RoomType : offers
+Hotel "0..1" -- "0..1" SpecialOffer : competesWith
+
+Traveller "0..*" -- "0..*" FinalizedBooking : providesInfoFor
+HBMS "1" -- "0..*" SpecialOffer : sendsTo
+SpecialOffer "1" -- "0..*" Traveller : sentTo
+
+Hotel "1" -- "0..*" Confirmation : sends
+Traveller "1" -- "0..*" Confirmation : receives
+
+HBMS "1" -- "0..*" Booking : storesDataFor
+Hotel "1" -- "0..*" FinalizedBooking : confirms
+
+@enduml

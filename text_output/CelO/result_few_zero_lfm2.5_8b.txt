@@ -1,0 +1,73 @@
+@startuml
+
+class Organizer {
+    String FirstName
+    String LastName
+    String Email
+    String Username
+    String PostalAddress
+    String PhoneNumber
+    Boolean Suspended
+}
+class Attendee {
+    String FirstName
+    String LastName
+    String Email
+    String Username
+    Boolean AttendanceStatus
+}
+class Event {
+    String Kind
+    String Occasion
+    DateTime StartDateTime
+    DateTime EndDateTime
+    String InvitationStatus
+}
+class EventKind {
+    // reusable event type
+}
+class Location {
+    String Name
+    String Address
+}
+class Checklist {
+    List<Task> Tasks
+}
+class Task {
+    String Status
+    String Designation
+}
+class CardHolder {
+    String Name
+    Boolean Suspended
+}
+class Invoice {
+    Int Number
+    Double Discount
+    String Status
+}
+class InvoiceLine {
+    Int Number
+}
+class RefuelTurn {
+    Int RefuelTurnNumber
+}
+class GasStation {
+    String Name
+}
+class Pump {
+    String Type
+    Boolean InUse
+    Double RefillThreshold
+    Boolean Blocked
+}
+Event "1..*" Organizer
+Organizer "1" "0..*" Attendee
+EventKind "0..*" -> Event
+Location "0..*" Event
+Attendee "0..*" Event
+Checklist "1" Event
+Task "0..*" Checklist
+Attendee "0..*" Task
+
+@enduml

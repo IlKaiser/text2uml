@@ -1,0 +1,21 @@
+@startuml
+class Organizer{ String FirstName, String LastName, String EmailAddress, String PostalAddress, String PhoneNumber, String Password }
+class Attendee{ String FirstName, String LastName, String EmailAddress, String Password }
+class Event{ Date StartDateTime, Date EndDateTime, String Occasion, Location Location, EventKind KindOfEvent }
+class Location{ String Name, String Address }
+class EventKind{ String Name }
+class Task{ String Description }
+class AttendanceRecord{ Status}
+
+Organizer "1" -- "0..*" Event : manages >
+Location "1" -- "0..*" Event : is held at >
+EventKind "1" -- "0..*" Event : has kind >
+
+Organizer "1" -- "0..*" Attendee : invites >
+Attendee "1" -- "0..*" AttendanceRecord : records status for >
+Event "1" -- "0..*" AttendanceRecord : tracks attendance for >
+
+Event "1" -- "1..*" Task : includes checklist of >
+Task "1" -- "0..*" Attendee : assigned to >
+
+@enduml

@@ -1,0 +1,59 @@
+@startuml
+class SHAS{}
+class User{}
+class Owner{ String }
+class SmartHome{ String physicalAddress }
+class Room{}
+class Device{ String deviceIdentifier, Boolean activated, Boolean deactivated }
+class Sensor{ String }
+class Actuator{ String }
+class SensorReading{ double measuredValue, Date timestamp }
+class ControlCommand{ String name, Date timestamp, String status }
+class ActivityLog{}
+class AutomationRule{ Date created, Date edited, Boolean activated, Boolean deactivated, Date triggeredTimestamp }
+class Precondition{}
+class BooleanExpression{}
+class BooleanOperator{ String type }
+class RelationalTerm{}
+class Action{}
+
+' Inheritance relationships (Generalization)
+User <|-- Owner
+Device <|-- Sensor
+Device <|-- Actuator
+Precondition <|-- BooleanExpression
+
+' Associations and Cardinality
+SHAS "1" -- "0..*" SmartHome
+SHAS "1" -- "0..*" Device
+Owner "1" -- "0..*" SmartHome
+SmartHome "1" -- "1..*" Room
+Room "1" -- "0..*" Device
+
+Sensor "1" -- "0..*" SensorReading
+Actuator "1" -- "0..*" ControlCommand
+
+SHAS "1" -- "0..*" ActivityLog
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+SmartHome "1" -- "0..*" ActivityLog
+
+Owner "1" -- "0..*" AutomationRule
+SHAS "1" -- "0..*" AutomationRule
+
+AutomationRule "1" -- "1..*" Precondition
+AutomationRule "1" -- "0..*" Action
+ControlCommand "0..*" -- "0..*" Action
+AutomationRule "0..*" -- "0..*" AutomationRule
+
+' Relational Term links (Many-to-many references)
+RelationalTerm "0..*" -- "1..*" Room
+RelationalTerm "0..*" -- "0..*" Sensor
+RelationalTerm "0..*" -- "0..*" Actuator
+RelationalTerm "0..*" -- "0..*" SensorReading
+RelationalTerm "0..*" -- "0..*" ControlCommand
+
+BooleanExpression "1" -- "0..*" BooleanOperator
+RelationalTerm "1" -- "1..*" BooleanExpression
+
+@enduml

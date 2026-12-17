@@ -1,0 +1,78 @@
+@startuml
+class Home{
+}
+class Department{
+}
+class Room{
+}
+class Bed{
+}
+class Category{
+    String types
+    Double price
+}
+abstract class Person{
+    Date registrationDate
+    String abilitiesNeeds
+}
+class Inhabitant {
+}
+class Registration{
+}
+class Question{
+}
+class Stay{
+    String status
+    Date dateOfIntake
+    Double discount
+}
+class WaitingList{
+    Int position
+}
+class Proposal{
+    String status
+}
+class Assessment{
+}
+class ReAssessment{
+}
+class Invoice{
+    Double outstandingAmount
+    Double remainingAmount
+    String frequency
+    String status
+}
+class Payment{
+    Double amountPaid
+}
+class CreditNote{
+}
+class Representative{
+}
+
+Inhabitant --|> Person
+
+Home "1" -- "0..*" Department
+Department "1" -- "0..*" Room
+Room "1" -- "0..*" Bed
+Bed "0..*" -- "1" Category
+Inhabitant "1" -- "1" Bed
+Inhabitant "1" -- "1..*" Stay
+Stay "0..*" -- "1" Category
+Person "1" -- "1" Registration
+Registration "1" -- "0..*" Question
+Person "1" -- "1" Assessment
+Assessment "1" -- "1" Stay
+WaitingList "1" -- "1" Stay
+Person "0..*" -- "1" WaitingList
+Bed "1" -- "1" Proposal
+WaitingList "1" -- "0..*" Proposal
+Proposal "1" -- "1" Person
+ReAssessment "1" -- "1" Stay
+Stay "1..*" -- "0..*" Invoice
+Invoice "1" -- "0..*" Payment
+Invoice "1" -- "0..1" CreditNote
+Inhabitant -- "0..*" Invoice
+Representative -- "0..*" Invoice
+
+@enduml

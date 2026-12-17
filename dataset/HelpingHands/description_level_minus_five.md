@@ -1,0 +1,42 @@
+## Classes
+- H2S: operates many cities, each location independent
+- DistributionCenter
+- Resident: name, street address, phone number, email address(optional)
+- scheduled pickup: description, weekday requested, time 8:00–14:00
+- Item: description, dimensions, weight
+- NonPerishableFood
+- SecondHandArticle
+- RFID device
+- Category: standard list of 134 (baby clothing, women's winter boots, fridge, microwave)
+- PickupVehicle: storage space
+- VolunteerDriver: available days
+- PickupRoute: per weekday
+- H2SEmployee
+- FoodBank
+- Client: home address, neededCategories
+- Delivery
+
+## Relationships
+- H2S — DistributionCenter: 1 has 1 per location
+- H2S — PickupVehicle: 1 fleet of many
+- DistributionCenter — H2SEmployee: 1 employs many
+- Resident — scheduled pickup: 1 schedules 0..* online at website
+- Resident — Item: 1 provides 1..*
+- Resident — PickupRoute: many served by 1
+- scheduled pickup — Item: 1 includes 1..*
+- Item — SecondHandArticle: 1 is-a 0..1
+- Item — NonPerishableFood: 1 is-a 0..1
+- PickupVehicle — VolunteerDriver: 1 driven by 1 per available day
+- VolunteerDriver — PickupRoute: 1 drives 1 per weekday
+- PickupRoute — PickupVehicle: 1 for 1
+- PickupRoute — scheduled pickup: 1 covers many
+- VolunteerDriver — SecondHandArticle: 1 drops off many at DistributionCenter
+- VolunteerDriver — NonPerishableFood: 1 drops off many at FoodBank
+- H2SEmployee — SecondHandArticle: 1 examines/corrects many
+- SecondHandArticle — RFID device: 1 tagged with 1
+- SecondHandArticle — Category: many assigned 1
+- Client — Category: 1 indicates many needed
+- H2SEmployee — Client: 1 calls many daily, arranges Delivery
+- Delivery — SecondHandArticle: 1 delivers 1 to home address
+- Delivery — VolunteerDriver: many made by 1 before pickup route
+- DistributionCenter — Client: 1 serves many in some cities

@@ -1,0 +1,129 @@
+@startuml
+abstract class Tile{
+  String rightSide
+  String leftSide
+  String topSide
+  String bottomSide
+  String whiteColor
+  String blackColor
+  boolean isVisitedDuringGame
+}
+class HiddenTile {
+  String hiddenTarget
+  String landingOutcome
+}
+class ActionTile {
+  String playerUnknownPreLandingStatus
+  String firstCardDrawTrigger
+  String temporaryRegularTileState
+  int designerSpecifiedTurnCount
+}
+class RegularTile {
+  String nonActionState
+}
+
+class TileOApplication{
+  boolean designPhaseFirst
+  boolean playPhaseSecond
+  boolean maxOneActiveGame
+  boolean noPause
+  boolean noSave
+}
+class GameDesigner{
+  String wholeGameDefinition
+  String boardLayoutDefinition
+  String tilePlacement
+  String connectionPlacement
+  String hiddenTileIndication
+  String playerStartPositionIndication
+  String actionTileLocationIndication
+  String thirtyTwoCardDeckDefinition
+}
+class BoardGame{
+  boolean hiddenTileObjective
+  int twoToFourPlayers
+  boolean turnBasedPlay
+  boolean playerOneFirst
+  boolean playerTwo
+  boolean playerThreeOptional
+  boolean playerFourOptional
+}
+class GameBoard{
+  String layout
+  String placedTiles
+  String boardConnectionPieces
+}
+class ConnectionPiece{
+  String connectorBetweenTiles
+  String locationOnBoardOrInSparePile
+}
+class SpareConnectionPile{
+  int thirtyTwoSpareConnectionPieces
+}
+class ActionCardDeck{
+  int thirtyTwoActionCards
+  boolean firstCardAccess
+}
+class ActionCard{
+  String predefinedInstruction
+  boolean extraDieRollTurn
+  boolean connectTwoAdjacentTilesWithOneSpareConnectionPiece
+  boolean removeBoardConnectionPieceAndPlaceItInSparePile
+  boolean movePieceToArbitraryNonCurrentTile
+  boolean loseNextTurn
+}
+class Player{
+  int playerIdentity
+  boolean turnParticipant
+  boolean possibleWinner
+}
+class PlayingPiece{
+  String distinctColor
+  Tile currentTile
+  String movementAlongConnectedTiles
+}
+class Die{
+  String rollSourceForTurnMovementAndExtraTurnInstruction
+}
+class Turn{
+  Player currentPlayer
+  int dieRoll
+  String movement
+  String possibleLandingEffects
+  boolean possibleLostNextTurn
+}
+
+' Relations
+TileOApplication "1" -- "0..1" BoardGame
+GameDesigner "1" -- "1" BoardGame
+BoardGame "1" -- "1" GameBoard
+GameDesigner "1" -- "0..*" Tile
+GameDesigner "1" -- "0..*" ConnectionPiece
+GameBoard "1" -- "1..*" Tile
+Tile "1" -- "0..1" Tile
+ConnectionPiece "1" -- "2" Tile
+GameBoard "1" -- "0..*" ConnectionPiece
+BoardGame "1" -- "1" HiddenTile
+BoardGame "1" -- "0..*" ActionTile
+BoardGame "1" -- "2..4" Player
+Player "1" -- "1" PlayingPiece
+Player "1" -- "1" Tile
+PlayingPiece "1" -- "1" Tile
+BoardGame "1" -- "1" Die
+BoardGame "1" -- "0..*" Turn
+Turn "1" -- "1" Player
+Turn "1" -- "1" Die
+Turn "1" -- "1" PlayingPiece
+Player "1" -- "0..*" Tile
+Player "1" -- "0..1" HiddenTile
+Player "1" -- "0..*" ActionTile
+ActionTile "1" -- "1" RegularTile
+GameDesigner "1" -- "1" ActionCardDeck
+ActionCardDeck "1" -- "32" ActionCard
+ActionCard "0..*" -- "1" Die
+ActionCard "0..*" -- "1" ConnectionPiece
+ActionCard "0..*" -- "1" PlayingPiece
+ActionCard "0..*" -- "1" Turn
+SpareConnectionPile "1" -- "32" ConnectionPiece
+
+@enduml

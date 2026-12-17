@@ -1,0 +1,42 @@
+@startuml
+
+class BTMS {
+    String SystemName
+}
+class Driver {
+    Int ID
+    String Name
+    Boolean SickLeave
+}
+class Bus {
+    String LicencePlate
+    Boolean InRepairShop
+}
+class Route {
+    Int Number
+}
+class Shift {
+    String Type
+}
+class CityStaff {
+    String Name
+}
+class DayAssignment {
+    Date Day
+}
+class Schedule {
+    Date Day
+}
+
+BTMS "1" -- "0..*" Driver
+BTMS "1" -- "0..*" Bus
+CityStaff "1" -- "0..*" DayAssignment
+DayAssignment "0..*" -- "1" Route
+DayAssignment "0..*" -- "1..*" Bus
+Route "1" -- "1..*" Shift
+CityStaff "1" -- "0..*" Schedule
+Schedule "0..*" -- "1" Shift
+Schedule "0..*" -- "1" Driver
+Schedule "0..*" -- "1" Bus
+
+@enduml

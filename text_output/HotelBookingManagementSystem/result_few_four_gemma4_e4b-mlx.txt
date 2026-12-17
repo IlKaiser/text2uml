@@ -1,0 +1,20 @@
+@startuml
+class Traveller{ String Name }
+class BillingInformation{ String CompanyName, String Address }
+class HotelChain{ String ChainName }
+class Hotel{ String HotelAddress, Int Rating }
+class RoomType{ String Type}
+class SpecialOffer{ String Price, Date Deadline}
+class PreliminaryBooking{ String BookingIdentifier}
+class Booking{ String PaymentMethod, Boolean IsPrePaid}
+
+Traveller "1" -- "1" BillingInformation
+HotelChain "1" -- "0..*" Hotel
+Hotel "1" -- "0..*" RoomType
+Traveller "0..*" -- "0..*" PreliminaryBooking
+PreliminaryBooking "1" -- "1" SpecialOffer
+PreliminaryBooking "1" -- "1" Hotel
+Traveller "0..*" -- "0..*" Booking
+Booking "1" -- "1" Hotel
+
+@enduml

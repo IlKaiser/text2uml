@@ -1,0 +1,48 @@
+@startuml
+
+class Conan {
+    String Name
+}
+class Center {
+    String Name
+    String Address
+}
+class Room {
+    Int Number
+    Int MaximumCapacity
+}
+class Person {
+    String FirstName
+    String FamilyName
+    Date BirthDate
+}
+class Member {}
+class Prospect {}
+class Trainer {
+    String Diploma
+}
+class Intern {}
+class Session {
+    Date Date
+    Time StartingHour
+}
+class IndividualSession {}
+class GroupSession {
+    String Type
+}
+
+Person <|-- Member
+Person <|-- Prospect
+Member <|-- Trainer
+Trainer <|-- Intern
+Session <|-- IndividualSession
+Session <|-- GroupSession
+
+Conan "1..1" -- "0..*" Center
+Conan "1..1" -- "0..*" Trainer
+Center "1..1" -- "1..*" Room
+Room "1..1" -- "0..*" Session
+Person "0..*" -- "0..*" Session
+Trainer "1..1" -- "0..*" GroupSession
+
+@enduml

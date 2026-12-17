@@ -1,0 +1,34 @@
+@startuml
+class Book{ String Title, String Author, Date PublicationDate }
+class Page{ String Content }
+class Customer {
+    String Name
+    String email
+}
+class InsurancePolicy { String Type, Double MonthlyPrice, Double YearlyPrice }
+class Contract { String Status, String InvoiceFrequency }
+class Invoice { Int Number, Double Discount, String status }
+class Broker { String Name }
+class Claim { Double CompensationTotal, Double calculateCompensationSum() }
+class ClaimCase { String Status, String CompensationDecision }
+class Report {}
+class Estimator { String AreaOfExpertise }
+class CompensationPayment { Date PaymentDate }
+class Doctor { String Name }
+class Patient {}
+class GasStation { String Name }
+class Pump { String Type, Boolean InUse, Double RefillThreshold, Boolean Blocked }
+class RefuelTurn { Int RefuelTurnNumber }
+class CashTurn {}
+class Illness { String PriorityScore }
+class Consent { Boolean Given }
+
+Customer "1" -- "0..*" Contract
+Contract "1" -- "0..*" Invoice
+Contract "1" -- "0..*" ClaimCase
+Customer "1" -- "0..*" Claim
+Claim "1" -- "0..*" ClaimCase
+Estimator "0..*" -- "0..*" ClaimCase
+Patient "1" -- "0..*" Doctor
+Doctor "0..*" -- "1..*" Patient
+@enduml

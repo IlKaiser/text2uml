@@ -1,0 +1,61 @@
+@startuml
+
+class EHome2020 {
+    String Prototype
+    String TargetPlatform
+    String Environment
+}
+class Company {
+    String Size
+    String ProjectManager
+}
+class HomeTec {
+    String Domain
+    String Location
+}
+class SensorController {}
+class Sensor {
+    String VendorId
+    String Description
+    String Unit
+    Float Threshold
+    Float LastValue
+}
+class TemperatureSensor {
+    Float Min
+    Float Max
+}
+class PowerSensor {
+    Float TotalPowerConsumption
+}
+class Apartment {
+    String Address
+    String EmailAddress
+}
+class Room {
+    String Description
+}
+class Inhabitant {
+    String Username
+    String Password
+    Boolean AdministrativeRights
+}
+class Value {
+    Date Timestamp
+    Float Value
+}
+class EMonitor {}
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+Sensor "0..*" -- "1..1" SensorController
+SensorController "1..1" -- "1..1" Apartment
+Apartment "1..1" -- "1..*" Inhabitant
+Apartment "1..1" -- "2..*" Room
+Sensor "0..*" -- "1..1" Room
+Inhabitant "0..*" -- "0..*" Sensor
+Sensor "1..1" -- "0..*" Value
+EMonitor "0..*" -- "1..1" EHome2020
+
+@enduml

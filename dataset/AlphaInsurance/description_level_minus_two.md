@@ -1,0 +1,33 @@
+## Classes
+- Alpha Insurance: insurance company
+- Customer/Client: file, profile, account, trustworthy
+- Broker: first account manager, registered
+- Help desk
+- Head office
+- Insurance policy/product: type, price, coverage, invoiced monthly/yearly
+- Contract/Offer: preliminary, signed both parties, in person/email
+- Invoice
+- Claim: for compensation
+- Claim case: approved; material damage, physical damage
+- Case file: complete
+- Estimator: area of expertise
+- Report: stored in database ≥1yr after payment, legal
+- Compensation decision: eligible costs, (partial) refund
+- Compensation: sum, paid
+- Supplied documents
+
+## Relationships
+- Alpha Insurance provides policies to clients
+- Broker assigned to follow customer file
+- Help desk traces first account manager via contract
+- Customer indicates policy type(s)
+- Broker assesses profile on spot OR sends file to head office
+- Offer made to customer (new/existing) after profile assessed & trustworthy
+- Customer agrees → contract signed both parties
+- Client enjoys coverage, invoiced per price of product
+- Customer sends claim on insured event
+- Company opens one/several claim cases
+- Case file sent to estimators by expertise
+- Estimator reports → decide claim case approved
+- Approval registers compensation decision
+- Compensation calculated for supplied documents, paid to customer account

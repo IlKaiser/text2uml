@@ -1,0 +1,28 @@
+@startuml
+class User{ ID, name, address }
+class RegularUser{ }
+class BusinessUser{ VAT number }
+class Song{ title, year, length, genre }
+class Single{ }
+class Hit{ }
+class Album{ }
+class Suggestion{ }
+class Artist{ name, date_of_birth, URL }
+
+' Inheritance (Overlapping)
+User <|-- RegularUser
+User <|-- BusinessUser
+
+' Relationships
+Artist "1" -- "0..*" Song : belongs to
+BusinessUser "0..*" -- "0..*" Song : uploads
+RegularUser "0..*" -- "0..*" Single : buys
+Album "1" -- "1..*" Hit : composed of
+RegularUser "0..*" -- "1..*" Album : composes
+Album "1" -- "0..*" Suggestion : turned into
+
+' Specialization (Song is Single or Hit)
+Song <|-- Single
+Song <|-- Hit
+
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+class School{ String name }
+class Teacher{ String firstName, String lastName, String email }
+class Student{ String firstName, String lastName }
+class Room { String name }
+class Classroom { String name, Integer capacity }
+class GeneralRoom { String name, Real size }
+class ClassGroup { String name }
+
+' Inheritance: Classroom and GeneralRoom are specialized types of Room
+Room <|-- Classroom
+Room <|-- GeneralRoom
+
+' Relations
+
+' Student attends School (1..1)
+Student "1" -- "1..*" School : attends >
+
+' Teacher teaches at School (Association with attribute 'hours')
+Teacher "0..*" -- "0..3" School : teaches > { String hours }
+
+' Principal relationship (School has exactly one principal, who is a teacher. Teacher can only be principal of one school.)
+School "1" -- "1" Teacher : principal >
+
+' School has many Rooms
+School "1" -- "1..*" Room : has >
+
+' ClassGroup and Student (10..31)
+ClassGroup "1" -- "10..31" Student : contains >
+
+' ClassGroup and Classroom (1..1 on both sides)
+ClassGroup "1" -- "1" Classroom : assigned to >
+
+@enduml

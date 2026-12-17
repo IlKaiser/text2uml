@@ -1,0 +1,29 @@
+@startuml
+class Driver{ String firstName, String lastName }
+class Location{ String address }
+abstract class Vehicle{ String vehicleNumber }
+class Truck extends Vehicle{ String weight }
+class Car extends Vehicle{ String numberOfSeats }
+class Van extends Vehicle{}
+class Order{ String dateOfExecution }
+
+' Relationships (Inheritance)
+Truck --|> Vehicle
+Car --|> Vehicle
+Van --|> Vehicle
+
+' Relationships (Associations and Cardinality)
+
+' Locations consist of drivers/vehicles (Aggregation implied by text structure)
+Location "0..*" -- "1..*" Driver
+Location "0..*" -- "0..*" Vehicle
+
+' Order relationships
+Order "1..1" -- "1..1" Location : origin
+Order "1..1" -- "1..1" Location : destination
+Driver "0..1" -- "1..1" Order
+
+' Driver/Vehicle assignment
+Driver "0..1" -- "0..1" Vehicle
+
+@enduml

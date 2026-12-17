@@ -1,0 +1,24 @@
+@startuml
+class HospitalHouseMD{}
+class Patient{ symptoms(rare, unexplainable) }
+class Doctor{}
+class HeadDoctor{
+}
+class Nurse{}
+class Diagnosis{}
+class Illness{ priorityscore(high/low) }
+class Treatment{ stage(1/2/3), executed }
+class Consent{}
+
+HeadDoctor --|> Doctor
+
+Patient "1..*" -- "0..*" Doctor : assigned
+Doctor "1..*" -- "0..*" Diagnosis : makes
+HeadDoctor "1..*" -- "0..*" Diagnosis : approves
+Illness "1" -- "0..*" Treatment : has_database_of
+Treatment "0..*" -- "1..*" Diagnosis : applied_to
+Patient "1" -- "0..*" Consent : gives
+
+Nurse "0..*" -- "0..*" Patient : checks
+
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+class WebPortal{ String versionNumber, String URL }
+class Building{ ID, name, energyClass, address, yearOfConstruction, description }
+abstract class Entry {
+    String name
+    Boolean public_released
+}
+class TextualEntry extends Entry {
+    String information
+}
+class NumberEntry extends Entry {
+    Float floatingPoint
+    String unit
+}
+class Image{ String fileName, String profilePhoto }
+class User{ String userName, String email, String password, Boolean activated }
+abstract class Administrator extends User {
+    String idCardNumber
+}
+class Visitor
+class Comment{
+    // No attributes specified beyond the relationship context
+}
+class UseCase
+
+WebPortal "1" -- "0..*" Building
+Building "1" -- "0..*" Entry
+Entry "1" -- "0..*" Visitor
+Building "1" -- "0..*" Image
+User "1" -- "0..*" Comment
+Administrator "1" -- "0..*" Comment
+
+' Inheritance relationships (Generalization)
+Administrator <|-- User
+Entry <|-- TextualEntry
+Entry <|-- NumberEntry
+
+@enduml

@@ -1,0 +1,82 @@
+@startuml
+
+class User {
+    String Username
+    String Password
+}
+class Player {
+    Int Lives
+    Int TotalScore
+    Int HighScore
+}
+class Admin {}
+class Game {
+    String Name
+    Double MinBallSpeedX
+    Double MinBallSpeedY
+    Double SpeedIncreaseFactor
+    Double BallSpeedIncreaseFactor
+    Double MaxPaddleLength
+    Double MinPaddleLength
+    Int CurrentLevel
+    Int NrBlocksPerLevel
+    Boolean Published
+    Boolean Saved
+    Boolean Paused
+}
+class HallOfFame {
+    String MostRecentEntry
+    Int HighScore
+}
+class HallOfFameEntry {}
+class Block {
+    String Color
+    Int Points
+    Int GridHorizontalPosition
+    Int GridVerticalPosition
+}
+class Level {
+    Int Number
+    Boolean IsRandom
+    Int BlocksCount
+}
+class Ball {
+    Double Speed
+    Double BallDirectionX
+    Double BallDirectionY
+    Double CurrentBallX
+    Double CurrentBallY
+}
+class Paddle {
+    Double CurrentPaddleLength
+    Double CurrentPaddleX
+    Double CurrentPaddleY
+}
+class PlayArea {
+    Double Top
+    Double Bottom
+    Double Side
+    Double Center
+}
+class PlayedGame {}
+class PlayedBall {}
+class PlayedPaddle {}
+class PlayedBlockAssignment {}
+
+User "1..1" -- "1..1" Player
+User "1..1" -- "0..1" Admin
+Admin "1..1" -- "0..*" Game
+Game "1..1" -- "1..1" HallOfFame
+HallOfFame "1..1" -- "0..*" HallOfFameEntry
+HallOfFameEntry "0..*" -- "1..1" Player
+Game "1..1" -- "1..*" Level
+Game "1..1" -- "1..*" Block
+Level "1..1" -- "1..*" Block
+Player "1..1" -- "0..*" PlayedGame
+PlayedGame "1..1" -- "1..1" Game
+PlayedGame "1..1" -- "1..1" PlayedBall
+PlayedGame "1..1" -- "1..1" PlayedPaddle
+PlayedGame "1..1" -- "0..*" PlayedBlockAssignment
+PlayedGame "1..1" -- "1..1" PlayArea
+
+@enduml

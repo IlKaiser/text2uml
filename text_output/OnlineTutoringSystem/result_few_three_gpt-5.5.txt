@@ -1,0 +1,72 @@
+@startuml
+
+class User {
+    String Name
+    String Email
+}
+class Student {}
+class Tutor {
+    String BankAccount
+}
+class Subject {
+    String Name
+}
+class TutoringOffer {
+    String LevelOfExpertise
+    Double HourlyPrice
+}
+class AvailabilitySlot {
+    String DayOfWeek
+    Time StartTime
+    Time EndTime
+}
+class TutoringRequest {
+    String Level
+    DateTime TargetDateTime
+    DateTime OfferedDateTime
+    String Status
+}
+class TutoringSession {
+    DateTime StartDateTime
+    DateTime EndDateTime
+    String Status
+    Double Price
+    Double DiscountPercentage
+}
+class Payment {
+    Double Amount
+    String Method
+    Date PaymentDate
+}
+class Cancellation {
+    DateTime CancellationDateTime
+    Double PenaltyPercentage
+    Double DiscountPercentage
+}
+class Award {
+    Int Month
+    Int Year
+}
+
+User <|-- Student
+User <|-- Tutor
+Tutor "1..1" -- "0..*" TutoringOffer
+Subject "1..1" -- "0..*" TutoringOffer
+Tutor "1..1" -- "0..*" AvailabilitySlot
+Student "1..1" -- "0..*" TutoringRequest
+Tutor "1..1" -- "0..*" TutoringRequest
+TutoringOffer "1..1" -- "0..*" TutoringRequest
+Student "1..1" -- "0..*" TutoringSession
+Tutor "1..1" -- "0..*" TutoringSession
+TutoringOffer "1..1" -- "0..*" TutoringSession
+TutoringRequest "0..1" -- "0..1" TutoringSession
+TutoringSession "0..1" -- "0..*" TutoringSession
+TutoringSession "1..1" -- "0..1" Payment
+Student "1..1" -- "0..*" Payment
+TutoringSession "1..1" -- "0..1" Cancellation
+Student "0..1" -- "0..*" Cancellation
+Tutor "0..1" -- "0..*" Cancellation
+Tutor "1..1" -- "0..*" Award
+Subject "1..1" -- "0..*" Award
+
+@enduml

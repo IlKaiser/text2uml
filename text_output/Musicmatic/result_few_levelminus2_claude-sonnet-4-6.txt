@@ -1,0 +1,48 @@
+@startuml
+
+class Musicmatic {
+    String WebsiteURL
+    String DatabaseInfo
+}
+class Song {
+    String Title
+    Int Year
+    Int Length
+    String Genre
+}
+class Artist {
+    String Name
+    Date DateOfBirth
+    String WikipediaURL
+    String AdditionalInfo
+}
+class Single {}
+class Hit {
+    Int TrackNumber
+}
+class Album {}
+class User {
+    String ID
+    String Name
+    String Address
+}
+class RegularUser {}
+class BusinessUser {
+    String VATNumber
+}
+class Suggestion {}
+
+Song "0..*" -- "1..1" Artist
+Single "1..1" -- "1..1" Song
+Hit "1..1" -- "1..1" Song
+Album "1..1" -- "1..*" Hit
+BusinessUser "1..1" -- "0..*" Single
+RegularUser "1..1" -- "0..*" Single
+RegularUser "1..1" -- "0..*" Album
+Album "0..*" -- "0..*" Suggestion
+Suggestion "0..*" -- "0..*" RegularUser
+Musicmatic "1..1" -- "0..*" User
+User <|-- RegularUser
+User <|-- BusinessUser
+
+@enduml

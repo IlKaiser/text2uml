@@ -1,0 +1,51 @@
+@startuml
+class EuropeanUnion{}
+class ScienceConnect{}
+class ResearchDatabase{}
+class Person{ personID, phoneNumber, researchTopicKeywords }
+class ResearchInstitution{ institutionCode }
+class ScientificArticle{ DOI, title }
+class Authorship{}
+class PeerReviewedPaper{ citationCount }
+class TechnicalReport{}
+class Publisher{ name }
+class Journal{ impactFactor, subscriptionTarget }
+
+ScientificArticle <|-- PeerReviewedPaper
+ScientificArticle <|-- TechnicalReport
+
+EuropeanUnion "1..1" -- "1..1" ResearchDatabase
+ScienceConnect "1..1" -- "1..1" ResearchDatabase
+
+ResearchDatabase "1" -- "0..*" Person
+ResearchDatabase "1" -- "0..*" ResearchInstitution
+ResearchDatabase "1" -- "0..*" ScientificArticle
+ResearchDatabase "1" -- "0..*" Publisher
+ResearchDatabase "1" -- "0..*" Journal
+
+ResearchInstitution "1" -- "0..*" Person
+Person "1" -- "1..0..*" Authorship
+Authorship "1" -- "1..1" ScientificArticle
+
+ScientificArticle "1" -- "1..*" Authorship
+Authorship "1" -- "1" ScientificArticle
+
+ScientificArticle "1" -- "0..1" PeerReviewedPaper
+PeerReviewedPaper "1" -- "1" ScientificArticle
+
+ScientificArticle "1" -- "0..1" TechnicalReport
+TechnicalReport "1" -- "1" ScientificArticle
+
+Person "0..*" -- "0..*" PeerReviewedPaper
+PeerReviewedPaper "0..*" -- "0..*" Person
+
+ResearchInstitution "1" -- "0..*" TechnicalReport
+TechnicalReport "1" -- "1" ResearchInstitution
+
+Publisher "1" -- "0..*" Journal
+Journal "1" -- "1" Publisher
+
+ResearchInstitution "0..*" -- "0..*" Journal
+Journal "0..*" -- "0..*" PeerReviewedPaper
+
+@enduml

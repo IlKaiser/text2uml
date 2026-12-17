@@ -1,0 +1,153 @@
+@startuml
+
+class H2S {
+    String Name
+}
+class Location {
+    String Name
+}
+class City {
+    String Name
+}
+class Resident {
+    String Name
+    String PhoneNumber
+    String EmailAddress
+}
+class Client {
+    String Name
+    String PhoneNumber
+    String EmailAddress
+}
+class PersonInNeed {
+    String Identifier
+}
+class Item {
+    String InitialDescription
+    Integer Dimensions
+    Integer Weight
+}
+class Article {
+    Boolean IsUsable
+    String RFIDTagID
+    String QualityStatus
+    String CorrectedDescription
+    String CategoryName
+}
+class Food {
+    String Type
+}
+class Pickup {
+    Date ScheduledDate
+    Time ScheduledTime
+    String RequestedWeekday
+}
+class StreetAddress {
+    String Street
+    String City
+    String PostalCode
+}
+class Building {
+}
+class Website {
+    String URL
+}
+class Vehicle {
+    String VehicleID
+    Integer StorageSpace
+}
+class Route {
+    Date RouteDate
+    Time StartTime
+    Time EndTime
+}
+class Volunteer {
+    String Name
+    String VolunteerID
+}
+class Driver {
+    Set<String> AvailableDays
+}
+class DistributionCenter {
+    String Name
+}
+class FoodBank {
+    String Name
+}
+class Employee {
+    String Name
+    String EmployeeID
+}
+class Category {
+    String Name
+}
+class Delivery {
+    Date DeliveryDate
+    Time DeliveryTime
+}
+class PickupAndDeliveryService {
+    String Name
+}
+class ClientDeliveryService {
+    String Name
+}
+
+Item <|-- Article
+Item <|-- Food
+Volunteer <|-- Driver
+
+H2S "1" -- "1..*" Location
+H2S "1" -- "1..*" City
+H2S "1" -- "0..*" Resident
+H2S "1" -- "0..*" Client
+H2S "1" -- "0..*" PersonInNeed
+H2S "1" -- "0..*" Vehicle
+H2S "1" -- "0..*" Employee
+H2S "1" -- "0..*" Volunteer
+H2S "1" -- "1..*" DistributionCenter
+H2S "1" -- "0..*" FoodBank
+H2S "1" -- "1" PickupAndDeliveryService
+
+Location "1" -- "1" City
+
+Resident "1" -- "1" City
+Resident "1" -- "0..*" Pickup
+Resident "1" -- "1" StreetAddress
+Resident "1" -- "1" Website
+Resident "0..*" -- "1" PickupAndDeliveryService
+
+Client "1" -- "1" StreetAddress
+Client "0..*" -- "1" ClientDeliveryService
+Client "1" -- "0..*" Category
+
+Pickup "1" -- "1" Building
+Pickup "1" -- "1..*" Item
+
+StreetAddress "1" -- "1" Building
+
+Vehicle "1" -- "0..*" Route
+Route "1" -- "1..*" Pickup
+
+Driver "1" -- "0..*" Route
+Driver "1" -- "0..*" Pickup
+Driver "1" -- "0..*" Delivery
+Driver "1" -- "1" Vehicle
+Volunteer "1" -- "1" Website
+
+DistributionCenter "1" -- "0..*" Employee
+DistributionCenter "1" -- "0..*" Article
+DistributionCenter "1" -- "0..*" ClientDeliveryService
+
+FoodBank "1" -- "0..*" Food
+
+Employee "1" -- "0..*" Article
+Employee "1" -- "0..*" Client
+Employee "1" -- "0..*" Delivery
+
+Article "0..*" -- "1" Category
+
+Delivery "1" -- "1" StreetAddress
+Delivery "1" -- "1..*" Article
+Delivery "0..*" -- "1" Client
+
+@enduml

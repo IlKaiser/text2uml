@@ -1,0 +1,26 @@
+@startuml
+class Cinema{ String Name }
+class Theatre{ String Name, Integer Capacity }
+class Movie{ String Title, Genre }
+class MovieCopy{ String CopyID, Boolean IsPrimaryLocation }
+class Show{ Date ShowDate, Time StartTime }
+class SeatReservation{ ReservationID, Status}
+class Ticket{ TicketID, PurchaseMethod}
+class CreditCard{ CardNumber, ExpiryDate}
+
+Cinema "1" -- "*" Theatre: has
+Cinema "1" -- "*" MovieCopy: owns
+
+Theatre "1" -- "*" Show: hosts
+Movie "1" -- "*" Show: is_for
+
+Show "1" -- "1" Theatre: takes_place_in
+Show "1" -- "1" Movie: features
+
+SeatReservation "1" -- "1" Show: for
+CreditCard "1" -- "1" SeatReservation: used_by
+
+Ticket "1" -- "*" Show: is_for
+Theatre "1" -- "*" Ticket: provides_seats
+
+@enduml

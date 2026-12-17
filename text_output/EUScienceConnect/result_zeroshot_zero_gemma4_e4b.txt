@@ -1,0 +1,20 @@
+@startuml
+class Person{personID, phoneNumber, keywords}
+class ResearchInstitution{institutionCode}
+class ScientificArticle{DOI, title, abstract}
+class PeerReviewedPaper{citationCount}
+class TechnicalReport{}
+class Publisher{name}
+class Journal{name, impactFactor}
+
+ScientificArticle <|-- PeerReviewedPaper
+ScientificArticle <|-- TechnicalReport
+
+Person "1" -- "1" ResearchInstitution
+Person "0..*" -- "0..*" ScientificArticle
+Person "0..*" -- "0..*" PeerReviewedPaper
+TechnicalReport "0..*" -- "1" ResearchInstitution
+Publisher "1" -- "0..*" Journal
+Journal "0..*" -- "0..*" ResearchInstitution
+PeerReviewedPaper "0..*" -- "0..1" Journal
+@enduml

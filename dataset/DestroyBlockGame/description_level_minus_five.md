@@ -1,0 +1,37 @@
+## Classes
+- DestroyBlock application
+- User: username(unique), password; admin mode/play mode
+- Player: password
+- Admin: password
+- Game: name(unique), minimum speed, speed increase factor, maximum length, minimum length, published
+- HallOfFame
+- Block: color, points(1..1000), number of blocks
+- Level: level number(1..99), random, number of blocks shown
+- GridPosition: grid position x/y (e.g. 1/1)
+- Ball: speed, direction
+- Paddle: length
+- PlayArea
+- Score: totalScore
+- Life
+
+## Relationships
+- DestroyBlock application—Game: 1 app to 0..* games
+- User—Player: 1 user always 1 player
+- User—Admin: 1 user optionally 0..1 admin
+- Admin—Game: 1 admin creates/designs 0..* games; 1 game exactly 1 admin
+- Player—Game: 1 player plays 0..* games (same game multiple times); 1 game by many players; 1 game at a time
+- Game—HallOfFame: 1 game 1 own hall of fame
+- Player—HallOfFame: many players compete for 1 hall of fame
+- Game—Block: 1 game defined by many blocks
+- Game—Level: 1 game 1..99 levels
+- Level—Block: 1 level many blocks (same number each)
+- Block—GridPosition: 1 block in 1 grid position
+- Game—Ball: 1 game 1 ball
+- Game—Paddle: 1 game 1 paddle
+- Player—Paddle: 1 player moves 1 paddle
+- Game—PlayArea: 1 game 1 play area
+- Ball—PlayArea: 1 ball bounces off top+2 side walls; bottom wall out-of-bounds loses 1 life
+- Ball—Block: 1 ball hits 1 block, disappears; last block advances next level
+- Player—Life: 1 player starts 3 lives per game
+- Player—Score: 1 player earns 1 total score; scores points of hit block
+- Score—HallOfFame: 1 total score displayed in 1 hall of fame

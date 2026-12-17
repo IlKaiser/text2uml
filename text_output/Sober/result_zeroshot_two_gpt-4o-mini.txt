@@ -1,0 +1,21 @@
+@startuml
+
+class Sober{ String Name }
+class Taxi{ String LicensePlate, String Status }
+class Customer{ String Name, String ContactInfo }
+class RideHail{ DateTime PickUpTime, DateTime DropOffTime, String PickUpLocation, String DropOffLocation, Duration RideDuration, Double Distance, Integer NumberOfPassengers, Double Fee, String RequestType }
+class RideShare{ DateTime PickUpTime, DateTime DropOffTime, String PickUpLocation, String DropOffLocation, Duration RideDuration, Double Distance, Double NegotiatedFee }
+class CarOwner{ String Name, String ContactInfo }
+class Accident{ DateTime AccidentDate, String Location, Double DamageAmount }
+
+Sober "1..1" -- "0..*" Taxi
+Sober "1..1" -- "0..*" Customer
+Sober "1..1" -- "0..*" CarOwner
+Taxi "1..1" -- "0..*" RideHail
+Taxi "1..1" -- "0..*" RideShare
+Taxi "1..1" -- "0..*" Accident
+CarOwner "1..1" -- "0..*" Taxi
+RideHail "0..*" -- "1..*" Customer
+RideShare "0..*" -- "1..*" Customer
+
+@enduml

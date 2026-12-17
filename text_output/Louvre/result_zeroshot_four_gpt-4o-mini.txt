@@ -1,0 +1,34 @@
+@startuml
+
+class LouvreMuseum{ String Location, String Size }
+class Museum{ String Name }
+class Room{ String RoomNumber, String Size }
+class Exhibition{ String Title, String Advancement, Date OpeningDate }
+class PlanningPhase{ Date StartDate, String Duration }
+class Staff{ String Name }
+class Location{ String Description, String Type }
+class Coordinator{ String Name }
+class Employee{ String Name, String Role }
+class Item{ String Name, String Type, String Period }
+class Collector{ String Name }
+class Piece{ String Description }
+class Coaching{ String Relationship }
+
+LouvreMuseum "1..1" -- "0..*" Museum
+Museum "1..1" -- "0..*" Room
+Museum "1..*" -- "0..*" Exhibition
+Exhibition "1..1" -- "1..1" PlanningPhase
+Exhibition "0..*" -- "0..*" Room
+Exhibition "1..1" -- "1..1" Coordinator
+Staff "1..*" -- "0..*" Exhibition
+Location "1..*" -- "0..*" Exhibition
+Location "1..1" -- "0..*" Location
+Location "0..*" -- "0..*" Room
+Location "0..*" -- "0..*" Museum
+Employee "1..1" -- "0..*" Coaching
+Employee "1..1" -- "1..*" Staff
+Exhibition "1..*" -- "0..*" Item
+Item "1..1" -- "0..*" Piece
+Collector "1..*" -- "0..*" Piece
+
+@enduml

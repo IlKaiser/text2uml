@@ -1,0 +1,45 @@
+## Classes
+- Alpha Insurance: insurance company
+- Customer/Client: file, profile, trustworthy, account
+- Broker: first account manager, registered
+- Insurance policy/product: type, price, coverage
+- Contract/Offer: preliminary, signed both parties, monthly/yearly
+- Help desk
+- Head office
+- Invoice
+- Claim: for compensation
+- Claim case: material damage, physical damage, approved
+- Case file: complete
+- Estimator: area of expertise
+- Report: stored ≥1yr after payment, legal
+- Compensation decision: eligible costs, partial refund
+- Compensation: sum, paid
+- Supplied document
+- Database
+
+## Relationships
+- Alpha Insurance provides Customer insurance policies
+- Broker assigned/follows Customer file, first account manager, registered in system
+- Help desk traces Broker via Contract, serves Customer on call
+- Customer indicates insurance policy type to Broker
+- Broker assesses Customer profile on spot
+- Broker sends Customer file to Head office for analysis
+- Head office assesses Customer profile
+- Offer made to Customer in person/email, also existing Customer
+- Offer on insurance product
+- Customer agrees Offer, Contract signed both parties
+- Contract gives Client coverage
+- Client invoiced per insurance product price
+- Invoice monthly/yearly per Contract choice
+- Customer sends Claim for compensation
+- Alpha Insurance opens Claim case from Claim
+- Claim case has Case file
+- Case file sent to Estimator for assessment
+- Claim case assessed by Estimator per expertise
+- Estimator issues Report
+- Report decides Claim case approved
+- Approved Claim case registers Compensation decision
+- Compensation decision stipulates eligible costs/refund for Supplied document
+- Compensation sum calculated for Supplied document
+- Compensation paid to Customer account
+- Report stored in Database

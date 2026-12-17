@@ -1,0 +1,90 @@
+@startuml
+
+class Home {
+    String Name
+}
+class Department {
+    String Name
+}
+class Room {
+    String Number
+}
+class Bed {
+    String Number
+}
+class Category {
+    String Type
+    Double Price
+}
+class Inhabitant {
+    String InhabitantNumber
+    String Representative
+}
+class Stay {
+    String State
+    Date IntakeDate
+    String InvoiceFrequency
+}
+class Person {
+    String BasicIdentification
+    Date RegistrationDate
+    String EatingAbility
+    String DressingAbility
+    String PersonalCareAbility
+    String DefinedStayType
+}
+class Registration {
+    String BasicIdentificationData
+    Date RegistrationDate
+}
+class Assessment {
+    String Questions
+    String ResultType
+    Boolean Reassessment
+}
+class WaitingList {
+    String TypeOfStay
+}
+class Proposal {
+    String State
+    Date ProposalDate
+    Date ResponseDeadline
+}
+class Invoice {
+    Double OutstandingAmount
+    Double RemainingAmount
+    String State
+    Boolean Resent
+    Boolean Correctable
+}
+class Payment {
+    Date PaymentDate
+    Double AmountPaid
+}
+class CreditNote {
+    Double Amount
+    Date RefundDate
+}
+
+Home "1" -- "0..*" Department
+Home "1" -- "0..*" Category
+Department "1" -- "0..*" Room
+Room "1" -- "0..*" Bed
+Bed "0..*" -- "1" Category
+Person "1" -- "0..1" Inhabitant
+Inhabitant "1" -- "1..*" Stay
+Stay "1" -- "1" Bed
+Stay "0..*" -- "1" Category
+Person "1" -- "1" Registration
+Person "1" -- "1..*" Assessment
+Person "0..*" -- "1" WaitingList
+Category "1" -- "1" WaitingList
+WaitingList "1" -- "0..*" Proposal
+Person "1" -- "0..*" Proposal
+Bed "1" -- "0..*" Proposal
+Stay "1" -- "0..*" Invoice
+Inhabitant "1" -- "0..*" Invoice
+Invoice "1" -- "0..*" Payment
+Invoice "1" -- "0..1" CreditNote
+
+@enduml

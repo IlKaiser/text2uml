@@ -1,0 +1,43 @@
+@startuml
+class Kinepolis{}
+class Cinema{ String name}
+class Town{}
+class Theatre{}
+class Seat{ String seatNumber}
+class Show{ Date day, Time startTime, Date publicationDate}
+class Movie{}
+class Copy{ String location}
+class Reservation{}
+class Ticket{}
+class Offer{ Date expirationDate}
+class FreeTicket{}
+class Customer{}
+class CreditCard{}
+class TicketingDesk{}
+class Display{}
+
+Kinepolis "1" -- "0..*" Cinema
+Town "0..*" -- "0..*" Cinema
+Cinema "1" -- "0..*" Theatre
+Theatre "1" -- "0..*" Seat
+Theatre "1" -- "0..*" Show
+Movie "1" -- "0..*" Copy
+Copy "1" -- "0..*" Theatre
+
+Show "1" -- "0..*" Reservation
+Customer "0..*" -- "0..*" Reservation
+Seat "0..*" -- "0..*" Reservation
+Reservation "1" -- "1" CreditCard
+
+Show "1" -- "0..1" Offer
+Customer "1" -- "0..1" FreeTicket
+
+Customer "1" -- "0..*" Ticket
+Seat "0..*" -- "0..*" Ticket
+Show "0..*" -- "0..*" Ticket
+
+TicketingDesk "1" -- "1" Display
+Display "1" -- "0..*" Show
+TicketingDesk "1" -- "0..*" Ticket
+
+@enduml

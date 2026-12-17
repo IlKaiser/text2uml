@@ -1,0 +1,68 @@
+## Classes
+
+- AlphaInsurance — insurance company; clients; various insurance policy offerings.
+- Customer — prospect/client; file; profile; trustworthiness status; selected policy type(s); customer account; existing-customer status.
+- Client — customer role post contract signing; coverage recipient; invoice recipient.
+- Broker — system-registered first account manager; customer-file follower; profile assessor; head-office referral role.
+- HelpDesk — call support; immediate first-account-manager trace via contract.
+- System — broker registration repository.
+- CustomerFile — customer record; head-office analysis candidate.
+- Contract — signed agreement; both-party signatures; invoice frequency choice (monthly/yearly); purchased product price basis.
+- InsurancePolicy — policy offering; type.
+- InsurancePolicyType — requested insurance policy type.
+- InsuranceProduct — priced insurance offering.
+- CustomerProfile — assessment target; trustworthiness result.
+- HeadOffice — customer-file analysis destination.
+- Offer — preliminary contract/offer; insurance product; delivery channel (in person/email); agreement status; existing-customer eligibility.
+- Coverage — client benefit post contract signing.
+- Invoice — billing item; monthly/yearly frequency; amount per insurance product price.
+- InsuredEvent — event trigger for compensation.
+- CompensationClaim — customer request for compensation.
+- ClaimCase — opened case; complete-file status; approval status; example categories (material damage, physical damage).
+- CaseFile — claim-case documentation; completeness status.
+- Estimator — assessor; area of expertise.
+- AreaOfExpertise — estimator specialization.
+- EstimatorReport — assessment report; legal retention obligation.
+- CompensationDecision — registered approval decision; eligible costs; partial-refund eligibility.
+- Cost — expense item; refund eligibility.
+- SuppliedDocument — compensation calculation input.
+- CompensationPayment — calculated compensation sum; payment record.
+- CustomerAccount — compensation payment destination.
+- Database — estimator-report storage repository; legal-purpose retention.
+
+## Relationships
+
+- AlphaInsurance — Customer, 1 -> 0..*, client/prospect base for its insurance business.
+- AlphaInsurance — InsurancePolicy, 1 -> 0..*, various policy types offered to its clients.
+- Customer — Broker, 1 -> 1 (inverse 1 -> 0..*), trigger: customer address to AlphaInsurance; role: file follower and first account manager.
+- Broker — System, 0..* -> 1, broker registration for later lookup.
+- HelpDesk — Broker, 1 -> 0..*, immediate trace of customer’s first account manager, source: contract, event: customer call.
+- Customer — CustomerFile, 1 -> 1, broker follow-up file.
+- Customer — InsurancePolicyType, 1 -> 1..*, desired sign-up type(s), timing: post broker assignment.
+- Broker — CustomerProfile, 1 -> 0..*, option: on-the-spot profile assessment.
+- Broker — CustomerFile, 1 -> 0..*, option: referral to HeadOffice for analysis.
+- HeadOffice — CustomerFile, 1 -> 0..*, analysis destination for referred files.
+- CustomerProfile — Offer, 1 -> 0..*, prerequisites: profile assessed, customer deemed trustworthy.
+- Customer — Offer, 1 -> 0..*, delivery channel: in person or email; recipients: new or existing customers.
+- Offer — InsuranceProduct, 0..* -> 1, preliminary contract/offer on a product.
+- Offer — Contract, 1 -> 0..1, customer agreement status: agreed; result: contract signed by both parties.
+- AlphaInsurance — Contract, 1 -> 0..*, party signature on agreed contract.
+- Customer — Contract, 1 -> 0..*, party signature on agreed contract.
+- Customer — Client, 1 -> 0..1, role start: signed contract.
+- Contract — InsuranceProduct, 0..* -> 1, purchased product and price basis.
+- Contract — Coverage, 1 -> 1, client coverage benefit post signing.
+- Contract — Invoice, 1 -> 0..*, frequency: monthly or yearly by contract choice; amount basis: purchased product price.
+- Customer — CompensationClaim, 1 -> 0..*, insured-event trigger; compensation request.
+- CompensationClaim — InsuredEvent, 0..* -> 1, event basis for the claim.
+- CompensationClaim — ClaimCase, 1 -> 1..*, opened by AlphaInsurance; accident example: material damage and physical damage as separate cases.
+- ClaimCase — CaseFile, 1 -> 1, complete-file status required for assessment.
+- CaseFile — Estimator, 1 -> 1..*, assessment by different estimators, selection basis: area of expertise.
+- Estimator — AreaOfExpertise, 0..* -> 1, specialization basis for case-file assessment.
+- Estimator — EstimatorReport, 1 -> 0..*, assessment reports issued for claim cases.
+- EstimatorReport — ClaimCase, 0..* -> 1, approval decision basis.
+- ClaimCase — CompensationDecision, 1 -> 0..1, registered approval decision; eligible costs for partial refund.
+- CompensationDecision — Cost, 1 -> 0..*, refund eligibility stated per cost.
+- SuppliedDocument — CompensationPayment, 0..* -> 1, compensation sum calculation input.
+- CompensationDecision — CompensationPayment, 1 -> 0..1, approved compensation path; calculated sum.
+- CompensationPayment — CustomerAccount, 0..* -> 1, payment destination.
+- EstimatorReport — Database, 0..* -> 1, retention: minimum 1 year post compensation payment; purpose: legal.

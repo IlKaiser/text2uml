@@ -1,0 +1,55 @@
+@startuml
+class E_Home_2020{
+}
+class SensorController{}
+class Sensor{
+    String vendor_id
+    String description
+    String unit
+    Double threshold
+}
+class TemperatureSensor {
+    Double min
+    Double max
+}
+class PowerSensor{}
+class Inhabitant{
+    String username
+    String password
+}
+class Apartment{
+    String address
+    String email_address
+}
+class Room{
+    String description
+}
+class Value{
+    Date timestamp
+    Double value
+}
+class E_Monitor{}
+class HomeTec{}
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+E_Home_2020 "1" -- "0..*" Sensor
+Sensor "0..*" -- "1" SensorController
+E_Home_2020 "1" -- "1" Apartment
+E_Home_2020 "1" -- "0..*" Inhabitant
+Inhabitant "0..*" -- "0..*" Sensor
+Inhabitant "0..*" -- "0..*" Room
+
+Sensor "0..*" -- "1" Room
+Apartment "1" -- "2..*" Room
+
+Sensor "1" -- "0..*" Value
+Sensor "1" -- "0..1" Value
+
+E_Monitor "1" -- "1" E_Home_2020
+E_Monitor "1" -- "0..*" Sensor
+
+HomeTec "1" -- "0..*" Sensor
+
+@enduml

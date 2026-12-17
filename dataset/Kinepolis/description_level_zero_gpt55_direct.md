@@ -1,0 +1,56 @@
+## Classes
+
+- Kinepolis — cinema owner, published-show cancellation actor.
+- Cinema — town, premises, theatres, local movie-copy stock.
+- Town — cinema location.
+- Theatre — cinema room, seats, seat count, daily show schedule.
+- Seat — seat number, availability per show.
+- Movie — film for shows and copies.
+- MovieCopy — physical movie copy, current cinema/premise, programming-required transfer.
+- Show — movie screening, theatre, start time, day, website-publication status, cancellation status.
+- WeeklyProgram — next-week schedule, Wednesday–Tuesday scope, Sunday publication.
+- Website — publication channel, online-reservation access point.
+- Person — online-reservation maker, entrance-ticket buyer without reservation.
+- Customer — reservation holder, reservation canceller, offer decision actor, free-ticket home recipient.
+- OnlineSeatReservation — online seat booking, show, seat number, credit-card payment, creation deadline (start−1h), cancellation deadline (start−24h), cancellation status.
+- CreditCard — payment instrument, debit after cancellation-period termination.
+- CancellationPeriod — reservation cancellation window, termination before credit-card debit.
+- ReplacementSeatOffer — proposed new seat reservation, same movie, another theatre, accepted/declined/expired states, expiry (start−24h).
+- FreeTicket — compensation ticket, home delivery.
+- EntranceTicket — entrance-sale ticket, seat number, anonymous, no cancellation, no refund.
+- TicketingDesk — entrance sales desk, availability display location.
+- AvailabilityDisplay — available-seat count for show, theatre-seat-count basis.
+
+## Relationships
+
+- Kinepolis to Cinema, 1 -> 1..*, it owns them (different towns).
+- Cinema to Town, 1 -> 1, it has a town location (towns different across Kinepolis cinemas).
+- Cinema to Theatre, 1 -> 1..*, it has them.
+- Theatre to Seat, 1 -> 1..*, it has a seat count for availability.
+- Theatre to Show, 1 -> 0..* per day, it has several programmable shows per day.
+- Show to Movie, 1 -> 1, it is for one movie.
+- Movie to MovieCopy, 1 -> 0..*, it has copies.
+- Cinema to MovieCopy, 1 -> 0..*, it stocks its own copies per programmed movie (1..* per movie, >1 for simultaneous same-movie play in >1 theatre).
+- MovieCopy to Cinema, 1 -> 1 current / 0..* over time, it has one current premise, programming-required moves allowed.
+- MovieCopy to Theatre, 1 -> 0..*, it may be shown only in theatres of its current cinema/premise.
+- WeeklyProgram to Show, 1 -> 0..*, it covers next week (Wednesday–Tuesday), Sunday publication.
+- WeeklyProgram to Website, 1 -> 1, it is published every Sunday.
+- Show to Website, 0..* -> 1, published shows appear there, online-reservation opening at website publication.
+- Person to OnlineSeatReservation, 1 -> 0..*, they make them online for published shows (deadline start−1h).
+- Customer to OnlineSeatReservation, 1 -> 0..*, they hold them and may cancel them (deadline start−24h).
+- OnlineSeatReservation to Show, 0..* -> 1, it belongs to one published show.
+- OnlineSeatReservation to Seat, 1 -> 1, it reserves one seat number.
+- OnlineSeatReservation to CreditCard, 1 -> 1, it requires credit-card payment.
+- OnlineSeatReservation to CancellationPeriod, 1 -> 1, it has a window ending at show start−24h.
+- CreditCard to CancellationPeriod, 1 -> 1, debit occurs only after its termination.
+- Kinepolis to Show, 1 -> 0..*, it may cancel published shows only at zero seat reservations; with any seat reservations, their cancellation first.
+- OnlineSeatReservation to ReplacementSeatOffer, 1 -> 0..1, show-cancellation handling may create a new-seat offer (same movie, another theatre).
+- ReplacementSeatOffer to Customer, 0..* -> 1, they can accept or decline it; expiry at target-show start−24h.
+- ReplacementSeatOffer to Show, 1 -> 1, target show has the same movie and another theatre.
+- ReplacementSeatOffer to Seat, 1 -> 1, it proposes a new seat.
+- Customer to FreeTicket, 1 -> 0..*, they receive it at home (triggers: offer declined, offer expired, no new seat offer possible).
+- Person to EntranceTicket, 1 -> 0..*, they buy it at the entrance only with no seat reservation, buyer identity not recorded.
+- EntranceTicket to Show, 0..* -> 1, it is for one show.
+- EntranceTicket to Seat, 1 -> 1, it has an assigned seat number.
+- TicketingDesk to AvailabilityDisplay, 1 -> 1, it has a display.
+- AvailabilityDisplay to Show, 1 -> 1, it displays seats still available for that show (basis: number of seats in its theatre).

@@ -1,0 +1,35 @@
+@startuml
+class EuropeanUnion{}
+class ScienceConnect{}
+class ResearchDatabase{}
+class Person{String personID, String phoneNumber, List<String> keywords}
+class ResearchInstitution{String institutionCode}
+class ScientificArticle{String DOI, String title}
+class PeerReviewedPaper{Integer citationCount}
+class TechnicalReport{}
+class Publisher{String name, List<String> examples}
+class Journal{String name, Double impactFactor}
+
+ResearchDatabase "1" -- "1" EuropeanUnion
+ResearchDatabase "1" -- "1" ScienceConnect
+ResearchDatabase "1" -- "0..*" Person
+ResearchDatabase "1" -- "0..*" ResearchInstitution
+ResearchDatabase "1" -- "0..*" ScientificArticle
+ResearchDatabase "1" -- "0..*" Publisher
+
+ResearchInstitution "1" -- "0..*" Person
+Person "1" -- "1" ResearchInstitution
+
+Person "0..*" -- "1..*" ScientificArticle
+Person "0..*" -- "0..*" PeerReviewedPaper
+
+ScientificArticle <|-- PeerReviewedPaper
+ScientificArticle <|-- TechnicalReport
+
+ResearchInstitution "1" -- "0..*" TechnicalReport
+
+Publisher "1" -- "0..*" Journal
+ResearchInstitution "0..*" -- "0..*" Journal
+Journal "1" -- "0..*" PeerReviewedPaper
+
+@enduml

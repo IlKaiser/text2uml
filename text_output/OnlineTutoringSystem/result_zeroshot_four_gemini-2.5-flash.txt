@@ -1,0 +1,142 @@
+@startuml
+
+abstract class User {
+    String Name
+    String EmailAddress
+}
+
+class Student {
+}
+
+class Tutor {
+}
+
+class BankAccount {
+    String AccountNumber
+    String BankName
+}
+
+class TutoringOffer {
+    Double HourlyPrice
+}
+
+class Subject {
+    String Name
+}
+
+class Level {
+    String Name
+}
+
+class Availability {
+}
+
+class TimeSlot {
+    String DayOfWeek
+    Time StartTime
+    Time EndTime
+}
+
+class TutoringRequest {
+    Date TargetDate
+    Time TargetTime
+}
+
+class TutoringSession {
+    Date SessionDate
+    Time SessionStartTime
+    Time SessionEndTime
+    Double AgreedPrice
+    Boolean IsConfirmed
+    Boolean IsAgreedByStudent
+    Boolean IsAgreedByTutor
+}
+
+class Payment {
+    Double Amount
+    Date PaymentDate
+}
+
+abstract class PaymentMethod {
+}
+
+class CreditCard {
+    String CardNumber
+    String ExpiryDate
+    String CardHolderName
+}
+
+class WireTransfer {
+    String BankName
+    String AccountNumber
+    String SWIFTCode
+}
+
+class Cancellation {
+    Date CancellationDate
+    Boolean IsLateCancellation
+}
+
+class Discount {
+    Double Percentage
+    String Description
+    Date ExpiryDate
+}
+
+class Award {
+    Date Month
+    String Title
+}
+
+class OTS {
+}
+
+' Inheritance
+Student --|> User
+Tutor --|> User
+CreditCard --|> PaymentMethod
+WireTransfer --|> PaymentMethod
+
+' Relations
+Tutor "0..1" -- "0..1" Student
+
+Tutor "1" -- "0..1" BankAccount
+
+Tutor "1" -- "0..*" TutoringOffer
+TutoringOffer "0..*" -- "1" Subject
+TutoringOffer "0..*" -- "1" Level
+
+Tutor "1" -- "0..*" Availability
+Availability "1" -- "1..*" TimeSlot
+
+Student "1" -- "0..*" TutoringRequest
+TutoringRequest "0..*" -- "1" Tutor
+TutoringRequest "0..*" -- "1" Subject
+TutoringRequest "0..*" -- "1" Level
+
+TutoringRequest "0..1" -- "1" TutoringSession
+TutoringSession "0..*" -- "1" TimeSlot
+TutoringSession "0..*" -- "1" Subject
+TutoringSession "0..*" -- "1" Level
+
+Student "1" -- "0..*" TutoringSession
+Tutor "1" -- "0..*" TutoringSession
+TutoringSession "0..*" -- "0..1" TutoringSession
+
+Student "1" -- "0..*" Payment
+Payment "0..*" -- "1" TutoringSession
+Payment "0..*" -- "1" PaymentMethod
+
+TutoringSession "1" -- "0..1" Cancellation
+Student "0..1" -- "0..*" Cancellation
+Tutor "0..1" -- "0..*" Cancellation
+
+Tutor "1" -- "0..*" Discount
+Student "1" -- "0..*" Discount
+Discount "0..*" -- "0..1" TutoringSession
+
+OTS "1" -- "0..*" Award
+Award "0..*" -- "1" Tutor
+Award "0..*" -- "1" Subject
+
+@enduml

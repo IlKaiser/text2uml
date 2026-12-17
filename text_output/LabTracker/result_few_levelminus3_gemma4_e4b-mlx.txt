@@ -1,0 +1,25 @@
+@startuml
+class Doctor{ String practitioner_number, String signature, String full_name, String address, String phone_number }
+class Patient{ String health_number, String first_name, String last_name, Date date_of_birth, String address, String phone_number }
+class Requisition{ Date valid_date, Int number_of_times, Enum interval}
+class Test{ Enum group, Time duration, Enum test_type}
+class Sample{}
+class Result{ Enum status, Report report_reference}
+class Appointment{ String confirmation_number, Date date, Time start_time, Time end_time}
+class Lab{ String name, String registration_number, String address, String business_hours, Double fee, Double change_cancellation_fee}
+
+Doctor "1" -- "0..*" Requisition
+Patient "1" -- "0..*" Requisition
+Requisition "1" -- "1..*" Test
+Test "1" -- "0..*" Sample
+Lab "1" -- "0..*" Appointment
+Patient "1" -- "0..*" Appointment
+Requisition "1" -- "0..*" Appointment
+
+Doctor "0..*" -- "0..*" Result
+Patient "0..*" -- "0..*" Result
+Test "1" -- "0..*" Result
+
+Result "1" -- "0..*" Report
+
+@enduml

@@ -1,0 +1,33 @@
+## Classes
+- **Home**: elderly; offers types of stays
+- **Department**
+- **Room**
+- **Bed**
+- **Category**: price; RH (rest home), RNH (rest & nursing home), SF (service flat)
+- **Inhabitant/Person**: basic identification data; abilities; needs for help (eating, dressing, personal care/shower); registration date; multiple stays; suspendable
+- **Representative**
+- **Stay**: type; date of intake; suspended/ended/effective start; discount (SF while RNH)
+- **Registration**: questions; registers person data
+- **Assessment/Re-assessment**: gauges abilities; results in type of stay; validates requested type
+- **Waiting list**: position by registration date; requested type of stay
+- **Proposal**: accept/refuse within 3 days; invalidated
+- **Invoice**: monthly; outstanding amount; amount paid; remaining amount; paid; re-sent; items; modifiable until paid
+- **Payment**: event; registered
+- **Credit note**: refund on overpayment
+
+## Relationships
+- Home divided in Departments
+- Department consists of Rooms
+- Room has Beds
+- Bed belongs to Category; Category has price
+- Inhabitant assigned Bed for Stay
+- Person does Stay(s)
+- Person on Waiting list for type of stay
+- Bed free → Proposal to highest Person on Waiting list
+- Refused → next Person; accepted → re-assess → intake → effective Stay
+- Invalidated Proposal → update requested type, keep position
+- Stay invoiced monthly; type determines amount
+- Payment reduces Invoice outstanding amount
+- Overpayment → Credit note + refund
+- Inhabitant/Representative complains → correct Invoice items
+- Stay ends (death/move) → invoicing continues until paid

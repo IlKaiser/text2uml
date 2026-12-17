@@ -1,0 +1,19 @@
+@startuml
+
+class Patient{ String Name, String ID}
+class Doctor{ String Name, String ID}
+class Illness{ String Name, String PriorityScore}
+class Treatment{ String Name, Int CurrentStage}
+class Diagnosis{ String ID, Date DateMade}
+class ConsentForm{ String FormID, Boolean IsSigned}
+
+Patient "1" -- "0..*" Doctor
+Patient "1" -- "0..*" Diagnosis
+Patient "1" -- "0..*" ConsentForm
+
+Doctor "1" -- "0..*" Diagnosis
+Treatment "0..*" -- "1" Diagnosis
+Illness "1" -- "0..*" Treatment
+Treatment "1" -- "0..*" ConsentForm
+
+@enduml

@@ -1,0 +1,85 @@
+@startuml
+
+class BusCompany{ String Name }
+class Bus{ String ID }
+class BusLine{ String LineNumber, String RouteDescription, String Frequency }
+class Destination{ String Name }
+class Trajectory{ String ID, String Description, String OperationalStatus, Date OperationalStartDate, String StartLocation, String EndLocation }
+class TownAuthority{ String Name }
+class ApprovalRequest{ String ID, Date Date }
+abstract class Approval{ Date Date }
+class GrantedApproval{ Date Date }
+class Refusal{ String Reason }
+class Suspension{ String Reason, Date StartDate, Date EndDate }
+class Cancellation{ Date Date }
+class SeasonTicket{ String Name, String ValidityPeriod }
+class Category{ String Name }
+class Trip{ String ID, Time Time, Date Date }
+class Price{ Monetary Amount }
+class MENSOUser{ String ID }
+class Invoice{ String ID, Monetary TotalAmount, Date IssueDate }
+class MENSOCard{ String CardNumber }
+class TicketMachine{ String ID }
+class System{ String Name }
+class Ticket{ String ID, Monetary Price }
+class OtherCard{ String CardNumber, String Type }
+class Discount{ Float Percentage }
+class Payment{ String ID, Monetary Amount, Date Date }
+class PersonalData{ String HomeAddress, String OfficeAddress, String WorkingHours }
+class TravelPattern{ String Description }
+
+BusCompany "1" -- "0..*" Bus
+BusCompany "1" -- "0..*" Trajectory
+BusCompany "1" -- "1" SeasonTicket
+BusCompany "1" -- "0..*" Category
+BusCompany "1" -- "0..*" Invoice
+BusCompany "1" -- "0..*" Discount
+
+Bus "0..*" -- "0..*" BusLine
+Bus "0..*" -- "0..*" Trajectory
+Bus "1" -- "1" TicketMachine
+
+BusLine "1" -- "0..*" Destination
+BusLine "1" -- "1..*" Trajectory
+BusLine "1" -- "1" Category
+BusLine "0..*" -- "1" Trip
+
+Trajectory "1" -- "0..*" Suspension
+Trajectory "1" -- "0..1" Cancellation
+
+TownAuthority "1" -- "0..*" ApprovalRequest
+
+ApprovalRequest "1" -- "1" Trajectory
+ApprovalRequest "1" -- "0..1" Approval
+
+Approval <|-- GrantedApproval
+Approval <|-- Refusal
+
+GrantedApproval "1" -- "1" Trajectory
+
+Category "1" -- "0..*" Price
+
+Trip "1" -- "1" Price
+
+MENSOUser "1" -- "0..*" Trip
+MENSOUser "1" -- "0..*" Invoice
+MENSOUser "1" -- "1" MENSOCard
+MENSOUser "1" -- "0..*" Ticket
+MENSOUser "1" -- "0..*" OtherCard
+MENSOUser "1" -- "1" PersonalData
+
+Invoice "1" -- "1..*" Trip
+Invoice "1" -- "0..1" Discount
+Invoice "1" -- "0..*" Payment
+
+MENSOCard "0..*" -- "0..*" TicketMachine
+
+System "1" -- "0..*" Trip
+System "1" -- "0..*" Invoice
+System "1" -- "0..*" PersonalData
+System "1" -- "0..*" TravelPattern
+System "1" -- "0..*" MENSOCard
+
+TravelPattern "0..*" -- "0..*" BusLine
+
+@enduml

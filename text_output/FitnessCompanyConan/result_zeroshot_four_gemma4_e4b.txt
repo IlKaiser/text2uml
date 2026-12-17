@@ -1,0 +1,15 @@
+@startuml
+class Person{ String firstName, String familyName, Date birthDate }
+class Center{ String name, String address }
+class Room{ Integer roomNumber, Integer maxCapacity }
+class Session{ Date date, Time startHour }
+class Trainer{ inherits Person; String diploma }
+class GroupSession{ inherits Session; String type }
+class IndividualSession{ inherits Session }
+
+Center "1" -- "1..*" Room: owns
+Room "1" -- "0..*" Session: occurs_in
+Person "0..*" -- "0..*" Session: participates_in
+GroupSession "1" -- "1" Trainer: supervised_by
+
+@enduml

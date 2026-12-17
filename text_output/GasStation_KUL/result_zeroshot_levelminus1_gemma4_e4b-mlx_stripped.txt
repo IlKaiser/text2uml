@@ -1,0 +1,31 @@
+@startuml
+class OilCompany{}
+class GasStation{ String name }
+class Customer{ String status, Float turnover, Boolean goodVsNewSlack }
+abstract class Card{ String number}
+class RefuelCard { String number}
+class FuelCard { String number}
+class RefuelTurn{ String refuelturnNumber, String paymentType }
+class InvoiceLine{}
+class MonthlyInvoice{ Float amounts, Float discountByTurnover, String month }
+class Payment{ Date due}
+class Pump{ String number, Boolean isAvailable, Boolean isBlocked }
+class Reservoir{ Float quantity, Float currentLevel, Float refillThreshold, Float criticalLevel }
+class DailyReport{ String pumpNeedingRefill, Float currentLevel, Float quantityToOrder }
+class GasType{}
+
+Card <|-- RefuelCard
+Card <|-- FuelCard
+
+OilCompany "1" -- "0..*" GasStation
+GasStation "1" -- "0..*" Pump
+Pump "1" -- "1" Reservoir
+Pump "0..*" -- "1" GasType
+Customer "1" -- "0..*" RefuelTurn
+Customer "0..1" -- "0..1" Card
+Customer "1" -- "0..*" MonthlyInvoice
+MonthlyInvoice "1" -- "1..*" InvoiceLine
+MonthlyInvoice "1" -- "0..*" Payment
+InvoiceLine "1..*" -- "1..*" RefuelTurn
+
+@enduml

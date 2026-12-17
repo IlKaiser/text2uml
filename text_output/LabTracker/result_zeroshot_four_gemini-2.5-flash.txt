@@ -1,0 +1,133 @@
+@startuml
+
+class Doctor {
+    String practitionerNumber
+    String fullName
+    String address
+    String phoneNumber
+}
+
+class Patient {
+    String healthNumber
+    String firstName
+    String lastName
+    Date dateOfBirth
+    String address
+    String phoneNumber
+}
+
+class Requisition {
+    Date validFromDate
+    Integer numberOfRepeats
+    RepeatInterval interval
+}
+
+class DigitalSignature {
+    Image image
+}
+
+class TestGroup {
+    String name
+}
+
+abstract class Test {
+    Duration duration
+}
+
+class AppointmentRequiredTest {
+}
+
+class WalkInTest {
+}
+
+class SampleDropOffTest {
+}
+
+class XRayExamination {
+}
+
+class BloodTest {
+}
+
+class UrineSampleTest {
+}
+
+class StoolSampleTest {
+}
+
+class Lab {
+    String name
+    String address
+    String registrationNumber
+    BigDecimal cancellationFee
+    BigDecimal changeFee
+}
+
+class BusinessHours {
+    DayOfWeek day
+    Time opensAt
+    Time closesAt
+}
+
+class Appointment {
+    Date date
+    Time startTime
+    Time endTime
+}
+
+class Confirmation {
+    String confirmationNumber
+}
+
+class Result {
+    ResultType type
+}
+
+class Report {
+    String content
+}
+
+enum RepeatInterval {
+    WEEKLY
+    MONTHLY
+    HALFYEARLY
+    YEARLY
+}
+
+enum DayOfWeek {
+    MONDAY
+    TUESDAY
+    WEDNESDAY
+    THURSDAY
+    FRIDAY
+    SATURDAY
+    SUNDAY
+}
+
+enum ResultType {
+    POSITIVE
+    NEGATIVE
+}
+
+Test <|-- AppointmentRequiredTest
+Test <|-- WalkInTest
+Test <|-- SampleDropOffTest
+AppointmentRequiredTest <|-- XRayExamination
+WalkInTest <|-- BloodTest
+SampleDropOffTest <|-- UrineSampleTest
+SampleDropOffTest <|-- StoolSampleTest
+
+Doctor "1..1" -- "0..*" Requisition
+Doctor "1..1" -- "1..1" DigitalSignature
+Patient "1..1" -- "0..*" Requisition
+Requisition "1..1" -- "1..*" Test
+TestGroup "1..1" -- "1..*" Test
+Patient "1..1" -- "0..*" Appointment
+Requisition "1..1" -- "0..*" Appointment
+Lab "1..1" -- "0..*" Appointment
+Appointment "1..1" -- "1..1" Confirmation
+Lab "1..1" -- "1..*" BusinessHours
+Test "1..1" -- "0..1" Result
+Test "1..1" -- "0..1" Report
+
+@enduml

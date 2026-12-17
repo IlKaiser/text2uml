@@ -1,0 +1,63 @@
+@startuml
+class ModelingExercise{
+}
+class Company{}
+class InformationSystem{}
+class Customer{VATNumber, Role}
+class Address{}
+class Warehouse{}
+class Product{CurrentStock, Status}
+class StockAdjustment{}
+class Order{PaidAt, ShippedAt, IsFullyShipped}
+class OrderLine{QuantityOrdered, Status}
+class Invoice{DirectPaymentOption, PostDeliveryPaymentOption}
+class Payment{PaidAt, IsFullSettlement}
+class Delivery{Status, SupportsPartialDelivery}
+class DeliveryService{CurrentService, QualityTarget}
+class Watchlist{}
+
+' Company - InformationSystem (1 to 1)
+Company "1..1" -- "1..1" InformationSystem
+
+' InformationSystem relationships
+InformationSystem "1..0..*" Customer
+InformationSystem "1..0..*" Product
+InformationSystem "1..0..*" Order
+
+' Customer - Address relationships (Head Office and Delivery Addresses)
+Customer "1..1" -- "1..1" Address
+Customer "1..0..*" -- "0..*" Address
+
+' Customer - Warehouse relationship
+Customer "1..0..*" -- "0..*" Warehouse
+
+' Warehouse - Address relationship
+Warehouse "1..1" -- "1..1" Address
+
+' Order relationships
+Customer "1..0..*" -- "0..*" Order
+Order "1..1..*" -- "1..*" OrderLine
+Product "0..*" -- "1..1" OrderLine ' Many lines reference one product (OL -> P)
+
+' Product - StockAdjustment relationship
+Product "1..0..*" -- "0..*" StockAdjustment
+
+' StockAdjustment - Order relationship
+StockAdjustment "1..0..*" -- "0..*" Order
+
+' Order relationships with Payment, Invoice, Delivery, Watchlist
+Order "1..0..1" -- "0..1" Payment
+Order "1..1" -- "1..1" Invoice
+Order "1..0..*" -- "0..*" Delivery
+Order "1..0..*" -- "0..*" Watchlist
+
+' Invoice relationships
+Customer "1..0..*" -- "0..*" Invoice
+Invoice "1..0..1" -- "0..1" Payment
+
+' Delivery relationships
+DeliveryService "1..0..*" -- "0..*" Delivery
+OrderLine "1..1" -- "1..*" Delivery ' Line-by-line delivery (OL -> D)
+OrderLine "1..0..1" -- "0..1" Delivery
+
+@enduml

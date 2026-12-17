@@ -1,0 +1,32 @@
+@startuml
+class GasStation{ String Name }
+class Customer{ String Name }
+class CardHolder {
+    Boolean Suspended
+}
+class Pump{
+    String Type
+    Double RefillThreshold
+    Boolean Blocked
+}
+class RefuelTurn{
+    Int TurnNumber
+}
+class Invoice{
+    String InvoiceID
+    Double Discount
+}
+class Report{
+    Date GenerationDate
+}
+
+CardHolder --|> Customer
+
+GasStation "1" -- "0..*" Pump
+Customer "1" -- "0..*" RefuelTurn
+Pump "1" -- "0..*" RefuelTurn
+CardHolder "1" -- "0..*" Invoice
+Invoice "1" -- "0..*" RefuelTurn
+Pump "1" -- "0..*" Report
+
+@enduml

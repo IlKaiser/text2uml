@@ -1,0 +1,53 @@
+@startuml
+abstract class User {
+  String username
+}
+
+class Player {
+  // Inherits from User
+}
+
+class Admin {
+  // Inherits from User
+}
+
+class Game {
+  String name
+}
+
+class HallOfFame {
+  String highScores
+}
+
+class Block {
+  String color
+  int points
+}
+
+class Level {
+  int initialBlockCount
+  boolean isRandom
+}
+
+class Ball {
+  double speed
+}
+
+class Paddle {
+  double length
+}
+
+User <|-- Player
+User <|-- Admin
+
+Game "1" -- "1" HallOfFame
+Admin "1" -- "0..*" Game
+Game "1" -- "0..*" Block
+Game "1" -- "1..99" Level
+Level "1" -- "0..*" Block
+Level "1" -- "1" Ball
+Level "1" -- "1" Paddle
+
+Player "1..*" -- "0..*" Game
+
+@enduml

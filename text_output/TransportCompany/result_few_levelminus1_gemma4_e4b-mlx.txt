@@ -1,0 +1,80 @@
+@startuml
+abstract class Employee {
+    String firstname
+    String lastname
+    String name
+    String ssn
+    String socialSecurityNumber
+}
+class Driver extends Employee {}
+class Planner extends Employee {
+    String username
+    String password
+}
+class AdministrationEmployee extends Employee {
+    String fieldOfActivity
+}
+class OtherEmployee extends Employee {}
+
+class Customer {
+    String name
+    String billingAddress
+}
+
+abstract class Vehicle {
+    String licensePlateNumber
+    Int milage
+    Int mileage
+    Boolean refrigeratedTruck
+    Boolean smallVan
+    Boolean loadingPlatform
+    Boolean boxTruck
+}
+' Note: The types (refrigeratedTruck, etc.) are treated as attributes of the abstract base class Vehicle.
+
+class RepairShop {
+    String name
+    String address
+}
+
+class Repair {
+    Int duration
+    Double cost
+    Date date
+}
+
+class Order {
+    String comment
+    Date startTime
+    Date endtime
+    Date finishTime
+    String pickupAddress
+    String deliveryAddress
+    Int packetsize
+    Int packageSize
+}
+
+class PartnerFirm {
+    String name
+    String address
+}
+
+' Relationships:
+' R2: Vehicle undergoes Repair at RepairShop; Employee took vehicle to RepairShop
+Vehicle "1..*" -- "0..*" Repair
+Repair "1" -- "1" RepairShop
+Employee "1..*" -- "0..*" Repair
+
+' R3 & R4: Planner assigns Order to Vehicle; Driver completes Order with Vehicle
+Planner "1..*" -- "0..*" Order
+Driver "1..*" -- "0..*" Order
+Order "1" -- "1" Vehicle
+
+' R5: Order client Customer
+Customer "1..*" -- "0..*" Order
+
+' R6: Order placed with administrationEmployee or PartnerFirm
+Order "0..*" -- "1" AdministrationEmployee
+Order "0..*" -- "0..*" PartnerFirm
+
+@enduml

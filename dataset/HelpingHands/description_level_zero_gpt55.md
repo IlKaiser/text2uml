@@ -1,0 +1,63 @@
+## Classes
+
+- H2S — city-based store, independent locations, second hand article and non-perishable food collection, distribution to those in need, Pickup and Delivery Service owner.
+- H2SLocation — city location, independently run operations.
+- City — operating area, resident population, optional additional client service availability.
+- PickupAndDeliveryService — H2S service, online pickup scheduling from resident street addresses, customer-facing offer.
+- AdditionalClientService — distribution-center service in some H2S cities, client category needs, end-of-day calls, home delivery arrangements.
+- H2SWebsite — online pickup scheduling channel, volunteer driver availability-day channel.
+- Resident — city resident/customer/donor, name, street address, phone number, optional email address, item description entry, morning front-door item placement.
+- StreetAddress — pickup address, stated building front-door context, client home-address role.
+- ScheduledPickup — online request, requested weekday, pickup window 08:00–14:00, item descriptions.
+- Item — scheduled pickup object, dimensions, weight, outside-front-door placement, type: second hand article or non-perishable food.
+- SecondHandArticle — item subtype, resident-provided description, quality status, usable status, RFID tag eligibility, category assignment.
+- NonPerishableFood — item subtype, direct food-bank drop-off, no further H2S involvement after handoff.
+- PickupVehicle — fleet vehicle, resident item collection role, available storage space.
+- VolunteerDriver — driver, available weekdays, pickup route role, delivery role.
+- PickupRoute — daily vehicle route, weekday-start determination, vehicle storage and scheduled item dimension/weight planning inputs.
+- DistributionCenter — H2S article drop-off site, article examination site, additional service provider in some cities.
+- FoodBank — direct food recipient, post-drop-off food handling.
+- H2SEmployee — article quality examiner, RFID tagger, description checker/corrector, category assigner, end-of-day caller, delivery arranger.
+- RFIDDevice — tag for usable second hand article.
+- Category — standard article category, 134-item list (baby clothing, women’s winter boots, fridge, microwave, …), client need marker.
+- Client — person in need, H2S second hand article recipient, no personal distribution-center visit ability for additional service, needed categories, home address.
+- Delivery — article delivery to client home, client-still-needs condition, volunteer-driver execution before pickup route.
+
+## Relationships
+
+- H2S — H2SLocation, 1 -> 1..*, it operates many city locations (each independently run).
+- H2SLocation — City, 1 -> 1, its city context.
+- City — Resident, 1 -> 0..*, its residents supply second hand articles and non-perishable foods.
+- H2S — Resident, 1 -> 0..*, it collects second hand articles and non-perishable foods from them.
+- H2S — Client, 1 -> 0..*, it distributes collected items to those in need.
+- H2S — PickupAndDeliveryService, 1 -> 1, it seeks the offer (goal: more items available for distribution).
+- PickupAndDeliveryService — H2SWebsite, 1 -> 1, its online service channel.
+- PickupAndDeliveryService — Resident, 1 -> 0..*, it allows their pickup scheduling from street addresses online.
+- H2SWebsite — ScheduledPickup, 1 -> 0..*, it receives online pickup requests.
+- H2SWebsite — VolunteerDriver, 1 -> 0..*, it records their available weekdays.
+- Resident — ScheduledPickup, 1 -> 0..*, it enters name, street address, phone, optional email, item descriptions.
+- ScheduledPickup — StreetAddress, 1 -> 1, its stated pickup address (outside building front door placement, morning of requested weekday).
+- ScheduledPickup — Item, 1 -> 1..*, its requested items (dimensions and weights used for route planning).
+- Item — SecondHandArticle, 1 -> 0..1, subtype option: second hand article.
+- Item — NonPerishableFood, 1 -> 0..1, subtype option: non-perishable food.
+- H2S — PickupVehicle, 1 -> 1..*, its fleet for resident item collection.
+- PickupVehicle — PickupRoute, 1 -> 0..*, per weekday with available volunteer driver: 1 route, weekday-start determination, each route -> 1 vehicle.
+- VolunteerDriver — PickupRoute, 1 -> 0..*, route assignment requires its available day.
+- PickupRoute — ScheduledPickup, 1 -> 0..*, its scheduled pickups (pickup time window 08:00–14:00).
+- PickupRoute — Item, 1 -> 0..*, planning inputs: scheduled item dimensions and weights.
+- PickupRoute — PickupVehicle, 1 -> 1, planning input: vehicle available storage space.
+- SecondHandArticle — DistributionCenter, 0..* -> 1, all route-collected articles dropped off there on completion of all scheduled pickups.
+- NonPerishableFood — FoodBank, 0..* -> 1, direct drop-off by volunteer driver; it handles them (no further H2S involvement).
+- DistributionCenter — H2SEmployee, 1 -> 0..*, its employees process received second hand articles.
+- H2SEmployee — SecondHandArticle, 1 -> 0..*, quality examination, resident-provided description double-check, needed corrections, category assignment.
+- SecondHandArticle — RFIDDevice, 1 -> 0..1, usable article: 1 tag; non-usable article: 0 tags.
+- SecondHandArticle — Category, 1 -> 1, category from standard 134-category list.
+- DistributionCenter — AdditionalClientService, 1 -> 0..1, availability in some H2S cities.
+- AdditionalClientService — Client, 1 -> 0..*, clients with H2S article receipt and no personal distribution-center visit ability.
+- Client — Category, 0..* -> 0..*, needed categories indicated by clients.
+- H2SEmployee — Client, 1 -> 0..*, end-of-day calls to them (relevant articles, same-day drop-off).
+- H2SEmployee — Delivery, 1 -> 0..*, delivery arrangement for client home address (condition: client still needs article).
+- Delivery — SecondHandArticle, 1 -> 1, its delivered article.
+- Delivery — Client, 0..* -> 1, its destination: client home address.
+- VolunteerDriver — Delivery, 1 -> 0..*, it makes them before item pickups on its route.
+- Delivery — PickupRoute, 0..* -> 1, timing: before item pickups according to route.

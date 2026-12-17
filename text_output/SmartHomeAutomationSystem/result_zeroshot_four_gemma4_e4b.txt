@@ -1,0 +1,55 @@
+```plantuml
+@startuml
+
+class SmartHome{ String physicalAddress }
+class Room{ String name }
+class SensorDevice{ String deviceIdentifier }
+abstract class ActuatorDevice{ String deviceIdentifier }
+class TemperatureSensor {
+}
+class MovementSensor {
+}
+class LightController {
+}
+class LockController {
+}
+class User{ String username, String password }
+class Owner{ String email }
+class SensorReading{ Double measuredValue, DateTime timestamp }
+class ControlCommand{ DateTime timestamp, Status status }
+enum Status { requested, completed, failed }
+class Alert{ String description }
+class AutomationRule{ Boolean precondition, Sequence action }
+class Precondition{ String expression }
+class ActivityLog{}
+
+' Inheritance relationships
+SensorDevice <|-- TemperatureSensor
+SensorDevice <|-- MovementSensor
+ActuatorDevice <|-- LightController
+ActuatorDevice <|-- LockController
+
+' Relationships
+SmartHome "1" -- "1..*" Room : contains
+Room "1" -- "0..*" SensorDevice : has
+Room "1" -- "0..*" ActuatorDevice : has
+
+SensorDevice "1" -- "0..*" SensorReading : provides readings
+ActuatorDevice "1" -- "0..*" ControlCommand : receives commands
+
+Owner "1" -- "0..*" Alert : sets up
+Owner "1" -- "0..*" AutomationRule : manages
+
+SmartHome "1" -- "0..*" Alert : belongs to
+SmartHome "1" -- "0..*" SensorReading : records
+SmartHome "1" -- "0..*" ControlCommand : records
+
+AutomationRule "0..*" -- "0..*" AutomationRule : depends on / conflicts with
+Precondition "1" -- "1" AutomationRule : defines
+Sequence "1" -- "1" AutomationRule : is composed of
+
+ActivityLog "1" -- "0..*" SensorReading : logs
+ActivityLog "1" -- "0..*" ControlCommand : logs
+
+@enduml
+```

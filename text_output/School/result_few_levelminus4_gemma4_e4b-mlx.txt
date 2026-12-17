@@ -1,0 +1,39 @@
+@startuml
+abstract class Person {
+    String firstName
+    String lastName
+}
+class Student extends Person {
+}
+class Teacher extends Person {
+    String email
+}
+abstract class Room {
+    String name
+}
+class Classroom extends Room {
+    Int capacity
+}
+class OtherRoom extends Room {
+    Float sizeSqm
+}
+class ClassGroup {
+    String name
+}
+class School {
+    String name
+}
+
+Student "1" -- "1..*" ClassGroup
+ClassGroup "1" -- "1" Classroom
+
+School "1" -- "0..*" Room
+School "1" -- "0..*" Teacher
+
+note right of School
+Principal constraint:
+One principal per school (who is a teacher)
+A teacher can be principal of only one school
+end note
+
+@enduml

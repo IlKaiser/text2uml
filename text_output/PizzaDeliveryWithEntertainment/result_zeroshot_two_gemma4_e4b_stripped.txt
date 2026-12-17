@@ -1,0 +1,34 @@
+```plantuml
+@startuml
+
+class AppUser{ String uniqueID, String name, Date birthday, String address }
+class BusinessOwner{ String linkedinAccount }
+class HungryCustomer{ }
+class Entertainer{ String stageName, String bio, Money pricePer30Minutes }
+
+class PizzaRestaurant{ String zipCode, String address, String phoneNumber, String website, String openingHours }
+class Pizza{ String name, String crustStructure, Money price }
+
+class Order{ Integer orderID, DateTime datePlaced, DateTime latestDeliveryTime, Integer numberOfPeople }
+class EntertainmentOrder{ String entertainmentType, Time duration }
+
+' Inheritance relationships
+AppUser <|-- BusinessOwner
+AppUser <|-- HungryCustomer
+AppUser <|-- Entertainer
+Order <|-- EntertainmentOrder
+
+' Association relationships
+BusinessOwner "1" -- "0..*" PizzaRestaurant: owns
+PizzaRestaurant "1" -- "0..*" Pizza: offers
+HungryCustomer "1" -- "0..*" Order: places
+Entertainer "1..*" -- "0..*" PizzaRestaurant: worksFor
+
+' Order composition/association (Order contains multiple pizzas)
+Order "1" -- "1..*" Pizza: includes
+
+' Entertainment fulfillment link
+Entertainer "1" -- "0..*" EntertainmentOrder: fulfills
+
+@enduml
+```

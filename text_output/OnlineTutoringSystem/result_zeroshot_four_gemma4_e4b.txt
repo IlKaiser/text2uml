@@ -1,0 +1,72 @@
+```plantuml
+@startuml
+class Student{
+  String Name
+  String EmailAddress
+}
+
+class Tutor{
+  String Name
+  String EmailAddress
+  String BankAccount
+}
+
+Student <|-- Tutor
+
+class Subject{
+  String Name
+}
+
+class ExpertiseLevel{
+  String LevelName
+}
+
+class Availability{
+  DayOfWeek Day
+  Time StartTime
+  Time EndTime
+}
+
+class TutoringOffer{
+  Currency HourlyPrice
+}
+
+class TutoringRequest{
+  Date TargetDate
+  Time TargetTime
+}
+
+class TutoringSession{
+  Date SessionDate
+  Time SessionTime
+}
+
+class PaymentMethod{
+  String MethodName
+}
+
+class Payment{
+  Currency AmountPaid
+}
+
+' Relations
+Tutor "1" -- "*" Availability: specifies >
+Tutor "1" -- "*" TutoringOffer: offers >
+Subject "1" -- "*" TutoringOffer: covers >
+ExpertiseLevel "1" -- "*" TutoringOffer: applies to >
+
+Student "1..*" -- "0..*" TutoringRequest: makes >
+Tutor "1..*" -- "0..*" TutoringRequest: receives request from >
+
+TutoringRequest "1" -- "0..1" TutoringSession: leads to confirmation >
+Subject "1" -- "*" TutoringRequest: relates to >
+ExpertiseLevel "1" -- "*" TutoringRequest: specifies level in >
+
+Student "1..*" -- "0..*" TutoringSession: attends >
+Tutor "1..*" -- "0..*" TutoringSession: conducts >
+
+TutoringSession "1" -- "0..*" Payment: results in >
+Payment "1" -- "1" PaymentMethod: uses >
+
+@enduml
+```

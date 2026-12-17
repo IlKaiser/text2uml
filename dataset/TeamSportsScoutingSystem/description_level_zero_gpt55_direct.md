@@ -1,0 +1,50 @@
+## Classes
+- TeamSportsScoutingSystem — club scouting application; it serves various club Employees (HeadCoach, Director, Scout, HeadScout).
+- Club — organization context; it has those Employees.
+- Employee — club user; it may hold HeadCoach, Director, Scout, HeadScout roles.
+- HeadCoach — it identifies DesignatedPlayerProfiles for future signings; it compares first ScoutingResults with HeadScout; it shares ShortList decisions.
+- Director — club director role; it makes OfficialOffers for Players with final HeadScout signing recommendation.
+- Scout — it notes Players on LongList at any time; it executes ScoutingAssignments; it submits ScoutingReports.
+- HeadScout — Scout role; it periodically evaluates LongList; it sets up ScoutingAssignments for its ScoutingTeam; it may execute some itself; it compares first ScoutingResults with HeadCoach; it gives final signing recommendations.
+- ScoutingTeam — HeadScout team; it contains Scouts.
+- DesignatedPlayerProfile — future-signing profile; it has TargetPositions and PlayerAttributes.
+- TargetPosition — designated player position; code and meaning (GK goalkeeper, LB left back, etc.).
+- PlayerAttribute — name, value.
+- Player — potential signing candidate; it can appear on LongList; it can move to ShortList; it can receive OfficialOffer.
+- LongList — candidate Player list; apparent DesignatedPlayerProfile match; Scout notes at any time; periodic HeadScout evaluation.
+- ShortList — Player list; basis: HeadCoach/HeadScout first-result comparison decision.
+- ScoutingAssignment — thorough investigation for a specific Player; ShortList other-round assignment context; report submission endpoint.
+- ScoutingRound — additional ShortList Player scouting round; ScoutingAssignment part.
+- ScoutingReport — assignment-completion report about Player; pros, cons, Recommendation.
+- Recommendation — report value (key player, first team player, reserve team player, prospective player, not a good signing); possible final signing recommendation.
+- ScoutingResult — first scouting result for a DesignatedPlayerProfile.
+- OfficialOffer — official Player offer by Director.
+
+## Relationships
+- TeamSportsScoutingSystem 1 -> 1..* Employee (it serves them; roles: HeadCoach, Director, Scout, HeadScout).
+- Club 1 -> 1..* Employee (it provides staff/user context for them).
+- HeadCoach 1 -> 0..* DesignatedPlayerProfile (it identifies them; purpose: future signings).
+- DesignatedPlayerProfile 1 -> 1..* TargetPosition (it contains them; target: player; examples: GK goalkeeper, LB left back, etc.).
+- DesignatedPlayerProfile 1 -> 1..* PlayerAttribute (it contains them; fields: name, value).
+- Scout 0..* -> 1 LongList (they add Player notes to it; match: apparent DesignatedPlayerProfile; time: any time).
+- LongList 1 -> 0..* Player (it holds them; source: Scout notes; match: apparent designated-profile match).
+- Player 0..* -> 0..* DesignatedPlayerProfile (they apparently match them; context: LongList).
+- HeadScout 1 -> 1 LongList (it periodically evaluates it; context: ScoutingAssignment setup).
+- HeadScout 1 -> 1 ScoutingTeam (it has it).
+- ScoutingTeam 1 -> 0..* Scout (it contains them).
+- HeadScout 1 -> 0..* ScoutingAssignment (it sets them up for its team; self-execution: some).
+- ScoutingAssignment 1 -> 1 Player (it investigates one thoroughly; target: specific).
+- Scout 1 -> 0..* ScoutingAssignment (they execute them).
+- ScoutingAssignment 1 -> 1 ScoutingReport, culminating in Scout submission (completion point; subject: Player; content: pros, cons, Recommendation).
+- Scout 1 -> 0..* ScoutingReport (they submit them; timing: assignment completion).
+- ScoutingReport 1 -> 1 Player (it is about it).
+- ScoutingReport 1 -> 1 Recommendation (it includes it; values: key player, first team player, reserve team player, prospective player, not a good signing).
+- DesignatedPlayerProfile 1 -> 0..* ScoutingResult (it has first results).
+- HeadCoach 1 -> 1 HeadScout (they jointly compare first ScoutingResults for a DesignatedPlayerProfile; they decide ShortList moves).
+- ShortList 1 -> 0..* Player (it contains them; basis: HeadCoach/HeadScout first-result comparison decision).
+- Player (ShortList member) 1 -> 0..* ScoutingRound (they can have several other rounds; context: ShortList).
+- ScoutingRound 1 -> 1 ScoutingAssignment (it is part of it).
+- ScoutingAssignment 1 -> 1 Player (it targets it; context: ShortList other-round scouting).
+- HeadScout 1 -> 0..* Player (it can finally recommend them for signing).
+- Director 1 -> 0..* OfficialOffer (it makes them; prerequisite: final HeadScout signing recommendation for Player).
+- OfficialOffer 1 -> 1 Player (it targets it).

@@ -1,0 +1,41 @@
+@startuml
+
+class Resident { String Name, String StreetAddress, String PhoneNumber, String EmailAddress }
+class PickupBooking { String ItemDescription, String Weekday, Time ScheduledTime }
+class Vehicle { String StorageSpace }
+class PickupRoute { String Weekday }
+class VolunteerDriver { String Name, String AvailableDays }
+class Item { String Description, String Type }
+class SecondHandArticle { String Description, String Category, String RFIDTag, Float Weight, Float Size }
+class NonPerishableFood { String Description, Float Weight, Float Size }
+class H2SLocation { String City, String StreetAddress }
+class DistributionCenter { String StreetAddress }
+class FoodBank { String Name, String StreetAddress }
+class Employee { String Name }
+class Client { String Name, String HomeAddress, String PhoneNumber }
+class CategoryNeed { String Category }
+class Category { String Name }
+class DeliveryOrder { Date DeliveryDate }
+
+Resident "1..1" -- "0..*" PickupBooking
+PickupBooking "1..1" -- "1..*" Item
+Item <|-- SecondHandArticle
+Item <|-- NonPerishableFood
+PickupRoute "1..1" -- "0..*" PickupBooking
+PickupRoute "1..1" -- "1..1" Vehicle
+PickupRoute "1..1" -- "1..1" VolunteerDriver
+H2SLocation "1..1" -- "0..*" PickupRoute
+H2SLocation "1..1" -- "0..1" DistributionCenter
+DistributionCenter "1..1" -- "0..*" SecondHandArticle
+Employee "1..1" -- "0..*" SecondHandArticle
+SecondHandArticle "1..1" -- "1..1" Category
+Category "1..1" -- "0..*" CategoryNeed
+Client "1..1" -- "0..*" CategoryNeed
+Employee "1..1" -- "0..*" DeliveryOrder
+DeliveryOrder "1..1" -- "1..1" Client
+DeliveryOrder "1..1" -- "1..*" SecondHandArticle
+DeliveryOrder "1..1" -- "1..1" VolunteerDriver
+NonPerishableFood "0..*" -- "1..1" FoodBank
+H2SLocation "0..*" -- "1..1" FoodBank
+
+@enduml

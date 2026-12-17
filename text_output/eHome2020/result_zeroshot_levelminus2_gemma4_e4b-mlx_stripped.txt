@@ -1,0 +1,24 @@
+@startuml
+abstract class Sensor{ String vendorId, String description, String unit, double threshold, float lastValue }
+class TemperatureSensor { String min, String max }
+class PowerSensor { float totalPowerConsumption }
+
+class Apartment{ String address, String emailAddress }
+class Room{ String description }
+class Inhabitant{ String username, String password }
+class Value{ long timestamp, float value }
+class SensorController{}
+class E-Home-2020{ String prototype, String goalEssentialFunctionality, String targetPlatform, String environment }
+class E-Monitor{}
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+// Relationships
+Sensor "1" -- "0..*" Value
+SensorController "1" -- "1..*" Apartment
+Apartment "1" -- "2..*" Room
+Inhabitant "0..*" -- "0..*" Sensor
+E-Monitor "1" -- "1..1" E-Home-2020
+
+@enduml

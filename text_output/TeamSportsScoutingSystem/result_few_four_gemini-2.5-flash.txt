@@ -1,0 +1,61 @@
+@startuml
+
+class ClubEmployee {}
+class HeadCoach {}
+class Director {}
+class Scout {}
+class PlayerProfile {}
+class Position {
+    String Name
+}
+class PlayerAttribute {
+    String Name
+    String Value
+}
+class Player {}
+class ScoutingAssignment {}
+class ScoutingReport {
+    String Pros
+    String Cons
+    String Recommendation
+}
+class ScoutingRound {}
+class Offer {}
+
+ClubEmployee <|-- HeadCoach
+ClubEmployee <|-- Director
+ClubEmployee <|-- Scout
+
+HeadCoach "1" -- "0..*" PlayerProfile
+PlayerProfile "1" -- "1..*" Position
+PlayerProfile "1" -- "0..*" PlayerAttribute
+
+Scout "1" -- "0..*" Player
+
+Player "0..*" -- "0..*" PlayerProfile
+
+HeadCoach "1" -- "0..*" ScoutingAssignment
+Player "0..*" -- "1" ScoutingAssignment
+
+Scout "1" -- "0..*" ScoutingAssignment
+Scout "1" -- "0..*" ScoutingReport
+
+ScoutingAssignment "1" -- "1" ScoutingReport
+
+Player "0..*" -- "1" ScoutingReport
+
+HeadCoach "1" -- "0..*" ScoutingReport
+
+PlayerProfile "1" -- "0..*" ScoutingReport
+
+ClubEmployee "1" -- "0..*" ScoutingRound
+
+Player "0..*" -- "1" ScoutingRound
+ScoutingAssignment "1" -- "0..*" ScoutingRound
+
+Director "1" -- "0..*" Offer
+Player "0..*" -- "1" Offer
+
+HeadCoach "1" -- "0..*" Player
+
+@enduml

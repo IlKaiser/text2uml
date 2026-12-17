@@ -1,0 +1,34 @@
+@startuml
+class Museum{ String name, String city }
+class Location{ String type, String level }
+class Exhibition{ Date openingdate, String stage, String title, String description }
+class Room
+class RoomLocationAssignment
+class Employee{ String coordinator, String coach, String seniority}
+class ExhibitionItem
+class Piece{ String status}
+class Collector
+
+' R1: Location holds Exhibitions
+Location "1..*" -- "0..*" Exhibition
+
+' R2: Location–Room (via Association Class)
+Location "1..*" -- "0..*" Room
+
+' R3: Exhibition assigned Employee coordinator
+Exhibition "--" Employee
+
+' R4: Exhibition defines ExhibitionItems
+Exhibition "1..1" -- "0..*" ExhibitionItem
+
+' R5/R6: ExhibitionItem requests Pieces from Collector (tracked)
+ExhibitionItem "0..*" -- "0..1" Piece
+ExhibitionItem "--" Collector
+
+' R7: Collector possesses Pieces
+Collector "1..*" -- "0..*" Piece
+
+' R8: Employee coaches Employee (Self-association)
+Employee "0..*" -- "0..1" Employee
+
+@enduml

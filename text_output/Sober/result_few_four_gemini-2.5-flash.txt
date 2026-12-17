@@ -1,0 +1,77 @@
+@startuml
+
+class Person {
+    String Name
+}
+class Customer {
+    String CustomerNumber
+}
+class CarOwner {
+}
+class Car {
+}
+class SelfDrivingCar {
+}
+class RegisteredCar {
+}
+class Fleet {
+}
+abstract class TaxiService {
+}
+class RideHailingService {
+}
+class RideSharingService {
+}
+abstract class Ride {
+    Date PickUpTime
+    Date DropOffTime
+    String PickUpLocation
+    String DropOffLocation
+    Duration RideDuration
+    Double Distance
+    Integer PassengerCount
+}
+class RideHailingRide {
+    Double Fee
+}
+class RideSharingRide {
+    Double UpfrontNegotiatedFee
+}
+class Request {
+    Duration EstimatedWaitTime
+    String RequestType
+}
+class App {
+}
+class Notification {
+}
+class Accident {
+    Date AccidentDate
+    String AccidentLocation
+    Double DamageAmount
+}
+
+Customer --|> Person
+CarOwner --|> Person
+SelfDrivingCar --|> Car
+RegisteredCar --|> Car
+RideHailingService --|> TaxiService
+RideSharingService --|> TaxiService
+RideHailingRide --|> Ride
+RideSharingRide --|> Ride
+
+Fleet "1" -- "0..*" SelfDrivingCar
+CarOwner "1" -- "0..*" RegisteredCar
+Car "1" -- "0..*" Accident
+Car "1" -- "0..*" Ride
+Customer "1" -- "0..*" Request
+Request "0..*" -- "0..1" App
+Request "1" -- "1" RideHailingRide
+Customer "1" -- "0..*" Notification
+Request "1" -- "1" Notification
+Customer "1" -- "0..*" RideHailingRide
+Customer "0..*" -- "0..*" RideSharingRide
+RideHailingService "1" -- "0..*" RideHailingRide
+RideSharingService "1" -- "0..*" RideSharingRide
+
+@enduml

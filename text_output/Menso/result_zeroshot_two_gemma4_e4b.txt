@@ -1,0 +1,18 @@
+@startuml
+class Bus{ String BusNumber }
+class Line{ String LineNumber, String Category }
+class Trajectory{ String TrajectoryID }
+class Destination{ String Name }
+class Customer{ String HomeAddress, String OfficeAddress, String WorkingHours }
+class Trip{ Date Timestamp }
+class Invoice{ Double Amount, Date PeriodEnd }
+
+Line "1" -- "*" Bus : serves >
+Line "1..*" -- "*" Trajectory : groups >
+Trajectory "1..*" -- "*" Destination : reaches >
+
+Customer "1" -- "*" Trip : makes >
+Customer "1" -- "*" Invoice : receives >
+
+Trip "0..*" -- "1" Line : on line >
+@enduml

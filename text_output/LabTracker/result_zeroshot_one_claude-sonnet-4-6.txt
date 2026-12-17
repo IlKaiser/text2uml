@@ -1,0 +1,94 @@
+@startuml
+
+class Doctor {
+    int PractitionerNumber
+    String FullName
+    String Address
+    String PhoneNumber
+    Date ValidFrom
+}
+
+class DigitalSignature {
+    Image SignatureImage
+}
+
+class Patient {
+    String HealthNumber
+    String FirstName
+    String LastName
+    Date DateOfBirth
+    String Address
+    String PhoneNumber
+}
+
+class Requisition {
+    Date ValidFrom
+}
+
+class TestGroup {
+    String GroupName
+}
+
+class Test {
+    String Name
+    String Type
+    int Duration
+    boolean NeedsAppointment
+    boolean IsWalkInOnly
+    boolean IsDropOffOnly
+    boolean DurationIndependentOfCount
+}
+
+class RepetitionPattern {
+    int NumberOfTimes
+    String Interval
+}
+
+class Result {
+    boolean IsPositive
+}
+
+class Report {
+    String Content
+}
+
+class Appointment {
+    String ConfirmationNumber
+    Date AppointmentDate
+    Time StartTime
+    Time EndTime
+    float CancellationFee
+    float ChangeFee
+}
+
+class Lab {
+    String Name
+    String RegistrationNumber
+    String Address
+    float CancellationFee
+    float ChangeFee
+}
+
+class BusinessHours {
+    String DayOfWeek
+    Time StartTime
+    Time EndTime
+}
+
+Doctor "1..1" -- "1..1" DigitalSignature
+Doctor "1..1" -- "0..*" Requisition
+Requisition "0..*" -- "1..1" Patient
+Requisition "1..1" -- "1..1" TestGroup
+Requisition "0..1" -- "0..1" RepetitionPattern
+TestGroup "1..1" -- "1..*" Test
+Test "0..*" -- "0..*" Result
+Result "1..1" -- "0..1" Report
+Doctor "0..*" -- "0..*" Result
+Patient "0..*" -- "0..*" Result
+Appointment "0..*" -- "1..1" Requisition
+Appointment "0..*" -- "1..1" Lab
+Patient "1..1" -- "0..*" Appointment
+Lab "1..1" -- "1..*" BusinessHours
+Lab "1..1" -- "1..*" Test
+
+@enduml

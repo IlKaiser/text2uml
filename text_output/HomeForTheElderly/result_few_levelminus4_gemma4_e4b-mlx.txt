@@ -1,0 +1,40 @@
+@startuml
+class Home{ elderly }
+class Department{}
+class Room{ beds }
+class Bed{}
+class Category{ price }
+class TypeOfStay{}
+class Person{ identification data, registrationdate }
+class Stay{ dateofintake, effectivestart, suspended }
+class Registration{}
+class Assessment{}
+class WaitingList{ position }
+class Proposal{}
+class Invoice{ outstandingamount, remainingamount, amountpaid, paid, items }
+class Payment{}
+class CreditNote{ refund }
+class Representative{}
+
+Home "1" -- "0..*" Department
+Department "1" -- "0..*" Room
+Room "1" -- "0..*" Bed
+Bed "1" -- "1" Category
+Bed "1" -- "0..1" TypeOfStay
+Person "1" -- "1" Bed
+Person "1" -- "0..*" Stay
+TypeOfStay "1" -- "0..*" Stay
+Person "0..*" -- "0..*" Registration
+Person "1" -- "0..*" Assessment
+WaitingList "1" -- "0..*" Person
+Proposal "1" -- "1" WaitingList
+Bed "1" -- "0..*" Proposal
+Home "0..*" -- "0..*" Proposal
+Stay "1" -- "0..*" Invoice
+Invoice "1" -- "0..*" Payment
+CreditNote "1" -- "1" Invoice
+CreditNote "1" -- "0..*" Payment
+Person "0..*" -- "0..*" Invoice
+Representative "0..*" -- "0..*" Invoice
+
+@enduml

@@ -1,0 +1,63 @@
+@startuml
+class SHAS{ operationalState, infrastructureMapMaintenance, activityLogRecording }
+class User{ systemUser, smartHomeAutomationTaskManager }
+class Owner{ userRole, alertRuleSetupAndManagement }
+class AutomationTask{}
+class SmartHome{ physicalAddressLocation }
+class PhysicalAddress{ addressValue }
+class Room{ homeArea, deviceContainer}
+class SensorDevice{ uniqueDeviceId, type, activationState}
+class ActuatorDevice{ uniqueDeviceId, controllerType, activationState}
+class InfrastructureMap{}
+class SensorReading{ measuredValue, timestamp}
+class ControlCommand{ predefinedCommand, timestamp, status}
+class ActivityLog{}
+class Alert{}
+class AutomationRule{ status, operations, editConstraint }
+class Precondition{}
+class BooleanExpression{ relationalTerms, booleanOperators }
+class RelationalTerm{}
+class BooleanOperator{}
+class Action{}
+class RuleTriggerRecord{ timestamp}
+
+SHAS "1" -- "0..*" User
+User "0..*" -- "0..*" AutomationTask
+Owner "1" -- "1" User
+SHAS "1" -- "0..*" SmartHome
+SmartHome "1" -- "1" PhysicalAddress
+SmartHome "1" -- "1" Owner
+SmartHome "1" -- "2..*" Room
+Room "1" -- "0..*" SensorDevice
+Room "1" -- "0..*" ActuatorDevice
+SHAS "1" -- "0..*" SensorDevice
+SHAS "1" -- "0..*" ActuatorDevice
+SHAS "1" -- "1" InfrastructureMap
+SensorDevice "1" -- "0..*" SensorReading
+ActuatorDevice "1" -- "0..*" ControlCommand
+SmartHome "1" -- "1" ActivityLog
+SHAS "1" -- "0..*" ActivityLog
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+SmartHome "1" -- "0..*" Alert
+Owner "1" -- "0..*" Alert
+Alert "0..*" -- "0..*" AutomationRule
+SmartHome "1" -- "0..*" AutomationRule
+Owner "1" -- "0..*" AutomationRule
+AutomationRule "1" -- "1" Precondition
+AutomationRule "1" -- "1" Action
+Precondition "1" -- "1" BooleanExpression
+BooleanExpression "1" -- "1..*" RelationalTerm
+BooleanExpression "1" -- "0..*" BooleanOperator
+RelationalTerm "1" -- "0..*" Room
+RelationalTerm "1" -- "0..*" SensorDevice
+RelationalTerm "1" -- "0..*" ActuatorDevice
+RelationalTerm "1" -- "0..*" SensorReading
+RelationalTerm "1" -- "0..*" ControlCommand
+Action "1" -- "1..*" ControlCommand
+AutomationRule "0..*" -- "0..*" AutomationRule
+AutomationRule "0..*" -- "0..*" AutomationRule
+AutomationRule "1" -- "0..*" RuleTriggerRecord
+SHAS "1" -- "0..*" RuleTriggerRecord
+
+@enduml

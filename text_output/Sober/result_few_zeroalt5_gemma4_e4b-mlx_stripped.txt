@@ -1,0 +1,36 @@
+@startuml
+class Sober{ String CompanyName }
+class SelfDrivingCab{ String ModelID }
+class CarOwner{ String OwnerID, String Name }
+class Customer{ String CustomerID, String Name }
+class CabRequest{ String RequestType }
+class SoberApp{}
+class ImageRecognitionSystem{}
+class RideHailUse{ Date PickupTime, Double Fee }
+class RideShareUse{ Date PickupTime, Double NegotiatedFee }
+class TreePlantingPledge{ Int TreesPlanted}
+class Accident{ Date OccurrenceDate, String Location }
+
+Sober "1" -- "0..*" SelfDrivingCab
+Sober "1" -- "0..*" CarOwner
+CarOwner "1" -- "0..*" SelfDrivingCab
+Sober "1" -- "0..*" RideHailUse
+Sober "1" -- "0..*" RideShareUse
+
+RideHailUse "1" -- "1" SelfDrivingCab
+RideShareUse "1" -- "1" SelfDrivingCab
+RideHailUse "1" -- "1" Customer
+RideHailUse "1" -- "1" CabRequest
+
+Customer "1" -- "0..*" CabRequest
+SoberApp "1" -- "0..*" CabRequest
+ImageRecognitionSystem "1" -- "0..*" CabRequest
+
+RideShareUse "1" -- "1..10" Customer
+Customer "1" -- "0..*" RideShareUse
+
+Sober "1" -- "0..*" TreePlantingPledge
+Customer "1" -- "0..*" TreePlantingPledge
+SelfDrivingCab "1" -- "0..*" Accident
+
+@enduml

@@ -1,0 +1,24 @@
+```plantuml
+@startuml
+
+class LabTracker{ }
+class Doctor{ String PractitionerNumber, String Signature, String FullName, String Address, String PhoneNumber }
+class Requisition{ Date ValidFrom, String HealthNumber, String FirstName, String LastName, Date DateOfBirth }
+class Patient{ String Address, String PhoneNumber }
+class Appointment{ String ConfirmationNumber, Date Date, String StartTime, String EndTime }
+class Test{ String Duration, String Result, String Report }
+class Lab{ String Address, String BusinessHours, String Name, String RegistrationNumber }
+
+class DigitalSignature{ Image SignatureImage }
+
+Doctor "1..1" -- "0..*" Requisition
+Patient "0..*" -- "1..*" Appointment
+Requisition "1..*" -- "1..*" Test
+LabTracker "0..1" -- "0..*" Doctor
+LabTracker "0..1" -- "0..*" Patient
+Lab "0..*" -- "0..*" Appointment
+Test "0..*" -- "0..1" Lab
+Test "0..*" -- "0..*" DigitalSignature
+
+@enduml
+```

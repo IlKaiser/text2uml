@@ -1,0 +1,57 @@
+@startuml
+class Inhabitant{
+  String username
+  String password
+}
+
+class SensorController{
+  // Stores information about apartment and inhabitants
+}
+
+class Apartment{
+  String address
+}
+
+class Room{
+  String description
+}
+
+class Sensor{
+  String vendorId
+  String description
+  UnitType unit
+}
+
+class TemperatureSensor{
+  float minValue
+  float maxValue
+}
+
+class PowerSensor{
+  float counterReading
+}
+
+class MeasuredValue{
+  Date timestamp
+  float value
+}
+
+class Threshold{
+  float thresholdValue
+  String emailAddress
+}
+
+' Inheritance
+TemperatureSensor --|> Sensor
+PowerSensor --|> Sensor
+
+' Relations
+Apartment "1" -- "1..*" Room
+Room "1" -- "1" Sensor
+
+Sensor "1" -- "0..*" MeasuredValue
+Sensor "1" -- "0..*" Threshold
+
+Inhabitant "0..*" -- "1" SensorController
+
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class Object{}
+class Game{}
+class Player{}
+class Deck{}
+class Card{ String suit}
+class ScoringTable{}
+class Round{ List<Player> winningPlayers, Integer pointValue}
+class JackRound{}
+class SoloRound{ String typeOfSolo}
+class MandatorySoloRound{}
+
+' 3 & 4. Extract Relations and Inheritance (Generalization)
+Object <|-- Game
+Object <|-- Player
+Object <|-- Deck
+Object <|-- Card
+Object <|-- ScoringTable
+Object <|-- Round
+Object <|-- JackRound
+Object <|-- SoloRound
+Object <|-- MandatorySoloRound
+
+' 5. Assign Cardinality (Relationships)
+Game "1" -- "4" Player
+Game "1" -- "1" Deck
+Game "1" -- "1" ScoringTable
+Deck "1" -- "0..48" Card
+ScoringTable "1" -- "0..*" Round
+
+' Specific constraints/specializations
+SoloRound <|-- MandatorySoloRound
+Round "1" -- "1" Player : (via SoloRound)
+SoloRound "1" -- "1" Player
+
+@enduml

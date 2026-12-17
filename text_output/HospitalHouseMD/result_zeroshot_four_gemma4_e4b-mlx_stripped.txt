@@ -1,0 +1,29 @@
+@startuml
+class HospitalHouseMD{ String Name }
+class Patient{ String ID, String Symptoms }
+class Symptom{ String Description}
+class Doctor{ String Name}
+class HeadDoctor{ String Specialization}
+class Diagnosis{ String Date}
+class Database{ String StorageType}
+class Treatment{ String Stage, String Status}
+class Illness{ String PriorityScore}
+class ConsentForm{ String SignatureDate}
+class Nurse{ String ID}
+
+' Relations
+HospitalHouseMD "1" -- "1" Database
+Patient "1..*" -- "0..*" Symptom
+Patient "1..*" -- "1..*" Doctor
+Doctor "1" -- "0..*" Diagnosis
+Diagnosis "1" -- "1" Patient
+Treatment "1..*" -- "1" Diagnosis
+Illness "0..*" -- "0..*" Treatment
+Treatment "1" -- "1" Patient
+Patient "1" -- "0..*" ConsentForm
+HeadDoctor --|> Doctor
+
+' Additional roles/checks
+Nurse "0..*" -- "1..*" Patient
+
+@enduml

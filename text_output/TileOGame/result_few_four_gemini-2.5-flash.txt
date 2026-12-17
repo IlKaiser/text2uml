@@ -1,0 +1,75 @@
+@startuml
+
+class Application {}
+class BoardGame {
+    String Objective
+}
+class GameDesigner {
+    String Name
+}
+class Player {
+    String Name
+    Int TurnOrder
+}
+class Board {}
+class Tile {
+    Boolean Visited
+}
+class HiddenTile {}
+class ActionTile {
+    Int TurnsUntilActiveAgain
+}
+class PlayingPiece {
+    String Color
+}
+class Die {
+    Int CurrentRoll
+}
+class ConnectionPiece {}
+class Deck {
+    Int CurrentSize
+}
+abstract class ActionCard {}
+class RollDieCard {}
+class ConnectTilesCard {}
+class RemoveConnectionCard {}
+class MovePieceCard {}
+class LoseTurnCard {}
+class SpareConnectionPiecePile {
+    Int CurrentSize
+}
+
+Tile <|-- HiddenTile
+Tile <|-- ActionTile
+
+ActionCard <|-- RollDieCard
+ActionCard <|-- ConnectTilesCard
+ActionCard <|-- RemoveConnectionCard
+ActionCard <|-- MovePieceCard
+ActionCard <|-- LoseTurnCard
+
+Application "1" -- "1" BoardGame
+Application "1" -- "0..*" GameDesigner
+Application "1" -- "0..*" Player
+GameDesigner "1" -- "0..*" BoardGame
+BoardGame "1" -- "2..4" Player
+BoardGame "1" -- "1" Board
+BoardGame "1" -- "1" Die
+BoardGame "1" -- "1" Deck
+BoardGame "1" -- "1" SpareConnectionPiecePile
+BoardGame "1" -- "1" HiddenTile
+Player "1" -- "1" PlayingPiece
+Player "1" -- "1" Tile
+PlayingPiece "1" -- "1" Tile
+Tile "0..1" -- "1" PlayingPiece
+Board "1" -- "0..*" Tile
+ConnectionPiece "1" -- "2" Tile
+Tile "0..4" -- "0..*" ConnectionPiece
+Deck "1" -- "0..*" ActionCard
+SpareConnectionPiecePile "1" -- "0..*" ConnectionPiece
+ConnectTilesCard "0..*" -- "1" SpareConnectionPiecePile
+RemoveConnectionCard "0..*" -- "1" SpareConnectionPiecePile
+Player "1" -- "0..*" ActionCard
+Player "0..*" -- "1" Die
+
+@enduml

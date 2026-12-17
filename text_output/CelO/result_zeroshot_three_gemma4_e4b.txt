@@ -1,0 +1,25 @@
+@startuml
+class Organizer{ String FirstName, String LastName, String Email, String PostalAddress, String PhoneNumber, String Password }
+class Attendee{ String FirstName, String LastName, String Email, String Password }
+class Event{ Date StartDateTime, Date EndDateTime, String Occasion }
+class Location{ String Name, String Address }
+class EventType{ String Name }
+class Task{ String Description }
+class RSVP{ Enum AttendanceStatus}
+
+Organizer "1..*" -- "0..*" Event: manages
+Event "1..1" -- "0..*" Location: held at
+Event "1..1" -- "0..*" EventType: is of type
+Organizer "0..*" -- "0..*" Attendee: invites
+Event "1..*" -- "1..*" RSVP: tracks status
+
+' Relationship between Task and Event (Checklist)
+Event "1..1" -- "0..*" Task: checklist for
+
+' Relationship tracking who is doing what task at which event
+Task "0..*" -- "0..*" Attendee: assigned to by
+Event "1..1" -- "0..*" TaskAssignment: includes
+
+class TaskAssignment{ String Status}
+
+@enduml

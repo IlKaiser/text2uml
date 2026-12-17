@@ -1,0 +1,32 @@
+## Classes
+- OTS
+- Tutor: name, email address, bank account
+- Student: name, email address
+- Subject: mathematics, science, literature
+- TutoringOffer: level of expertise (primary/high school/university), hourly price
+- Availability: weekly, day, start/end time
+- TutoringRequest: level of tutoring, target date and time (first session)
+- TutoringSession: agreed time, price; confirm/offer another slot; follow-up; cancellable
+- Cancellation: student <24h pay 75%; tutor <24h 25% discount next session
+- Payment
+- creditcard
+- wiretransfer
+- TutorOfMonthAward: monthly, per subject
+
+## Relationships
+- OTS 1 used by Student many / Tutor many
+- Tutor 1 offers TutoringOffer 0..*
+- TutoringOffer 0..* for Subject 1
+- TutoringOffer 0..* has hourly price 1
+- TutoringOffer 0..* has level of expertise 1
+- Tutor 1 specifies Availability 0..*
+- Student 1 browses TutoringOffer 0..*
+- Student 1 makes TutoringRequest 0..* to Tutor 1
+- TutoringRequest 1 leads to TutoringSession 1
+- TutoringSession 0..* between Tutor 1 and Student 1
+- TutoringSession 1 schedules follow-up TutoringSession 0..*
+- Student 1 pays Payment 1 for TutoringSession 1
+- Payment 1 by creditcard 0..1 or wiretransfer 0..1
+- TutoringSession 0..* cancelled by Student 1 or Tutor 1
+- TutorOfMonthAward 0..* for Subject 1
+- TutorOfMonthAward 0..* to Tutor 1

@@ -1,0 +1,24 @@
+@startuml
+
+class Department{ String Name }
+class Room{ String Number, Int Capacity }
+class Bed{ String SerialNumber }
+class StayCategory{ String TypeName, Double Price }
+class Inhabitant{ String ID}
+class Stay{ Date StartDate}
+class Proposal{ String Status}
+class Invoice{ Date IssueDate, Double AmountDue}
+class CreditNote{ Date CreationDate, Double RefundAmount}
+
+Department "1" -- "0..*" Room
+Room "1" -- "0..*" Bed
+Bed "0..*" -- "1" StayCategory
+Inhabitant "1" -- "1" Bed
+Inhabitant "1" -- "0..*" Stay
+Stay "0..*" -- "1" StayCategory
+Inhabitant "1" -- "0..*" Proposal
+StayCategory "1" -- "0..*" Proposal
+Stay "1" -- "0..*" Invoice
+Invoice "0..1" -- "0..1" CreditNote
+
+@enduml

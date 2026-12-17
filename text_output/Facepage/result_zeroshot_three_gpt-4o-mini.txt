@@ -1,0 +1,19 @@
+@startuml
+
+class User{ String ID, String Name, String Email, Date DateOfBirth }
+class Account{ String AccountNumber, String AccountType }
+class BusinessAccount{ String CompanyName, double MonthlyFee }
+class PersonalAccount{}
+class Page{ String PageName, int NumberOfVisits }
+class AdvertisementPage{ double BounceRate, double ClickThroughRate, double ConversionRate }
+
+User "1..1" -- "1..1" Account
+Account "1..1" -- "0..*" Page
+User "1..1" -- "0..1" BusinessAccount
+User "1..1" -- "0..1" PersonalAccount
+Account <|-- BusinessAccount
+Account <|-- PersonalAccount
+Page "1..1" -- "0..*" Page : Privileges
+BusinessAccount "0..*" -- "0..*" AdvertisementPage
+
+@enduml

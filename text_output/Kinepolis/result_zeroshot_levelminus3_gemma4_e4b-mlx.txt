@@ -1,0 +1,28 @@
+@startuml
+class Kinepolis{}
+class Cinema{ String town, String website }
+class Theatre{ Integer number_of_seats }
+class Show{ Time starting_time, Date publication_date, Boolean cancellable }
+class Movie{}
+class Copy{ String location}
+class SeatReservation{ Boolean online, Time up_to_1h_before_start, Boolean payment_by_credit_card, Boolean cancellable_up_to_24h_before, Boolean credit_card_debited_after_cancellation }
+class Offer{ Boolean new_seat, String same_movie, String another_theatre, Boolean accept_decline, Time expires_24h_before_start}
+class Ticket{ Integer seat_number, Boolean entrance_ticket_anonymous_non_cancellable_non_refundable, Boolean free_ticket_sent_home}
+class Customer{}
+class TicketingDesk{ String display_of_available_seats_vs_Theatre_seats}
+
+Kinepolis "1" -- "0..*" Cinema
+Cinema "1" -- "1..*" Theatre
+Movie "1" -- "0..*" Copy
+Copy "1" -- "1" Theatre
+Show "1" -- "1" Movie
+Theatre "1" -- "0..*" Show
+
+Customer "1" -- "0..*" SeatReservation
+SeatReservation "1" -- "0..1" Offer
+Offer "1" -- "0..1" Ticket
+Customer "1" -- "0..*" Ticket
+
+TicketingDesk "1" -- "1" Theatre
+
+@enduml

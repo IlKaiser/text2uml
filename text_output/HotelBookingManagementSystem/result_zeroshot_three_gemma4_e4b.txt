@@ -1,0 +1,62 @@
+@startuml
+class Traveller{
+  String Name
+  String CompanyName
+  String CompanyAddress
+  String TravelPreferences
+}
+
+class Hotel{
+  String City
+  String Address
+  String ChainName
+}
+
+class RoomType{
+  String TypeName
+}
+
+class SearchCriteria{
+  String City
+  Date ArrivalDate
+  Date DepartureDate
+  Integer NumRooms
+  Integer MinStarRating
+  Float MaxBudget
+  String TravelPreferences
+}
+
+class Booking{
+  String BookingID
+  Date ArrivalDate
+  Date DepartureDate
+  Integer NumRooms
+  Float TotalPrice
+  String Status
+  Date ConfirmationDeadline
+  String PaymentMethod
+  Float ReliabilityRating
+}
+
+class SpecialOffer{
+  String OfferDetails
+  String UniqueBookingIdentifier
+}
+
+class CreditCardInfo{
+  String CardNumber
+  String ExpiryDate
+}
+
+Traveller "1" -- "0..*" Booking: creates
+Traveller "1" -- "0..*" SearchCriteria: initiates
+SearchCriteria "1" -- "0..*" Booking: leads_to
+
+Hotel "1" -- "0..*" RoomType: offers
+
+Booking "1" -- "1" CreditCardInfo: requires
+
+Booking "1..*" -- "0..*" SpecialOffer: receives_offer
+
+Hotel "1" -- "0..*" Booking: confirms
+@enduml

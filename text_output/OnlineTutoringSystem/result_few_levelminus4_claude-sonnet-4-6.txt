@@ -1,0 +1,70 @@
+@startuml
+
+class OTS {}
+class Tutor {
+    String Name
+    String Email
+    String BankAccount
+}
+class Student {
+    String Name
+    String Email
+}
+class Subject {
+    String Name
+}
+class TutoringOffer {
+    String LevelOfExpertise
+    Double HourlyPrice
+}
+class WeeklyAvailability {
+    String DayOfWeek
+    Time StartTime
+    Time EndTime
+}
+class TutoringRequest {
+    String LevelOfTutoring
+    Date TargetDate
+    Time TargetTime
+}
+class TutoringSession {
+    DateTime AgreedTime
+    Boolean CancelledByStudent
+    Boolean CancelledByTutor
+}
+class Payment {
+    Double Amount
+}
+class CreditCard {
+    String CardNumber
+    String CardHolder
+}
+class WireTransfer {
+    String IBAN
+}
+class Award {
+    String Title
+    Date Month
+}
+
+OTS "1..1" -- "0..*" Student
+OTS "1..1" -- "0..*" Tutor
+Tutor "1..1" -- "0..*" TutoringOffer
+TutoringOffer "0..*" -- "1..1" Subject
+Tutor "1..1" -- "0..*" WeeklyAvailability
+Student "0..*" -- "0..*" TutoringOffer
+Student "0..*" -- "0..*" Tutor
+TutoringRequest "0..*" -- "1..1" Subject
+TutoringRequest "1..1" -- "1..1" TutoringSession
+Tutor "1..1" -- "0..*" TutoringSession
+Student "0..*" -- "0..*" TutoringSession
+TutoringSession "0..1" -- "0..1" TutoringSession
+TutoringSession "1..1" -- "0..*" Payment
+Payment "1..1" -- "0..1" CreditCard
+Payment "1..1" -- "0..1" WireTransfer
+Award "0..*" -- "1..1" Tutor
+Award "0..*" -- "1..1" Subject
+Student "1..1" -- "0..*" TutoringRequest
+Tutor "1..1" -- "0..*" WeeklyAvailability
+
+@enduml

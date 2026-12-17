@@ -1,0 +1,32 @@
+```plantuml
+@startuml
+
+class User { String uniqueID, String name, String email, Date dateOfBirth }
+class Account { String accountNumber, String type }
+class Fuel { String type }
+class DailyPrice { Date date, Float pricePerLiter }
+class Permission { String allowance }
+class Problem { String type }
+class TreatmentPlan { String standardPlan }
+class ActualTreatment {}
+class MedicalAction { String action }
+class Page { String pageName, Int numberOfVisits }
+class Examination {}
+
+User "0..*" -- "1..1" Account
+Account "1..1" -- "0..*" Examination
+Examination "0..*" -- "1..1" Fuel
+Account "1..1" -- "0..*" Permission
+Permission "0..*" -- "1..1" Fuel
+Problem "1..1" -- "1..1" TreatmentPlan
+TreatmentPlan "1..1" -- "0..*" Fuel
+Account "0..*" -- "1..1" Problem
+Account "1..1" -- "0..*" ActualTreatment
+ActualTreatment "0..*" -- "1..1" TreatmentPlan
+ActualTreatment "0..*" -- "1..1" User
+ActualTreatment "1..1" -- "0..*" Examination
+ActualTreatment "1..1" -- "0..*" MedicalAction
+Account "1..1" -- "0..*" User
+
+@enduml
+```

@@ -1,0 +1,36 @@
+@startuml
+class Employee{ String name, String socialSecurityNumber }
+class CreativeEmployee {
+}
+class OscarWinner { String hasOscar }
+class Technician{ String fieldOfActivity }
+class Director { String assistantName }
+class Actor { String education }
+class FilmSet{ String location }
+class Film{ String title, Integer yearOfRelease }
+class Genre{ Enum thriller, action, horror, comedy }
+class Screenwriter{ String name, String mostSuccessfulFilm }
+class Screenplay{ String title, String version, Date date, Integer numberOfScenes, String plot }
+class Novel{ String title, String author }
+class Concept{}
+
+Employee <|-- CreativeEmployee
+CreativeEmployee <|-- Director
+Employee <|-- OscarWinner
+OscarWinner <|-- Director
+CreativeEmployee <|-- Actor
+
+Employee "0..*" -- "0..*" FilmSet : works on
+Film "*" -- "*" FilmSet : used for / shot at
+Film "0..*" -- "0..*" Genre : assigned
+
+Screenwriter "1" -- "0..*" Screenplay : creates
+Screenplay "1" -- "0..1" Novel : based on
+Screenplay "1" -- "0..1" Concept : based on
+
+Film "1" -- "0..*" Screenplay : based on / written for
+Actor "0..*" -- "0..*" Screenplay : reads
+
+Director "0..*" -- "0..*" Screenplay : implements
+
+@enduml

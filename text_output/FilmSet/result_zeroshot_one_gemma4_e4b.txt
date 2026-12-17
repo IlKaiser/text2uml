@@ -1,0 +1,34 @@
+@startuml
+class Employee{ String name, String socialSecurityNumber }
+class Director{ String assistantName, Boolean hasOscar }
+class Actor{ String completedEducation, Boolean hasOscar }
+class Technician{ String fieldOfActivity }
+
+class FilmSet{ String location }
+class Film{ String title, Integer yearOfRelease, Genre genre }
+enum Genre { THRILLER, ACTION, HORROR, COMEDY }
+
+class Screenwriter{ String name }
+class Novel{ String title }
+class Education{ String completedEducationDetails }
+
+class Screenplay{ String title, String version, Date date, Integer numberOfScenes, String plot }
+
+' Inheritance
+Employee <|-- Director
+Employee <|-- Actor
+Employee <|-- Technician
+
+' Relationships
+Screenwriter "1" -- "1..*" Screenplay: writes >
+Novel "0..*" -- "0..*" Screenplay: based on >
+FilmSet "1..*" -- "1..*" Film: used for >
+Genre "1" -- "1..*" Film: has >
+
+' Specific links and attributes
+Actor "1" -- "1" Education: completed >
+Director "1" -- "0..*" Actor: manages >
+Screenplay "1..1" -- "1" Film: written for >
+Actor "0..*" -- "0..*" Film: acts in >
+
+@enduml

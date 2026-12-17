@@ -1,0 +1,40 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class Game{ String Objective, Boolean IsEnded }
+class Designer{ String BoardLayoutDefinition, String HiddenTileLocation, String ActionTileLocations, Integer CardDeckSize }
+class Player{ String Name, Integer CurrentTurn }
+class PlayingPiece{ String Color }
+class Board{ List<Tile> Tiles, List<ConnectionPiece> Connections }
+class Tile{ String ColorState, Boolean IsActionTile}
+class ActionTile { String HiddenIdentity }
+class ConnectionPiece{ Integer SpareCount }
+class Deck{ Integer CardCount }
+class ActionCard{ String Instruction }
+class Die{ Integer Value }
+
+' 3, 4 & 5. Extract Relations and Assign Cardinality
+' Inheritance
+ActionTile --|> Tile
+
+' Game relationships
+Designer "1" -- "1" Game : defines
+Game "1" -- "2..4" Player : takes turns
+
+' Piece/Player relationship
+Player "1" -- "1" PlayingPiece : controls
+
+' Board relationships
+Board "1" -- "0..*" Tile : holds
+Board "1" -- "0..*" ActionTile : contains
+
+' Tile connections (Self-relationship mediated by ConnectionPiece)
+Tile "0..*" -- "1" ConnectionPiece : connects_to
+Tile "0..*" -- "0..*" Tile : adjacent_sides
+
+' Card/Deck relationships
+Deck "1" -- "32" ActionCard : contains
+
+' Player/Die relationship
+Player "1" -- "1" Die : rolls
+
+@enduml

@@ -1,0 +1,62 @@
+@startuml
+class User{
+  String name
+  String emailAddress
+}
+
+class Student {
+  --
+}
+
+class Tutor {
+  --
+  BankAccountDetails bankAccount
+}
+
+class Subject {
+  String subjectName
+}
+
+class TutoringOffer {
+  String levelOfExpertise
+  Float hourlyPrice
+}
+
+class Availability {
+  DayOfWeek day
+  Time startTime
+  Time endTime
+}
+
+class TutoringRequest {
+  Date targetDate
+  Time targetTime
+  String requestedLevel
+}
+
+class Session {
+  Date sessionDate
+  Time sessionTime
+  Boolean isCancelled
+}
+
+class Payment {
+  PaymentMethod paymentMethod
+  Float amountPaid
+}
+
+User <|-- Student
+User <|-- Tutor
+
+Tutor "1" -- "*" Availability : has >
+Tutor "1" -- "*" TutoringOffer : offers >
+Subject "1" -- "*" TutoringOffer : relates to >
+
+Student "1" -- "*" TutoringRequest : makes >
+Tutor "1" -- "*" TutoringRequest : receives >
+
+TutoringRequest "1" -- "0..1" Session : leads to >
+Session "1" -- "1" Student : involves >
+Session "1" -- "1" Payment : results in >
+
+@enduml

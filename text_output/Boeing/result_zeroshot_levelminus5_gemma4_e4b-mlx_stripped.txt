@@ -1,0 +1,32 @@
+@startuml
+class Boeing{}
+class Aircraft{
+}
+class "airline company"{
+}
+class Contract{
+    String deliveryConditions
+    String legalAspects
+    String longTermStatus
+}
+class Acquisition{
+    String chosenModel
+    Float negotiatedPrice
+    String optionsAndCustomizations
+    Date deliveryDate
+}
+class Employee{
+}
+
+"Boeing" "1" -- "0..*" Aircraft : builds/sells on demand
+"Boeing" "1" -- "0..*" "airline company" : sells aircrafts to
+Contract "1" -- "0..*" Acquisition
+Contract "0..*" -- "airline company" "1"
+Acquisition "0..*" -- "1" Aircraft
+Contract "0..*" -- "1" Employee
+Employee "1" -- "0..*" Contract
+
+' Modeling the mother/daughter relationship as a self-association on 'airline company'
+"airline company" "1" -- "0..*" "airline company" : shifts to partner airlines
+
+@enduml

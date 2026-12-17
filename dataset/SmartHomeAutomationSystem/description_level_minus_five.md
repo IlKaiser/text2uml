@@ -1,0 +1,51 @@
+## Classes
+- SHAS: manages smart home automation tasks
+- InfrastructureMap
+- User
+- SmartHome: physicalAddress
+- Room
+- DeviceType: temperature, movement, light, lock
+- SensorDevice: deviceIdentifier(unique); activated/deactivated
+- ActuatorDevice(controller): deviceIdentifier(unique); activated/deactivated
+- SensorReading: measuredValue, timestamp
+- ControlCommand: name(lockDoor, turnOnHeating), timestamp, status(requested/completed/failed)
+- ActivityLog
+- Alert
+- AutomationRule: triggeredTimestamp; created/edited/activated/deactivated (edit only if deactivated)
+- Precondition
+- Action: sequence of ControlCommands
+- BooleanExpression
+- RelationalTerm
+- BooleanOperator: AND, OR, NOT
+- Owner
+
+## Relationships
+- SHAS 1 — serves — User many
+- SHAS 1 — maintains — InfrastructureMap 1
+- SHAS 1 — manages — SmartHome many
+- SmartHome 1 — consists of — Room 1..*
+- Room 1 — contains — SensorDevice 0..*
+- Room 1 — contains — ActuatorDevice 0..*
+- SensorDevice many — of — DeviceType 1
+- ActuatorDevice many — of — DeviceType 1
+- SensorDevice 1 — provides — SensorReading 0..*
+- ActuatorDevice 1 — receives — ControlCommand 0..*
+- SmartHome 1 — recorded in — ActivityLog 1
+- ActivityLog 1 — records — SensorReading 0..*
+- ActivityLog 1 — records — ControlCommand 0..*
+- SmartHome 1 — has — Owner 1..*
+- Owner 1 — sets up/manages — AutomationRule 0..*
+- Owner 1 — sets up — Alert 0..*
+- Alert many — set by — AutomationRule 1..*
+- AutomationRule 1 — has — Precondition 1
+- AutomationRule 1 — has — Action 1
+- Precondition 1 — is — BooleanExpression 1
+- BooleanExpression 1 — connects — RelationalTerm 1..*
+- BooleanExpression 1 — uses — BooleanOperator 0..*
+- Action 1 — sequence of — ControlCommand 1..*
+- RelationalTerm many — refers to — Room 0..*
+- RelationalTerm many — refers to — SensorDevice 0..*
+- RelationalTerm many — refers to — ActuatorDevice 0..*
+- RelationalTerm many — refers to — SensorReading 0..*
+- RelationalTerm many — refers to — ControlCommand 0..*
+- AutomationRule many — depends on/conflicts with — AutomationRule many

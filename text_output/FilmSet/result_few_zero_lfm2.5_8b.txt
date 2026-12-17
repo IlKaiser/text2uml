@@ -1,0 +1,72 @@
+@startuml
+
+class Employee {
+    String Name
+    Boolean Suspended
+}
+class CreativeEmployee {
+}
+class Director {
+    String AssistantName
+    Boolean Oscar
+}
+class Actor {
+    String CompletedEducation
+    Boolean Oscar
+}
+class Technician {
+    String FieldOfActivity
+}
+class FilmSet {
+    String Location
+}
+class Film {
+    String Title
+    String YearOfRelease
+    String Genre
+}
+class Screenwriter {
+    String Name
+    String MostSuccessfulFilm
+}
+class Screenplay {
+    String Title
+    String Version
+    Date InvoiceDate
+    Int NumberOfScenes
+    String Plot
+}
+class Novel {
+    String Title
+    String Author
+}
+class Concept {
+    String BasisAlternative
+}
+
+// Relationships
+Employee "0..*" FilmSet
+Director Oscar
+Actor "0..*" Oscar
+FilmSet -- "0..*" Film
+Contract "1" -- "0..*" Invoice
+InsurancePolicy "1" -- "0..*" Contract
+Customer "1" -- "0..*" Claim
+Claim "1" -- "0..*" ClaimCase
+ClaimCase "1" -- "0..*" CompensationPayment
+Estimator "0..*" -- "0..*" ClaimCase
+Customer "0..*" -- "0..1" Broker
+Pump "1" -- "0..*" RefuelTurn
+Pump "1" -- "0..*" CashTurn
+GasStation "1" -- "0..*" Pump
+CardHolder "1" -- "0..*" Invoice
+CardHolder "1" -- "0..*" RefuelTurn
+Invoice "1" -- "0..*" InvoiceLine
+RefuelTurn "1" -- "0..1" InvoiceLine
+FilmSet -- "0..*" Film
+Film -- 1 Screenplay
+Screenwriter "0..*" Screenplay
+Screenplay -- 0..* Novel
+Screenplay -- 0..* Concept
+
+@enduml

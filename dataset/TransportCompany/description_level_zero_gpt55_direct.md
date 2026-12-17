@@ -1,0 +1,34 @@
+## Classes
+- TransportCompany — modernization target, computerized solution, staff (around 60 Drivers, 6–7 other Employees: Planners and AdministrativeStaff).
+- ManagingDirector — meeting stakeholder, structure/organization discussion.
+- Employee — name, social security number.
+- Driver — Employee role, order assignment/completion role.
+- Planner — Employee role, system login (username, password), vehicle-type decision role.
+- AdministrativeStaff — Employee role, system login (username, password), field of activity.
+- Customer — name, billing address.
+- Vehicle — license plate number, mileage.
+- VehicleType — examples (refrigerated truck, small van, loading platform, box truck).
+- RepairOrInspection — duration, cost.
+- RepairShop — name, address.
+- Order — needed date/time, package size, comment/additional information, start time, finish time, pick-up address, delivery address.
+- PartnerCompany — name, address.
+
+## Relationships
+- TransportCompany to ManagingDirector — 1 -> 1, it has the structure/organization meeting with him.
+- It to Employee — 1 -> around 66–67, it employs them (around 60 Drivers; 6–7 Planners and AdministrativeStaff), and it stores their names and social security numbers.
+- Driver to Employee — 1 -> 1, it has its subtype identity.
+- Planner to Employee — 1 -> 1, it has its subtype identity.
+- AdministrativeStaff to Employee — 1 -> 1, it has its subtype identity.
+- TransportCompany to Customer — 1 -> 0..*, it manages their details (name, billing address).
+- It to Vehicle — 1 -> 0..*, it manages them (license plate number, mileage).
+- VehicleType to Vehicle — 1 -> 0..*, it classifies them (Vehicle -> 1 type).
+- Vehicle to RepairOrInspection — 1 -> 0..*, it has its repair/inspection history.
+- RepairShop to RepairOrInspection — 1 -> 0..*, it is recorded for each repair/inspection (RepairOrInspection -> 1 shop).
+- Employee to RepairOrInspection — 1 -> 0..*, it is recorded as the vehicle-to-shop employee (RepairOrInspection -> 1 employee).
+- Driver to Order — 1 -> 0..*, they receive assigned orders and complete them (completed Order -> 1 driver).
+- Customer to Order — 1 -> 0..*, they are clients (Order -> 1 customer; usual call/request details: needed date/time, package size).
+- VehicleType to Order — 1 -> 0..*, it is the needed type (planner knowledge; basis: needed date/time, package size; Order -> 1 type).
+- Planner to Order — 1 -> 0..*, assigning it to a Vehicle, with planner identity mandatory for every vehicle-assigned order (Order -> 1 planner).
+- Vehicle to Order — 1 -> 0..*, it is the assigned/completion vehicle (completed Order -> 1 vehicle).
+- AdministrativeStaff to Order — 1 -> 0..*, they are the direct placement option (Order -> 0..1; XOR PartnerCompany).
+- PartnerCompany to Order — 1 -> 0..*, it is the partner placement option (Order -> 0..1; XOR AdministrativeStaff).

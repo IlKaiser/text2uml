@@ -1,0 +1,74 @@
+@startuml
+class SHAS{
+  infrastructureMap
+  activityLog
+  runtimeElement
+}
+class User
+class owners {
+  + inherits from User
+}
+class SmartHome{
+  physicalAddress
+}
+class Room{
+  name
+}
+class SensorDevice{
+  deviceIdentifier
+  devicestatus
+}
+class ActuatorDevice{
+  deviceIdentifier
+  devicestatus
+}
+class SensorReading{
+  measuredValue
+  timestamp
+}
+class ControlCommand{
+  commandtype
+  timestamp
+  commandstatus
+  nextcommand
+}
+class ActivityLog{}
+class AutomationRule{
+  precondition
+  action
+  rulestatus
+  created
+  edited
+  activated
+  deactivated
+  triggeredTimestamp
+}
+class booleanexpression{}
+class binaryexpression{
+  leftexpr
+  rightexpr
+}
+class notexpression{}
+class RelationalTerm{}
+class commandsequence{}
+
+SmartHome "1" -- "1..*" Room
+Room "1..*" -- "0..*" SensorDevice
+Room "1..*" -- "0..*" ActuatorDevice
+SensorDevice "1" -- "0..*" SensorReading
+ControlCommand "1" -- "1..1" ActuatorDevice
+
+ActivityLog "1" -- "0..*" SmartHome
+ActivityLog "0..*" -- "0..*" SensorReading
+ActivityLog "0..*" -- "0..*" ControlCommand
+
+owners "1" -- "0..*" AutomationRule
+AutomationRule "1" -- "1..1" booleanexpression
+AutomationRule "1" -- "1..1" commandsequence
+booleanexpression "0..*" -- "0..*" RelationalTerm
+
+AutomationRule "0..*" -- "0..*" AutomationRule
+
+SHAS "1" -- "0..*" AutomationRule
+
+@enduml

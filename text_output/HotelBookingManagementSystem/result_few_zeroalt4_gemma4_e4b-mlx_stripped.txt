@@ -1,0 +1,25 @@
+@startuml
+class BusinessTraveller{ String Name, String BillingInfo, Boolean BreakfastIncluded, Boolean FreeWifi, Boolean FrontDesk, String CreditCardInfo, Double ReliabilityRating }
+class HMBS{ String SystemID }
+class Hotel{ String City, String Address, Boolean RoomTypeFullyBooked, Double FinancialCompensation }
+class HotelChain{ String Name }
+class Booking{ String UniqueID, Double Price, String CityArea, Int HotelRating, String KeyPreferences, Enum Status, Enum PaymentType, Date CancellationDeadline, Boolean ConfirmationStatus }
+class SpecialOffer{ String OfferID, String SwitchOption }
+class RoomType{ Enum Type }
+class SearchCriteria{ String City, Date ArrivalDate, Date DepartureDate, Int NumberOfRooms, RoomType Type, Int MinHotelRating, Double TentativeBudget }
+class City{ String Location }
+
+BusinessTraveller "1" -- "1" HMBS
+BusinessTraveller "1" -- "0..*" SearchCriteria
+HMBS "1" -- "0..*" Hotel
+HMBS "1" -- "0..*" SpecialOffer
+HMBS "1" -- "0..5" BusinessTraveller
+BusinessTraveller "1" -- "1" Booking
+Booking "0..1" -- "1" BusinessTraveller
+HMBS "1" -- "1" Booking
+Hotel "1" -- "1" City
+Hotel "0..1" -- "1" HotelChain
+Hotel "1" -- "0..*" RoomType
+HMBS "1" -- "0..*" BusinessTraveller
+
+@enduml

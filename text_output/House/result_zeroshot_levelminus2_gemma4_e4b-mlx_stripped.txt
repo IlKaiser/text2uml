@@ -1,0 +1,36 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class House{ String address, String buildingMaterial }
+class Basement{ double size, String name }
+class SemiDetachedHouse{ boolean hasGarden, int numberOfWindows }
+class Carport{ double capacity, boolean isFlatRoof }
+class Garage{ boolean hasAutomaticDoor }
+class Company{ String name, String address }
+class JobLog{ double hours, double agreedPrice }
+class EarthBasement{ double humidityLevel }
+class ConcreteBasement
+
+' 3. Extract Relations and Inheritance
+' SemiDetachedHouse inherits from House
+SemiDetachedHouse <|-- House
+
+' Basement hierarchy (Generalization)
+Basement <|-- EarthBasement
+Basement <|-- ConcreteBasement
+
+' Relationships
+' R1: House - Basement
+House "0..1" -- "1" Basement
+
+' R2: SemiDetachedHouse - Carport / Garage (XOR constraint modeled via multiplicity and constraints)
+SemiDetachedHouse "1..2" -- "1" Carport
+SemiDetachedHouse "0..1" -- "0..1" Garage
+
+' R3: House - Company (Many-to-Many assumed for 'serviced by several')
+House "0..*" -- "0..*" Company
+
+' R4: House - JobLog (One house has many job logs)
+House "1..*" -- "1..*" JobLog
+
+
+@enduml

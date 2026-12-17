@@ -1,0 +1,18 @@
+@startuml
+
+class Traveller{ String Name, String BillingInfo, String CompanyName, String Address, String TravelPreferences }
+class AccommodationDeal{ String Price, String CityArea, String HotelRating, String KeyPreferences, String BookingIdentifier }
+class Booking{ String CreditCardInfo, Boolean IsPrePaid, Date CancellationDeadline }
+class Hotel{ String Address, String City, String HotelChain, String RoomTypes }
+class RoomType{ String Type, Integer MinimumRating, Float MaxCostPerNight }
+class Search{ String City, Date DateOfArrival, Date DateOfDeparture, Integer NumberOfRooms, List<RoomType> RoomTypes, Float TentativeBudget, List<String> TravelPreferences }
+class Offer{ String SpecialOfferDetails }
+
+Traveller "1..1" -- "0..*" Booking
+Traveller "1..*" -- "0..*" AccommodationDeal
+Booking "1..1" -- "1..1" Hotel
+Hotel "1..*" -- "0..*" RoomType
+RoomType "1..1" -- "0..*" Offer
+Traveller "1..*" -- "0..*" Search
+
+@enduml

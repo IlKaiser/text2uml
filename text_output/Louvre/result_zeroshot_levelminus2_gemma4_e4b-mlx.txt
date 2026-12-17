@@ -1,0 +1,36 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class Museum{ String name, String location, String system }
+class Location{ String type }
+class Exhibition{ Date openingDate, String planningPhase }
+class Employee{ String role }
+class SeniorEmployee { String expertiseArea }
+class JuniorEmployee { String projectFocus }
+class ExhibtionItem{ String desiredCharacteristics }
+class Piece{ String status }
+class Collector{}
+
+' 3. Extract Relationships and Inheritance
+' R7: Employee coaches Employee (junior <- senior) -> Generalization
+SeniorEmployee --|> Employee
+JuniorEmployee --|> Employee
+
+' 4 & 5. Assign Relations and Cardinality
+' R1: Location develops series of Exhibitions
+Location "1" -- "0..*" Exhibition
+
+' R2: Exhibition assigned Employee as coordinator (Assuming one primary coordinator)
+Exhibition "1..1" -- "0..*" Employee
+
+' R3: Exhibition defines ExhibitionItems
+Exhibition "1..1" -- "0..*" ExhibtionItem
+
+' R5: Collector possesses candidate Pieces
+Collector "1..*" -- "0..*" Piece
+
+' R4 & R6: ExhibitionItem requests/sources Piece(s) from Collector (Complex relationship modeled via direct links)
+' An Item is linked to a specific piece and sourced by a collector.
+ExhibtionItem "0..*" -- "0..1" Piece
+ExhibtionItem "0..*" -- "1..1" Collector
+
+@enduml

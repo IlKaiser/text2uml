@@ -1,0 +1,30 @@
+@startuml
+class University{ String totalEmployeesCount }
+class Faculty{ String name }
+class Institute{ String name, String address }
+class Employee{ String ssn, String name, String emailAddress }
+class Dean{ }
+class ResearchStaff{ }
+class AdministrativeStaff{ }
+class ResearchAssistant{ String researchField }
+class Project{ String name, Date startDate, Date endDate }
+class Course{ String courseId, String name, Integer weeklyDurationHours }
+
+Employee <|-- Dean
+Employee <|-- ResearchStaff
+Employee <|-- AdministrativeStaff
+Employee <|-- ResearchAssistant
+
+University "1" -- "0..*" Faculty
+Faculty "1" -- "0..*" Institute
+
+Dean "1" -- "1" Faculty : heads
+
+ResearchAssistant "1..*" -- "0..*" Institute
+ResearchAssistant "0..*" -- "0..*" Course
+
+' Modeling the RA-Project relationship with attributes (hours) requires an association class or explicit link attribute.
+' Since we cannot describe relations, we model it as a many-to-many link and assume the hours are tracked via this relation.
+ResearchAssistant "*" -- "*" Project : has work lasting hours
+
+@enduml

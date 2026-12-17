@@ -1,0 +1,42 @@
+@startuml
+class User {
+    String username
+    String password
+}
+class Player {
+    Int lives
+    Int totalScore
+}
+class Admin {
+    String roleDescription
+}
+class Game {
+    String name
+    Double minSpeed
+    Double speedIncreaseFactor
+    Double maxLength
+    Double minLength
+}
+class Level {
+    Int levelNumber
+    String startingArrangement
+}
+class Block {
+    String color
+    Int points
+}
+class HallOfFame {
+    List<PlayerScore> scores
+}
+
+User <|-- Player
+User <|-- Admin
+
+Game "1" -- "0..*" Level
+Game "1" -- "0..*" Block
+Game "1" -- "1" HallOfFame
+
+Admin "1" -- "1" Game
+Player "0..*" -- "0..*" Game
+
+@enduml

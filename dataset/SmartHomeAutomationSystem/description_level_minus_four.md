@@ -1,0 +1,37 @@
+## Classes
+- SHAS: InfrastructureMap
+- User
+- Owner (User)
+- SmartHome: physicalAddress
+- Room
+- Device: deviceIdentifier, activated/deactivated
+- Sensor (Device)
+- Actuator(controller) (Device)
+- SensorReading: measuredValue, timestamp
+- ControlCommand: name(lockDoor/turnOnHeating), timestamp, status(requested/completed/failed)
+- ActivityLog
+- AutomationRule: created/edited/activated/deactivated, triggeredTimestamp
+- Precondition
+- BooleanExpression
+- BooleanOperator (AND,OR,NOT)
+- RelationalTerm
+- Action
+
+## Relationships
+- SHAS manages SmartHome for User
+- SHAS updates InfrastructureMap on Device activate/deactivate
+- Owner owns SmartHome
+- SmartHome consists of Room
+- Room contains Device (Sensor, Actuator)
+- Sensor provides SensorReading
+- ControlCommand sent to Actuator
+- SHAS records ActivityLog
+- ActivityLog records SensorReading, ControlCommand for SmartHome
+- Owner creates/edits/activates/deactivates AutomationRule (only deactivated editable)
+- Precondition is BooleanExpression
+- BooleanExpression connects BooleanOperator, of RelationalTerm
+- RelationalTerm refers Room, Sensor, Actuator, SensorReading, ControlCommand
+- AutomationRule has Precondition, Action
+- Action sequence of ControlCommand
+- AutomationRule depends on/conflicts with AutomationRule
+- SHAS records AutomationRule triggeredTimestamp

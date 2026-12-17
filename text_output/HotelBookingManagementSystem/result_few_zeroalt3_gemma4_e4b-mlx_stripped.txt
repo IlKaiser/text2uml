@@ -1,0 +1,32 @@
+@startuml
+class Traveller{ String Name, String SearchCriteria, String TravelPreferences, String CreditCardDetails, String ReliabilityRating }
+class HMBS{ String BookingPlatform, String OfferAggregator, String RatingCalculator, String CancellationManager }
+class Hotel{ String PhysicalAddress, String CityLocation, String ChainAffiliation, String RoomInventory, String ConfirmationHandler }
+class HotelChain{ String CorporateOperator }
+class City{ String GeographicLocation }
+class Booking{ String UniqueIdentifier, Double Price, String Area, String Rating, String Preferences, String PaymentStatus, String ConfirmationStatus, String CancellationDeadline }
+class SpecialOffer{ String CompetitiveBid, String ValidityWindow, String SelectionCriteria }
+class RoomType{ String Type, String AvailabilityPeriod, String OccupancyStatus }
+class TravelPreferences{ String AmenityFilters, String SearchParameters }
+class BillingInformation{ String PersonalName, String CompanyName, String MailingAddress }
+class CreditCardInformation{ String PaymentAuthorization }
+class ReliabilityRating{ String HistoricalPerformanceMetric }
+class CancellationDeadline{ String TemporalBoundary }
+class FinancialCompensation{ String MonetaryRemedy }
+
+Traveller "0..*" -- "1" HMBS
+HMBS "1" -- "0..*" Hotel
+Hotel "0..*" -- "0..*" SpecialOffer
+Traveller "0..*" -- "0..*" Booking
+Hotel "0..*" -- "0..*" Booking
+Booking "0..*" -- "1" CancellationDeadline
+HMBS "1" -- "0..*" ReliabilityRating
+Hotel "0..*" -- "1" City
+Hotel "0..*" -- "0..1" HotelChain
+Hotel "0..*" -- "0..*" RoomType
+Traveller "0..*" -- "0..*" TravelPreferences
+Traveller "0..*" -- "1" BillingInformation
+Traveller "0..*" -- "1" CreditCardInformation
+Hotel "0..*" -- "0..1" FinancialCompensation
+
+@enduml

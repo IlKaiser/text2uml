@@ -1,0 +1,51 @@
+@startuml
+class Aircraft{ String name, String type, Integer yearOfManufacture, Date nextInspectionDate }
+class Flight{ String flightNumber, Date date }
+class Passenger{ String name, String passportNumber }
+class Ticket{ String ticketNumber, Double price, Boolean upgradeDesiredFlag }
+class PassengerAircraft{ Integer numberOfSeats }
+class SeatCategory{ String designation, Boolean entertainmentProgramFlag, Integer seatCount }
+class Airline{ String name }
+class FlightAttendant{ String name, Date employmentDate, Boolean isChiefSteward }
+class Pilot{ String name, Date employmentDate, String license }
+class Airport{ String name, String address, Integer numberOfRunways }
+
+PassengerAircraft --|> Aircraft
+
+' A performs F
+Aircraft "1" -- "1..*" Flight
+
+' P <-> T <-> F (T is the association class)
+Passenger "0..*" -- "0..*" Ticket
+Flight "0..*" -- "0..*" Ticket
+
+' PA has SC
+PassengerAircraft "1" -- "0..*" SeatCategory
+
+' T belongs to SC
+Ticket "1" -- "1" SeatCategory
+
+' A is associated with AL (membership)
+Aircraft "1" -- "0..1" Airline
+
+' AL employs FA
+Airline "1" -- "1..*" FlightAttendant
+
+' AL employs PI
+Airline "1" -- "1..*" Pilot
+
+' F requires FA
+Flight "1" -- "1..*" FlightAttendant
+
+' F is flown by PI (Captain + Co-pilots)
+Flight "1" -- "1..3" Pilot
+
+' A has home AP
+Aircraft "1" -- "0..1" Airport
+
+' F departs from AP
+Flight "1" -- "1" Airport
+' F arrives at AP (Second distinct association required by spec)
+Flight "1" -- "1" Airport
+
+@enduml

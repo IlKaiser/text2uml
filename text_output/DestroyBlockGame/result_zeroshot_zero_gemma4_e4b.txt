@@ -1,0 +1,79 @@
+```plantuml
+@startuml
+skinparam classAttributeIconSize 0
+
+class User{
+  String username
+  String password
+  LoginChoice loginMode
+}
+
+class Player {
+  int initialLives
+}
+
+class Admin {
+}
+
+class Game{
+  String name
+  Boolean isPublished
+  Boolean autoSave
+  Boolean resumable
+  Boolean confirmNextLevel
+  float minSpeed
+  float speedIncreaseFactor
+  int maxLength
+  int minLength
+}
+
+class HallOfFame{
+  Map<String, Integer> totalScores
+  Map<String, Integer> highScores
+}
+
+class Block{
+  String color
+  int points
+}
+
+class Level{
+  int levelNumber
+  Boolean hasStartingArrangement
+  boolean isRandomOptional
+  int fixedBlockCount
+}
+
+class GridCell{
+  String position
+}
+
+class Ball{
+  float currentSpeed
+  Direction direction
+}
+
+class Paddle{
+  String initialPosition
+  float minLength
+  float maxLength
+}
+
+User <|-- Player
+User <|-- Admin
+
+Admin "1" -- "0..*" Game : creates >
+Game "1" -- "1" HallOfFame
+Admin "1" -- "1..*" Block
+Game "1" -- "1..99" Level
+Level "1" -- "1..*" Block
+Block "1" -- "1" GridCell
+Game "1" -- "1" Ball
+Player "1" -- "1" Paddle
+
+Player "0..*" -- "0..*" Game : plays >
+Ball "1" -- "0..*" Block : hits >
+Player "1..*" -- "1" HallOfFame : competes for >
+
+@enduml
+```

@@ -1,0 +1,40 @@
+@startuml
+class EBike{
+}
+class Frame{
+    Material: String
+}
+class DriveSystem{
+    motor: Motor
+}
+class Controller{
+    state: StateEnum
+}
+class AdvancedController{
+    NextMaintenanceDate: Date
+}
+class BasicController{
+}
+class Battery{
+    EnergyCapacity: Wh
+}
+class Wheel{
+}
+class Motor{
+}
+
+' Inheritance
+Controller <|-- AdvancedController
+Controller <|-- BasicController
+
+' Relations
+EBike "1" -- "1" Frame : has
+Frame "1" -- "2" Wheel : holds
+EBike "1" -- "0..1" Battery : connects to
+EBike "1" -- "1" DriveSystem : has
+EBike "1" -- "1" Controller : uses
+
+Controller "1" -- "1" DriveSystem : commands
+Controller "1" -- "0..1" Battery : controls
+
+@enduml

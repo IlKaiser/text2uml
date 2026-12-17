@@ -1,0 +1,39 @@
+@startuml
+
+class Home{ String Address }
+class Department{ String Name }
+class Room{ String RoomNumber }
+class Bed{ String Status }
+class Category{ String Name, Double Price }
+class Stay{ Date StartDate, Date EndDate }
+class Inhabitant{ String Name }
+class RegistrationProcess{ }
+class Assessment{ }
+class BasicData{ String Identification }
+class Question{ String Content }
+class WaitingList{ }
+class Payment{ Double Amount }
+class Invoice{ Double OutstandingAmount }
+class CreditNote{ Double Amount }
+class Staff{ String Name }
+
+Home "1..1" -- "1..*" Department
+Department "1..1" -- "1..*" Room
+Room "1..1" -- "1..*" Bed
+Bed "1..1" -- "1..1" Category
+Category "1..*" -- "1..*" Stay
+Inhabitant "0..*" -- "0..*" Stay
+Inhabitant "1..1" -- "0..1" RegistrationProcess
+RegistrationProcess "1..1" -- "1..*" BasicData
+BasicData "1..1" -- "0..*" Question
+Inhabitant "1..1" -- "1..*" Assessment
+Assessment "1..1" -- "1..*" Question
+Assessment "1..1" -- "1..1" WaitingList
+WaitingList "1..1" -- "0..*" Inhabitant
+Home "1..1" -- "0..*" Payment
+Payment "1..1" -- "1..1" Invoice
+Payment "0..*" -- "0..*" CreditNote
+Invoice "1..1" -- "0..*" Staff
+Staff "1..*" -- "0..*" Inhabitant
+
+@enduml

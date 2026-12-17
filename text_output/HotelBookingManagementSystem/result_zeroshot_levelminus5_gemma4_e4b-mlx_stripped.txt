@@ -1,0 +1,48 @@
+@startuml
+class Traveller{ String name, String travelPreferences, Float reliabilityRating }
+class BillingInformation{ String companyName }
+class Address{}
+class CreditCardInformation{}
+class HBMS{}
+class Search{ String city, Date dateOfArrival, Date dateOfDeparture, Integer numberOfRooms, String roomType, Float minimumHotelRating, Float budget, String travelPreferences }
+class Offer{}
+class SpecialOffer{ Date deadline, Integer count }
+class Booking{ String uniqueBookingIdentifier, Float price, String cityArea, Float hotelRating, String keyPreferences, Date cancellationDeadline, Boolean isConfirmed }
+class PreliminaryBooking{}
+class FinalizedBooking{}
+class Hotel{ Float rating }
+class City{}
+class HotelChain{}
+class RoomType{ String type, Date availablePeriodStart, Date availablePeriodEnd, Boolean isFullyBooked }
+class Confirmation{}
+class FinancialCompensation{}
+
+Traveller "1" -- "1..*" HBMS
+Traveller "1" -- "1" BillingInformation
+BillingInformation "1" -- "1" Address
+Traveller "1" -- "1" CreditCardInformation
+Booking "1" -- "1" CreditCardInformation
+Traveller "1" -- "0..*" Search
+HBMS "1" -- "0..*" Offer
+Offer "0..*" -- "1..*" Hotel
+Traveller "1" -- "0..*" Booking
+
+' Inheritance relationships (Generalization)
+Booking <|-- PreliminaryBooking
+Booking <|-- FinalizedBooking
+
+PreliminaryBooking "1" -- "0..*" SpecialOffer
+HBMS "1" -- "0..*" PreliminaryBooking
+Hotel "0..*" -- "0..*" PreliminaryBooking
+
+HBMS "1" -- "5" SpecialOffer
+Hotel "1" -- "0..*" Booking
+Hotel "1" -- "0..*" FinancialCompensation
+Hotel "1..*" -- "1" City
+Hotel "1..*" -- "1" Address
+HotelChain "0..1" -- "0..*" Hotel
+Hotel "1" -- "1..*" RoomType
+
+HBMS "1" -- "0..*" FinalizedBooking
+
+@enduml

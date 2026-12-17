@@ -1,0 +1,95 @@
+@startuml
+class Employee {
+    String name
+    String socialSecurityNumber
+}
+class Driver {
+    String name
+    String socialSecurityNumber
+}
+class Planner {
+    String name
+    String socialSecurityNumber
+    String username
+    String password
+}
+class AdministrativeStaff {
+    String name
+    String socialSecurityNumber
+    String username
+    String password
+    String fieldOfActivity
+}
+class Customer {
+    String name
+    String billingAddress
+}
+class Vehicle {
+    String licensePlateNumber
+    Double mileage
+}
+class RefrigeratedTruck {
+    String licensePlateNumber
+    Double mileage
+}
+class SmallVan {
+    String licensePlateNumber
+    Double mileage
+}
+class LoadingPlatform {
+    String licensePlateNumber
+    Double mileage
+}
+class BoxTruck {
+    String licensePlateNumber
+    Double mileage
+}
+class RepairShop {
+    String name
+    String address
+}
+class Repair {
+    Double duration
+    Double cost
+}
+class Order {
+    String comment
+    Date startTime
+    Date finishTime
+    String pickUpAddress
+    String deliveryAddress
+}
+class PartnerCompany {
+    String name
+    String address
+}
+
+Driver --|> Employee
+Planner --|> Employee
+AdministrativeStaff --|> Employee
+RefrigeratedTruck --|> Vehicle
+SmallVan --|> Vehicle
+LoadingPlatform --|> Vehicle
+BoxTruck --|> Vehicle
+
+Employee "1" -- "0..*" Driver
+Employee "1" -- "0..*" Planner
+Employee "1" -- "0..*" AdministrativeStaff
+
+Vehicle "1" -- "0..*" RefrigeratedTruck
+Vehicle "1" -- "0..*" SmallVan
+Vehicle "1" -- "0..*" LoadingPlatform
+Vehicle "1" -- "0..*" BoxTruck
+
+
+Customer "1" -- "0..*" Order
+Driver "1" -- "0..*" Order
+Planner "1" -- "0..*" Order
+AdministrativeStaff "0..1" -- "0..1" Order
+PartnerCompany "0..1" -- "0..1" Order
+
+Vehicle "1" -- "0..*" Repair
+RepairShop "1" -- "0..*" Repair
+Employee "0..1" -- "0..*" Repair
+
+@enduml

@@ -1,0 +1,76 @@
+@startuml
+
+class Sober {
+    String Name
+}
+class SelfDrivingCab {
+    Boolean OwnerRegistered
+    Boolean Available
+}
+class CarOwner {
+    String Name
+    String OwnerRecord
+}
+class Customer {
+    String Name
+    String Number
+}
+class CabRequest {
+    String Type
+    Date RequestTime
+}
+class SoberApp {
+    String EstimatedWaitTime
+}
+class ImageRecognitionSystem {
+    String ModelType
+}
+class RideHailUse {
+    Date PickupTime
+    Date DropOffTime
+    String PickupLocation
+    String DropOffLocation
+    Double Duration
+    Double Distance
+    Int PassengerCount
+    Double Fee
+    String RequestType
+}
+class RideShareUse {
+    Date PickupTime
+    Date DropOffTime
+    String PickupLocation
+    String DropOffLocation
+    Double Duration
+    Double Distance
+    Int CustomerCount
+    Double Fee
+}
+class TreePlantingPledge {
+    Date PledgeDate
+}
+class Accident {
+    Date Date
+    String Location
+    Double DamageAmount
+}
+
+Sober "1" -- "0..*" SelfDrivingCab
+Sober "1" -- "0..*" CarOwner
+CarOwner "1" -- "0..*" SelfDrivingCab
+Sober "1" -- "0..*" RideHailUse
+Sober "1" -- "0..*" RideShareUse
+RideHailUse "1" -- "1" SelfDrivingCab
+RideShareUse "1" -- "1" SelfDrivingCab
+RideHailUse "1" -- "1" Customer
+RideHailUse "1" -- "1" CabRequest
+Customer "1" -- "0..*" CabRequest
+SoberApp "1" -- "0..*" CabRequest
+ImageRecognitionSystem "1" -- "0..*" CabRequest
+RideShareUse "1..1" -- "1..10" Customer
+Customer "1" -- "0..*" RideShareUse
+Sober "1" -- "0..*" TreePlantingPledge
+Customer "1" -- "0..*" TreePlantingPledge
+SelfDrivingCab "1" -- "0..*" Accident
+
+@enduml

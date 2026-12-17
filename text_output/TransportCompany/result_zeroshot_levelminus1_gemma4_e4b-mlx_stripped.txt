@@ -1,0 +1,59 @@
+@startuml
+' 1. Extract Classes and Attributes (including inheritance)
+class Employee{ String firstname, String lastname, String name, String ssn, String socialSecurityNumber }
+class Driver {
+}
+class Planner { String username, String password }
+class AdministrationEmployee { String fieldOfActivity }
+class OtherEmployee {
+}
+class Customer{ String name, String billingAddress }
+class Vehicle{ String licensePlateNumber, Integer milage }
+class refrigeratedTruck {
+}
+class smallVan {
+}
+class loadingPlatform {
+}
+class boxTruck {
+}
+class RepairShop{ String name, String address }
+class Repair{ Integer duration, Double cost, Date date }
+class Order{ String comment, DateTime startTime, DateTime endtime, DateTime finishTime, String pickupAddress, String deliveryAddress, Integer packetsize, Integer packageSize }
+class PartnerFirm{ String name, String address }
+
+' 2. Extract and Assign Relations (Inheritance first)
+Driver --|> Employee
+Planner --|> Employee
+AdministrationEmployee --|> Employee
+OtherEmployee --|> Employee
+Vehicle <|-- refrigeratedTruck
+Vehicle <|-- smallVan
+Vehicle <|-- loadingPlatform
+Vehicle <|-- boxTruck
+
+' 3. Define Relationships (Bi-directional arcs only)
+' R1: Employee employed by company (Using PartnerFirm as the organizational entity for simplicity)
+Employee "0..*" -- "1..*" PartnerFirm
+
+' R2 & R3: Vehicle undergoes Repair at RepairShop; Employee took vehicle to RepairShop
+Repair "1..1" -- "0..*" Vehicle
+Repair "1..1" -- "0..*" RepairShop
+Employee "0..*" -- "0..*" RepairShop
+
+' R4: Planner assigns Order to Vehicle
+Planner "1..*" -- "0..*" Order
+Order "1..1" -- "0..*" Vehicle
+
+' R5: Driver completes Order with Vehicle
+Driver "1..*" -- "0..*" Order
+Order "1..1" -- "1..1" Driver ' Assuming an order is completed by exactly one driver for simplicity of the link
+
+' R6: Order client Customer
+Customer "1..*" -- "0..*" Order
+
+' R7: Order placed with administrationEmployee or PartnerFirm
+Order "0..1" -- "0..1" AdministrationEmployee
+Order "0..1" -- "0..1" PartnerFirm
+
+@enduml

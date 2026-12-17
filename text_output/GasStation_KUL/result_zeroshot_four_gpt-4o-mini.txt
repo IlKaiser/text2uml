@@ -1,0 +1,37 @@
+@startuml
+
+class OilCompany{ }
+class GasStation{ }
+class Customer{ String Name }
+class Payment{ String PaymentMethod }
+class RefuelTurn{ }
+class FuelCard{ }
+class Invoice{ String Amounts }
+class Discount{ }
+class Turnover{ }
+class Pump{ }
+class Gasoline{ String Type }
+class Reservoir{ Float Quantity }
+class Report{ }
+class Tank{ }
+class Block{ }
+
+OilCompany "1..1" -- "0..*" GasStation
+GasStation "1..*" -- "1..*" Pump
+Customer "0..*" -- "0..*" Payment
+Customer "0..*" -- "0..*" RefuelTurn
+Customer "0..*" -- "0..*" FuelCard
+Customer "0..*" -- "0..*" Invoice
+Customer "0..*" -- "0..*" Turnover
+Customer "0..*" -- "1..*" Discount
+Payment "0..*" -- "0..*" RefuelTurn
+RefuelTurn "1..1" -- "1..1" Invoice
+Invoice "1..1" -- "1..1" Turnover
+Invoice "1..1" -- "0..*" Discount
+RefuelTurn "0..*" -- "0..1" FuelCard
+Pump "1..1" -- "1..1" Gasoline
+Pump "1..1" -- "1..1" Reservoir
+Reservoir "1..1" -- "0..*" Report
+Tank "1..1" -- "1..1" Block
+
+@enduml

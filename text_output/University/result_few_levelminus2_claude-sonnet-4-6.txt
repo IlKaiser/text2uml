@@ -1,0 +1,47 @@
+@startuml
+
+class University {
+    Int TotalEmployees
+}
+class Faculty {
+    String Name
+}
+class Institute {
+    String Name
+    String Address
+}
+class Employee {
+    String SSN
+    String Name
+    String Email
+}
+class Dean extends Employee {}
+class ResearchStaff extends Employee {}
+class AdministrativeStaff extends Employee {}
+class RA extends ResearchStaff {
+    String FieldOfResearch
+}
+class Lecturer extends RA {}
+class Project {
+    String Name
+    Date StartDate
+    Date EndDate
+}
+class Course {
+    String ID
+    String Name
+    Int WeeklyDurationHours
+}
+class RAProject {
+    Int Hours
+}
+
+University "1..1" -- "1..*" Faculty
+Faculty "1..1" -- "1..*" Institute
+Faculty "1..1" -- "1..1" Dean
+Institute "1..*" -- "1..*" RA
+RA "1..*" -- "0..*" Project
+(RA,Project) .. RAProject
+Lecturer "1..*" -- "0..*" Course
+
+@enduml

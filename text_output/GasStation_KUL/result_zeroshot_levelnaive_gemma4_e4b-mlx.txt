@@ -1,0 +1,20 @@
+@startuml
+class GasStation{ String Location }
+class Pump{ Boolean IsBlocked, String Type }
+class GasolineType{ String Name }
+class Reservoir{ Decimal ReorderLevel, Decimal CriticalLevel }
+class Customer{ Status Status }
+class RefuelTurn{ Decimal Amount, DateTime TurnTime}
+class Invoice{ Decimal TotalAmount, Date InvoiceDate}
+class DailyReport{ DateTime ReportDate}
+
+GasStation "1" -- "0..*" Pump
+Pump "1" -- "1" GasolineType
+Pump "1" -- "1" Reservoir
+RefuelTurn "1..*" -- "1" Pump
+Customer "1" -- "0..*" RefuelTurn
+Invoice "1" -- "1..*" RefuelTurn
+Customer "1" -- "0..*" Invoice
+DailyReport "1" -- "0..*" Pump
+
+@enduml

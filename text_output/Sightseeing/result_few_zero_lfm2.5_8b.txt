@@ -1,0 +1,72 @@
+@startuml
+class City {
+    String Name
+    Int NumberOfInhabitants
+}
+class Attraction {
+    String Name
+    String Address
+}
+class GuidedTour {
+    Int Duration
+    Int Number
+}
+class Person {
+    String Name
+    class Visitor {
+        String Name
+    }
+    class Guide {
+        String Name
+    }
+}
+class Discount {
+    Double Amount
+}
+class Invoice {
+    Int Number
+    Double Discount
+    String Status
+}
+class InvoiceLine {
+    Int Number
+}
+class GasStation {
+    String Name
+    class Pump {
+        Int RefuelTurnNumber
+    }
+    class CardHolder {
+        Boolean Suspended
+    }
+    class Pump "1" -- "0..*" RefuelTurn
+    class CashTurn {}
+}
+class Pump {
+    String Type
+    Boolean InUse
+    Double RefillThreshold
+    Boolean Blocked
+    class RefuelTurn {
+        Int RefuelTurnNumber
+    }
+}
+class RefuelTurn {
+    Int RefuelTurnNumber
+}
+class CardHolder {
+    Boolean Suspended
+    class Invoice "1" -- "0..*" InvoiceLine
+    class RefuelTurn "1" -- "0..*" CashTurn
+}
+class Visitor {
+    class GuidedTour {
+        String Name
+    }
+}
+class Guide {
+    class GuidedTour {
+        Int Number
+    }
+}
+@enduml

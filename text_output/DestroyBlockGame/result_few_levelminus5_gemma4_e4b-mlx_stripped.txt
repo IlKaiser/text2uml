@@ -1,0 +1,38 @@
+@startuml
+class DestroyBlockApplication{}
+class User{ String username, String password }
+class Player{ String password }
+class Admin{ String password }
+class Game{ String name, Double minimumSpeed, Double speedIncreaseFactor, Integer maximumLength, Integer minimumLength, Boolean published }
+class HallOfFame{}
+class Block{ String color, Integer points, Integer numberOfBlocks }
+class Level{ Integer levelNumber, Boolean random, Integer numberOfBlocksShown }
+class GridPosition{ String x, String y }
+class Ball{ Double speed, String direction }
+class Paddle{ Double length }
+class PlayArea{}
+class Score{ Integer totalScore }
+class Life{}
+
+DestroyBlockApplication "1" -- "0..*" Game
+User "1" -- "1" Player
+User "1" -- "0..1" Admin
+Admin "1" -- "0..*" Game
+Game "1" -- "0..*" Player
+Game "1" -- "1" HallOfFame
+Player "0..*" -- "1" HallOfFame
+Game "1" -- "0..*" Block
+Game "1" -- "1..*" Level
+Level "1" -- "0..*" Block
+Block "1" -- "1" GridPosition
+Game "1" -- "1" Ball
+Game "1" -- "1" Paddle
+Player "0..*" -- "1" Paddle
+Game "1" -- "1" PlayArea
+Ball "0..*" -- "1" PlayArea
+Ball "0..*" -- "1" Block
+Player "1" -- "0..*" Life
+Player "1" -- "0..*" Score
+Score "1" -- "1" HallOfFame
+
+@enduml

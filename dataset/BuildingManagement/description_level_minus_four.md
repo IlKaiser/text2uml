@@ -1,0 +1,32 @@
+## Classes
+- WebPortal: version number, url address
+- Building: id(unique), name, energy class(A,B,C,D), address, year of construction
+- Entry: name; isPublic(optional)
+- textualentry (textual information)
+- numericentry (float, unit free text)
+- Image: file name; profile photo flag
+- User: user name(unique), email address, password
+- Administrator: id card number
+- Comment
+- Visitor
+
+## Relationships
+- WebPortal provides catalog of Building
+- Building owned by User (owner)
+- User adds Entry to Building
+- Entry belongs to Building
+- Entry generalizes textualentry
+- Entry generalizes numericentry
+- Building has Image
+- Image is profile photo of Building
+- Visitor registers with WebPortal as User
+- WebPortal visited by Visitor
+- Visitor becomes User
+- User generalizes Administrator
+- Administrator sets up User account
+- User creates Building
+- User manages Entry
+- User comments Building via Comment
+- Administrator deletes Comment
+- Visitor searches Building (full-text)
+- Visitor views public Entry

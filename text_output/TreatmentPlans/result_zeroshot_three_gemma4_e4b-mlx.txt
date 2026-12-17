@@ -1,0 +1,22 @@
+@startuml
+class Patient{ String Name, Date ArrivalDate }
+class Problem{ String Description }
+class Doctor{ String Name, String Specialization }
+class Hospital{ String Name, String Location }
+class ExaminationType{ String TypeName }
+class Examination{ String Result, Date ExecutionDate }
+class TreatmentPlan{ String PlanID, String DefinitionDate }
+class ActualTreatment{ String RecordID, Date StartDate }
+
+Patient "0..*" -- "1" Problem
+Problem "1..*" -- "0..*" TreatmentPlan
+Doctor "1..*" -- "1" Hospital
+Hospital "0..*" -- "0..*" ExaminationType
+Examination "1..1" -- "0..*" ExaminationType
+TreatmentPlan "1..*" -- "0..*" ExaminationType
+
+Patient "0..*" -- "0..*" ActualTreatment
+Problem "1..1" -- "0..*" ActualTreatment
+Doctor "1..1" -- "0..*" ActualTreatment
+
+@enduml

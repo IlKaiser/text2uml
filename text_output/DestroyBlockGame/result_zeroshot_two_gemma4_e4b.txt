@@ -1,0 +1,47 @@
+@startuml
+class User{
+    + username: String
+    + password: String
+}
+
+class Player {
+}
+
+Player --|> User : "1"
+class Admin {
+}
+
+Admin --|> User : "1"
+
+class Game{
+    + name: String
+    + minSpeed: Float
+    + speedIncreaseFactor: Float
+    + maxLength: Float
+    + minLength: Float
+}
+
+class Block{
+    + color: String
+    + points: Integer
+}
+
+class Level{
+    + levelNumber: Integer
+    + numStartingBlocks: Integer
+    + isRandom: Boolean
+    + startingArrangement: List<String>
+}
+
+class HallOfFame{
+    + score: Integer
+    + date: Date
+}
+
+Game "1" *-- "1" HallOfFame
+Admin "0..*" -- "1" Game : designs
+Player "0..*" -- "0..*" Game : plays
+Game "1" -- "1..99" Level
+Block "0..*" -- "0..*" Level : defines
+
+@enduml

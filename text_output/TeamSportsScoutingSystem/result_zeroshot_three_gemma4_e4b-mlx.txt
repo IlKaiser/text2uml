@@ -1,0 +1,49 @@
+@startuml
+abstract class Employee{
+}
+class HeadCoach {
+}
+class Scout {
+}
+class Director {
+}
+
+Employee <|-- HeadCoach
+Employee <|-- Scout
+Employee <|-- Director
+
+class Player{
+    String Name
+    String ID
+}
+
+class PlayerProfile{
+    String TargetPosition
+    String AttributeName
+    String AttributeValue
+}
+
+class LongList{
+    Date EvaluationDate
+}
+
+class ShortList{
+    Date DecisionDate
+}
+
+class ScoutingReport{
+    String Pros
+    String Cons
+    String Recommendation
+}
+
+Player "0..*" -- "1..*" ScoutingReport : has
+Player "0..*" -- "0..*" LongList : is_on
+Player "0..*" -- "0..*" ShortList : is_on
+
+Scout "0..*" -- "0..*" LongList : manages
+
+HeadCoach "0..*" -- "1..*" PlayerProfile : identifies
+Director "0..*" -- "0..*" Player : makes_offer
+
+@enduml

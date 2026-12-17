@@ -1,0 +1,18 @@
+@startuml
+class Customer{ String head-office address, String delivery addresses, String VAT number }
+class Address{ String head-office type, String delivery-location type }
+class Product{ Double current stock level, Boolean availability }
+class Order{ Boolean paid-in-full requirement, Date paid-date, Date shipped-date, Boolean fully-shipped mark, String payment timing }
+class OrderLine{ Int quantity ordered, String shipped/to-be-shipped status }
+class Invoice{ Boolean sent for an order, Boolean paid in full }
+class Shipment{ String FSM status, String missing/damaged tracking }
+
+Customer "1" -- "0..*" Order
+Customer "1" -- "0..*" Address
+Order "1" -- "1..*" OrderLine
+Order "1" -- "1" Invoice
+Order "1" -- "0..*" Shipment
+Shipment "1" -- "1..*" OrderLine
+Product "1" -- "1..*" OrderLine
+
+@enduml

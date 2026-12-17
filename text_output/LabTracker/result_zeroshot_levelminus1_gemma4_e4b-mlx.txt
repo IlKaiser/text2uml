@@ -1,0 +1,32 @@
+@startuml
+abstract class Person{ String firstname, String lastname, Date dateofbirth, String address, String phonenumber, String idnumber }
+class Doctor { String practitionerNumber, String signature }
+class Patient { String healthNumber }
+
+Person <|-- Doctor
+Person <|-- Patient
+
+class Requisition{ Date effectivedate, Integer repetitionCount, Enum repetitionInterval }
+class TestExamination{ String testType, String specificTest, Float duration, Float durationAdditive, String group, String access; String blood, String ultrasound, String xRay, String urineStool }
+class TestResult{ Boolean negativePositive, String report}
+class Appointment{ String confirmationNumber, Date date, Time startTime, Time endTime, Float changeCancelFee }
+class Lab{ String name, String registrationNumber, String address, Float fee }
+class BusinessHour{ DayOfWeek dayofweek, Time startTime, Time endTime}
+class LabNetwork{}
+
+Doctor "1" -- "0..*" Requisition : creates for
+Patient "1" -- "0..*" Requisition : receives
+Requisition "1" -- "1..*" TestExamination : combines
+TestExamination "1" -- "0..*" TestResult : results in
+Doctor "1" -- "0..*" TestResult : views
+Patient "1" -- "0..*" TestResult : views
+
+Patient "1" -- "0..*" Appointment : books
+Requisition "1" -- "1..*" Appointment : requires
+Lab "1" -- "0..*" Appointment : handles
+
+Lab "1" -- "0..*" BusinessHour : sets
+TestExamination "1" -- "1..*" Lab : offered by
+LabNetwork "1" -- "1..*" TestExamination : defines duration
+
+@enduml

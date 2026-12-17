@@ -1,0 +1,37 @@
+@startuml
+class User {
+    String ID
+    String Name
+    String Email
+    Date DateOfBirth
+}
+class Account {
+    String accountNumber
+}
+class PersonalAccount {
+}
+class BusinessAccount {
+    String companyName
+    Double monthlyFee
+}
+class Page {
+    String pageName
+    Int numberOfVisits
+}
+class AdvertisementPage {
+    Double bounceRate
+    Double clickThroughRate
+    Double conversionRate
+}
+
+User "1" -- "1" Account
+Account <|-- PersonalAccount
+Account <|-- BusinessAccount
+Page <|-- AdvertisementPage
+
+// An account administers pages (via the superclass)
+Account "1" -- "0..*" Page
+
+// A business account creates an advertisement page
+BusinessAccount "1" -- "0..*" AdvertisementPage
+@enduml

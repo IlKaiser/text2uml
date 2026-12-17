@@ -1,0 +1,30 @@
+@startuml
+class Person{ String firstName, String lastName }
+class Teacher { String email }
+class Student
+class School{ String name }
+class Room { String name }
+class Classroom { Integer capacity }
+class Gym { Float sizeSqM }
+class ClassGroup { String name }
+class TeachingAssignment { Float hours }
+
+Person <|-- Teacher
+Person <|-- Student
+Room <|-- Classroom
+Room <|-- Gym
+
+' Relations: School and People/Rooms
+School "1" -- "0..*" Room : contains
+Student "1" -- "0..*" School : attends
+School "1" -- "0..1" Teacher : principal
+
+' Relations: Teaching (Many-to-many with attributes)
+Teacher "1" -- "0..*" TeachingAssignment
+School "1" -- "0..*" TeachingAssignment
+
+' Relations: Class Group and Students/Rooms
+Student "10..31" -- "1" ClassGroup : belongs to
+ClassGroup "1" -- "1" Classroom : assigned to
+
+@enduml

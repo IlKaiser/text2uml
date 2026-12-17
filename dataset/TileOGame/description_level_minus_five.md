@@ -1,0 +1,36 @@
+## Classes
+- Tile-O application
+- Designer: designs game, board layout
+- Player: color; Player 1 starts, then 2,3,4
+- Game: one at a time, no pause/save; find hidden tile
+- Board
+- Tile: color white→black visited; sides right/left/top/bottom; startingposition
+- HiddenTile
+- ActionTile: turns regular N turns (set by designer); hidden until landed
+- PlayingPiece: unique color
+- ConnectionPiece: pile of 32 spare
+- Die
+- Deck: 32 action cards
+- ActionCard: (i)extra-turn roll, (ii)connect 2 adjacent tiles w/ connection piece, (iii)remove connection piece to spare pile, (iv)move piece to arbitrary non-current tile, (v)lose next turn
+
+## Relationships
+- Designer 1 — designs — Game 1
+- Game 1 — played by — Player 2..4
+- Game 1 — has — Board 1
+- Game 1 — uses — Die 1
+- Game 1 — uses — Deck 1
+- Designer 1 — places — Tile 0..* on Board 1
+- Board 1 — contains — Tile 0..*
+- Tile 1 — connected via ConnectionPiece 1 — Tile 0..1 per side (4 sides)
+- Board 1 — has ConnectionPiece 0..*
+- Player 1 — owns — PlayingPiece 1
+- PlayingPiece 1 — moves along — Tile 0..*
+- Board 1 — has — HiddenTile 1 (indicated by designer)
+- Board 1 — has — ActionTile 0..* (set by designer)
+- Player 1 — startingposition on — Tile 1
+- Designer 1 — defines — Deck 1
+- Deck 1 — contains — ActionCard 32
+- Tile 1 — specializes — ActionTile 0..1; Tile 1 — specializes — HiddenTile 0..1
+- ActionTile 1 — draws first — ActionCard 1 from Deck 1
+- Spare pile 1 — holds — ConnectionPiece 32
+- Die 1 — rolled by — Player 1

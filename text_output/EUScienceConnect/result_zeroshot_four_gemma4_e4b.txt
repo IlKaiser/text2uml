@@ -1,0 +1,46 @@
+@startuml
+class Person{
+  String PersonID
+  String PhoneNumber
+}
+
+class Institution{
+  String InstitutionCode
+}
+
+class Topic{
+  String Keyword
+}
+
+class Article{
+  String DOI
+  String Title
+}
+
+class PeerReviewedArticle{
+  Integer CitationCount
+}
+
+class TechnicalReport{}
+
+class Journal{
+  String Name
+  Float ImpactFactor
+}
+
+class Publisher{
+  String Name
+}
+
+Person "1..*" -- "0..*" Institution : works for
+Person "0..*" -- "0..*" Topic : has topic
+Article <|-- PeerReviewedArticle
+Article <|-- TechnicalReport
+
+Institution "1" -- "0..*" TechnicalReport : publishes
+Journal "1" -- "0..*" PeerReviewedArticle : publishes
+
+Publisher "1" -- "0..*" Journal : owns
+
+Person "0..*" -- "0..*" Article : writes/reviews
+@enduml

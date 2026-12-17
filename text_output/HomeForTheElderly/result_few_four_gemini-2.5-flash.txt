@@ -1,0 +1,103 @@
+@startuml
+
+class Home {
+}
+class Department {
+}
+class Room {
+}
+class Bed {
+}
+class Category {
+    Double Price
+}
+class TypeOfStay {
+}
+class Person {
+}
+class Inhabitant {
+}
+class Stay {
+    String Status
+    Date IntakeDate
+    Date StartDate
+    Date EndDate
+    Double Discount
+}
+class RegistrationProcess {
+}
+class Question {
+}
+class IdentificationData {
+    String BasicData
+}
+class Staff {
+}
+class Assessment {
+}
+class Ability {
+}
+class NeedForHelp {
+}
+class BasicActivity {
+}
+class WaitingList {
+}
+class WaitingListEntry {
+    Date RegistrationDate
+    Int Position
+}
+class Proposal {
+    String Status
+    Date ResponseDeadline
+}
+class Invoice {
+    Double OutstandingAmount
+    String Status
+}
+class CreditNote {
+}
+class Representative {
+}
+class InvoiceItem {
+}
+
+Category <|-- TypeOfStay
+Person <|-- Inhabitant
+
+Home "1" -- "1..*" Department
+Department "1" -- "1..*" Room
+Room "1" -- "1..*" Bed
+Bed "1..*" -- "1" Category
+Home "1" -- "1..*" TypeOfStay
+Inhabitant "1" -- "1..*" Stay
+Bed "1" -- "1" Stay
+Person "1" -- "0..1" RegistrationProcess
+RegistrationProcess "1" -- "1..*" Question
+Question "0..*" -- "1" IdentificationData
+Person "1" -- "1" IdentificationData
+Staff "0..*" -- "0..*" RegistrationProcess
+Staff "0..*" -- "0..*" Assessment
+Person "1" -- "0..*" Ability
+Assessment "1" -- "1..*" Question
+Question "0..*" -- "1" NeedForHelp
+Person "1" -- "0..*" NeedForHelp
+NeedForHelp "1" -- "1..*" BasicActivity
+TypeOfStay "0..*" -- "1" Assessment
+Person "1" -- "0..1" TypeOfStay
+Person "1" -- "0..*" WaitingListEntry
+WaitingList "1" -- "0..*" WaitingListEntry
+WaitingList "1" -- "1" TypeOfStay
+TypeOfStay "0..*" -- "1" WaitingListEntry
+Person "0..*" -- "1" Proposal
+Bed "0..*" -- "1" Proposal
+WaitingListEntry "1" -- "0..1" Proposal
+Stay "1" -- "0..*" Invoice
+Person "1" -- "0..*" Invoice
+Invoice "1" -- "0..1" CreditNote
+Person "1" -- "0..*" CreditNote
+Staff "0..*" -- "0..*" Invoice
+Inhabitant "1" -- "0..1" Representative
+Invoice "1" -- "1..*" InvoiceItem
+
+@enduml

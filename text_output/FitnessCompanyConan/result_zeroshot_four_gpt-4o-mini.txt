@@ -1,0 +1,24 @@
+@startuml
+
+class Member{ String FirstName, String FamilyName, Date BirthDate }
+class Trainer{ String FirstName, String FamilyName, Date BirthDate, String Diploma }
+class Center{ String Name, String Address }
+class Room{ int Number, int MaxCapacity }
+class Session{ Date Date, Time StartHour, String Type }
+class Person{ String FirstName, String FamilyName, Date BirthDate }
+class Prospect{ String FirstName, String FamilyName, Date BirthDate }
+class Intern{ String FirstName, String FamilyName, Date BirthDate, String Diploma }
+
+Member "0..*" -- "0..*" Session
+Trainer "0..*" -- "0..*" Session
+Center "1..*" -- "1..*" Room
+Room "1..1" -- "0..*" Session
+Session "0..*" -- "1..1" Trainer
+Session "0..*" -- "1..1" Center
+Session "0..*" -- "0..1" Person
+Person <|-- Member
+Person <|-- Prospect
+Person <|-- Trainer
+Person <|-- Intern
+
+@enduml

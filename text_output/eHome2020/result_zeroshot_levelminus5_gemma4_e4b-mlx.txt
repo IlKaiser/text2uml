@@ -1,0 +1,33 @@
+@startuml
+abstract class Sensor{ String vendorId; String description; Enum Unit { CELSIUS, WATT }; float lastValue }
+class TemperatureSensor{ float minValue; float maxValue }
+class PowerSensor{ float totalPowerConsumption; }
+
+class Apartment{ String address; String email }
+class Inhabitant{ String username; String password }
+class Room{ String description }
+class Value{ Date timestamp; float value }
+class Threshold{}
+class E_Monitor{}
+class E_Home_2020{}
+
+' Inheritance relationships
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+' Core Relationships
+Apartment "1" -- "1..*" Inhabitant
+Apartment "1" -- "2..*" Room
+SensorController "1" -- "1..*" Sensor
+Inhabitant "0..*" -- "1" SensorController
+Room "1" -- "0..*" Sensor
+
+' Threshold and Value relationships
+Sensor "1" -- "1" Threshold
+Sensor "1" -- "0..*" Value
+
+' Monitoring relationships
+E_Monitor "1" -- "0..*" Sensor
+E_Monitor "1" -- "1" E_Home_2020
+
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+abstract class Person {
+    String firstName
+    String lastName
+}
+class Teacher {
+    String email
+}
+class Student
+abstract class Room {
+    String name
+}
+class Classroom {
+    Int capacity
+}
+class OtherRoom {
+    Int size
+}
+class ClassGroup {
+    String name
+}
+class School {
+    String name
+}
+
+Person <|-- Teacher
+Person <|-- Student
+Room <|-- Classroom
+Room <|-- OtherRoom
+
+School "1" -- "0..*" Room
+ClassGroup "1" -- "1" Classroom
+Student "1" -- "1" ClassGroup
+
+' Principal relationship (Teacher is the principal of a School)
+School "1" -- "0..1" Teacher : teaches_as_principal
+' Teaching relationship (Teacher teaches Schools, with 'hours')
+Teacher "0..*" -- "0..3" School : teaches
+
+@enduml

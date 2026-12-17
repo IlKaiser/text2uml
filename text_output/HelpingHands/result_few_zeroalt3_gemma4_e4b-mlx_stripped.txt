@@ -1,0 +1,31 @@
+@startuml
+class HelpingHandsStore{ String LocationManagement, String ServiceProvision }
+class City{}
+class Resident{ String Name, String StreetAddress, String PhoneNumber, String Email, String ItemDescription}
+class ScheduledPickup{ TimeWindowStart, TimeWindowEnd, String StreetAddressLocation}
+class PickupVehicle{ Boolean FleetMembership, Double StorageSpaceCapacity}
+class VolunteerDriver{ String AvailableDayIndication, Boolean WeekdayRouteAdherence}
+class PickupRoute{ String StorageSpaceAccounting, String ItemDimensionWeightAccounting}
+class SecondHandArticle{ Boolean RfidTaggingCandidate, String DescriptionVerificationSubject}
+class NonPerishableFood{}
+class FoodBank{}
+class DistributionCenter{}
+class H2SEmployee{ String RoleDescription}
+class Category{ Int Type, String ClassificationLabel}
+class Client{ String HomeAddressDeliveryTarget, Boolean CategoryNeedSpecifier}
+class Delivery{ String FinalLogisticsStep}
+
+HelpingHandsStore "1" -- "0..*" City
+Resident "1" -- "0..*" ScheduledPickup
+ScheduledPickup "1" -- "1" PickupRoute
+VolunteerDriver "1" -- "1" PickupVehicle
+PickupRoute "1" -- "0..*" ScheduledPickup
+NonPerishableFood "0..*" -- "1" FoodBank
+H2SEmployee "1" -- "1" DistributionCenter
+SecondHandArticle "1" -- "1" Category
+DistributionCenter "1" -- "0..*" Client
+Client "1" -- "0..*" Category
+Client "1" -- "0..*" Delivery
+Delivery "1" -- "1" VolunteerDriver
+
+@enduml

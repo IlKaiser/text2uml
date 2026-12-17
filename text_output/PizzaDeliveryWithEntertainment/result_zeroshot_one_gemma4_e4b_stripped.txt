@@ -1,0 +1,63 @@
+@startuml
+class User{
+  String name
+  Date birthday
+  String address
+}
+
+class BusinessOwner {
+  String linkedInAccount
+}
+
+class Customer {
+}
+
+class Entertainer {
+  String stageName
+  String bio
+  Money pricePer30Minutes
+}
+
+class Restaurant {
+  String zipCode
+  String address
+  String phoneNumber
+  String website
+  String openingHours
+}
+
+class Pizza{
+  String name
+  String crustStructure
+  Money price
+}
+
+class Order{
+  String ID
+  DateTime dateAndTime
+  Time latestDeliveryTime
+  Integer numberOfPeople
+}
+
+class EntertainmentOrder {
+  String typeOfEntertainment
+  Duration duration
+}
+
+' Inheritance relationships (Generalization)
+User <|-- BusinessOwner
+User <|-- Customer
+User <|-- Entertainer
+Order <|-- EntertainmentOrder
+
+' Associations and Cardinalities
+BusinessOwner "1" -- "*" Restaurant: owns
+Restaurant "1" -- "*" Pizza: offers
+
+Customer "1" -- "0..*" Order: places
+
+Order "1" -- "1..*" Pizza: includes
+
+Entertainer "1" -- "0..*" Restaurant: works_at
+
+@enduml

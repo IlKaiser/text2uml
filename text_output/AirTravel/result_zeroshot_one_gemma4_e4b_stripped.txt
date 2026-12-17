@@ -1,0 +1,32 @@
+@startuml
+class Aircraft{ String name, String type, Integer yearOfManufacture, Date nextInspectionDate }
+class PassengerAircraft{ Integer numberOfSeats }
+class Ticket{ String ticketNumber, Currency price, Boolean upgradeWished }
+class SeatCategory{ String name, Boolean offersEntertainmentProgram, Integer numberOfSeats }
+class Flight{ String flightNumber, Date date }
+class Passenger{ String name, String passportNumber }
+class Airline{ String name }
+class Airport{ String name, String address, Integer numberOfRunways }
+class FlightAttendant{ String name, Date dateOfEmployment, Boolean isChiefStewardOrStewardess }
+class Pilot{ String name, Date dateOfEmployment, String license }
+
+PassengerAircraft --|> Aircraft
+
+Airline "1" -- "0..*" Aircraft : employs
+Airline "1" -- "0..*" FlightAttendant : employs
+Airline "1" -- "0..*" Pilot : employs
+
+Airport "1" -- "0..*" Aircraft : home airport
+Airport "1" -- "0..*" Flight : departure
+Airport "1" -- "0..*" Flight : destination
+
+Aircraft "1" -- "0..*" Flight : performs
+Passenger "0..*" -- "1..*" Ticket
+Flight "1" -- "0..*" Ticket
+SeatCategory "1" -- "0..*" Ticket
+
+PassengerAircraft "1" -- "1..*" SeatCategory : has
+Pilot "0..*" -- "1" Flight : captain
+Pilot "0..*" -- "1" Flight : co-pilot
+
+@enduml

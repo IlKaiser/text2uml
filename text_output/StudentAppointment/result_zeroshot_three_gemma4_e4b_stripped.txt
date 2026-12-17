@@ -1,0 +1,17 @@
+@startuml
+class Student{ String studentId }
+class Course{ String courseCode }
+class TeachingAssistant{ String taId }
+class Appointment{ String appointmentId }
+
+Student "0..*" -- "1..*" Appointment: requests
+TeachingAssistant "1..1" -- "0..*" Appointment: provides_help
+Course "1..1" -- "0..*" Appointment: for
+
+' Constraint 1: Student must be registered for the Course (Implicit link)
+Student "0..*" -- "0..*" Course: is_registered_for
+
+' Constraint 2: TA can only help for courses they teach (Implicit link)
+TeachingAssistant "0..*" -- "0..*" Course: teaches
+
+@enduml

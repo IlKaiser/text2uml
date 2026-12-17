@@ -1,0 +1,83 @@
+@startuml
+
+class City {
+    String Name
+}
+class Resident {
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String EmailAddress
+}
+class Item {}
+class SecondHandArticle {
+    String Description
+    String Category
+    Double Weight
+    String Dimensions
+    Boolean Usable
+}
+class NonPerishableFood {
+    String Description
+    Double Weight
+    String Dimensions
+}
+class PickupRequest {
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String EmailAddress
+    String Description
+    String WeekDay
+}
+class PickupRoute {
+    Date Date
+    String TimeWindow
+}
+class Vehicle {
+    Double AvailableStorageSpace
+}
+class VolunteerDriver {
+    String Name
+    String AvailableDays
+}
+class DistributionCenter {
+    String Address
+}
+class FoodBank {
+    String Address
+}
+class H2SEmployee {
+    String Name
+}
+class Client {
+    String Name
+    String HomeAddress
+    String NeededCategory
+}
+class H2S {
+    String Name
+}
+
+Item <|-- SecondHandArticle
+Item <|-- NonPerishableFood
+
+H2S "1" -- "0..*" City
+City "1" -- "0..*" Resident
+H2S "1" -- "1..*" DistributionCenter
+H2S "1" -- "1..*" FoodBank
+H2S "1" -- "1..*" Vehicle
+Resident "1" -- "0..*" PickupRequest
+PickupRequest "0..*" -- "0..*" Item
+PickupRoute "1" -- "0..*" PickupRequest
+PickupRoute "1" -- "1" Vehicle
+Vehicle "0..*" -- "0..1" VolunteerDriver
+VolunteerDriver "1" -- "0..*" PickupRoute
+DistributionCenter "1" -- "0..*" SecondHandArticle
+DistributionCenter "1" -- "0..*" H2SEmployee
+H2SEmployee "1" -- "0..*" SecondHandArticle
+H2SEmployee "0..*" -- "0..*" Client
+Client "0..*" -- "0..*" SecondHandArticle
+VolunteerDriver "1" -- "0..*" Client
+
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+class OilCompany{}
+class GasStation{ String country-spread}
+class Customer{ State, Turnover, BlockThreshold}
+class CreditCard{}
+class RefuelCard{ ActiveStatus}
+class RefuelTurn{ Month}
+class MonthlyInvoice{ Amounts, SentStatus, PaidUnpaidStatus, ResentFlag}
+class Payment{}
+class Pump{ AvailableBlockedStatus, CurrentLevel, QuantityToOrder, ReorderingLevel, CriticalLevel}
+class Nozzle{ TakenPutBackStatus}
+class Tank{ GasolineType, Quantity}
+class DailyReport{ RefillNeeds, CurrentLevel, QuantityToOrder}
+
+OilCompany "1" -- "0..*" GasStation
+GasStation "1" -- "0..*" Pump
+GasStation "1" -- "0..*" DailyReport
+Pump "1" -- "0..*" DailyReport
+Customer "1" -- "0..*" RefuelTurn
+RefuelCard "1" -- "0..*" Customer
+MonthlyInvoice "1" -- "0..*" RefuelTurn
+Customer "1" -- "0..*" MonthlyInvoice
+Customer "1" -- "0..*" Payment
+CreditCard "1" -- "0..*" Payment
+Pump "1" -- "1" Tank
+RefuelTurn "1" -- "0..*" Pump
+@enduml

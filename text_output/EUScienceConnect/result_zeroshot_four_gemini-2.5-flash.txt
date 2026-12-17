@@ -1,0 +1,54 @@
+@startuml
+
+class ScientificStaff{
+    String PersonID
+    String PhoneNumber
+}
+
+class ResearchInstitution{
+    String InstitutionCode
+}
+
+class ResearchTopic{
+    String TopicName
+}
+
+class ScientificArticle{
+    String DOI
+    String Title
+}
+
+class PeerReviewedPaper{
+    Integer CitationCount
+}
+
+class TechnicalReport{
+}
+
+class Publisher{
+    String Name
+}
+
+class Journal{
+    String Name
+    Double ImpactFactor
+}
+
+class Authorship{
+    String Position
+}
+
+ScientificArticle <|-- PeerReviewedPaper
+ScientificArticle <|-- TechnicalReport
+
+ScientificStaff "0..*" -- "1" ResearchInstitution
+ScientificStaff "0..*" -- "0..*" ResearchTopic
+ScientificStaff "0..*" -- "1" Authorship
+ScientificArticle "1..*" -- "1" Authorship
+PeerReviewedPaper "0..*" -- "1" ScientificStaff
+TechnicalReport "0..*" -- "1" ResearchInstitution
+Publisher "1" -- "0..*" Journal
+ResearchInstitution "0..*" -- "0..*" Journal
+Journal "1" -- "0..*" PeerReviewedPaper
+
+@enduml

@@ -1,0 +1,47 @@
+@startuml
+
+class Hospital { String Name }
+class Patient { String Name, String Symptoms }
+class Doctor { String Name, Boolean IsHeadDoctor }
+class Nurse { String Name }
+class Diagnosis { Boolean IsApproved }
+class Illness { String Name, PriorityScore Priority }
+class Treatment { String Name, TreatmentStage Stage }
+class Database { String Name }
+class Consent { Date SignedDate, Date RetractedDate, Boolean IsActive }
+class Form { Date SignedDate }
+class AppliedTreatment { TreatmentStage CurrentStage }
+
+enum PriorityScore { HIGH, LOW }
+enum TreatmentStage { STAGE1, STAGE2, STAGE3 }
+
+Hospital "1..1" -- "0..*" Patient
+Hospital "1..1" -- "1..1" Database
+Hospital "1..1" -- "1..*" Doctor
+Hospital "1..1" -- "0..*" Nurse
+
+Patient "1..1" -- "1..*" Doctor
+Patient "1..1" -- "0..*" Diagnosis
+Patient "1..1" -- "0..1" Consent
+
+Doctor "1..1" -- "0..*" Diagnosis
+Doctor "1..1" -- "0..*" AppliedTreatment
+
+Diagnosis "1..1" -- "1..1" Illness
+Diagnosis "1..1" -- "0..*" AppliedTreatment
+Diagnosis "0..*" -- "1..1" Doctor
+
+Database "1..1" -- "0..*" Treatment
+Database "1..1" -- "0..*" Illness
+
+Treatment "0..*" -- "0..*" Diagnosis
+Treatment "1..1" -- "0..*" AppliedTreatment
+
+Consent "1..1" -- "0..*" AppliedTreatment
+Consent "1..1" -- "1..1" Form
+
+Nurse "0..*" -- "0..*" Patient
+
+Illness "1..1" -- "0..*" AppliedTreatment
+
+@enduml

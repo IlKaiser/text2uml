@@ -1,0 +1,31 @@
+@startuml
+class Employee{ name, socialSecurityNumber }
+class CreativeEmployee{}
+class Director{ assistantName, hasOscar }
+class Actor{ educationCompleted, hasOscar }
+class Technician{ fieldOfActivity }
+class FilmSet{ location }
+class Film{ title, releaseYear }
+class Genre{ thriller, action, horror, comedy }
+class Screenwriter{ name, mostSuccessfulFilm }
+class Screenplay{ title, version, date, numberOfScenes, plot }
+class Novel{ title, author }
+class Concept{}
+
+Employee <|-- Technician
+CreativeEmployee <|-- Director
+CreativeEmployee <|-- Actor
+
+FilmSet "1" -- "1..*" Employee
+FilmSet "0..*" -- "0..*" Film
+Film "1" -- "1" Genre
+Screenwriter "1" -- "1" Film
+Screenwriter "1" -- "1..*" Screenplay
+Screenplay "1" -- "0..1" Novel
+Screenplay "1" -- "0..1" Concept
+Film "1" -- "1" Screenplay
+Actor "0..*" -- "0..*" Film
+Film "1" -- "0..*" Director
+Director "0..*" -- "0..*" Screenplay
+
+@enduml

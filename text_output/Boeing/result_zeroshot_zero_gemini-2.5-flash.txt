@@ -1,0 +1,40 @@
+@startuml
+
+class Boeing{
+  String Name
+}
+class AirlineCompany{
+  String Name
+}
+class Aircraft{
+  String Model
+  String SerialNumber
+  BigDecimal Price
+  Date BuildDate
+}
+class Contract{
+  String ContractID
+  Date SignDate
+  String DeliveryConditions
+  String LegalAspects
+}
+class Acquisition{
+  String AcquisitionID
+  String ChosenModel
+  BigDecimal NegotiatedPrice
+  String OptionsAndCustomizations
+  Date DeliveryDate
+}
+class Salesperson{
+  String EmployeeID
+  String Name
+}
+
+Boeing "1" -- "0..*" AirlineCompany
+Contract "0..*" -- "1" AirlineCompany
+Contract "1" -- "1..*" Acquisition
+Acquisition "1" -- "1" Aircraft
+Salesperson "1..*" -- "1" Contract
+AirlineCompany "0..1" -- "0..*" AirlineCompany
+
+@enduml

@@ -1,0 +1,69 @@
+@startuml
+
+class Doctor {
+    Int PractitionerNumber
+    Image Signature
+    String FullName
+    String Address
+    String PhoneNumber
+}
+
+class Patient {
+    String HealthNumber
+    String FirstName
+    String LastName
+    Date DateOfBirth
+    String Address
+    String PhoneNumber
+}
+
+class Requisition {
+    Date ValidFromDate
+    Int RepetitionNumber
+    String RepetitionInterval
+}
+
+class Test {
+    String Group
+    Int Duration
+    String AccessType
+}
+
+class Result {
+    String Value
+    String AccompanyingReport
+}
+
+class Appointment {
+    String ConfirmationNumber
+    Date Date
+    Time StartTime
+    Time EndTime
+    Double ChangeCancellationFee
+}
+
+class Lab {
+    String Address
+    String BusinessHours
+    String Name
+    String RegistrationNumber
+    Double OwnFee
+}
+
+class LabNetwork {
+    String Name
+}
+
+Doctor "1" -- "0..*" Requisition
+Patient "1" -- "0..*" Requisition
+Requisition "0..*" -- "1..*" Test
+LabNetwork "1" -- "0..*" Test
+Doctor "1" -- "0..*" Result
+Patient "1" -- "0..*" Result
+Test "1" -- "0..*" Result
+Patient "1" -- "0..*" Appointment
+Requisition "1" -- "0..*" Appointment
+Lab "1" -- "0..*" Appointment
+Lab "0..*" -- "1..*" Test
+
+@enduml

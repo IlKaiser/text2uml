@@ -1,0 +1,38 @@
+@startuml
+class Aircraft{ String name, String type, Integer manufactureYear, Date nextInspectionDate }
+class Flight{ String flightNumber, Date date }
+class Passenger{ String name, String passportNumber }
+class Ticket{ String ticketNumber, Currency price, Boolean upgradeWish }
+class SeatCategory{ String designation, Boolean offersEntertainmentProgram, Integer seatCount }
+class Airline{ String name }
+class FlightAttendant{ String name, Date employmentDate, Boolean isChiefStewardOrStewardess }
+class Pilot{ String name, Date employmentDate, String license }
+class Airport{ String name, String address, Integer runwayCount }
+class PassengerAircraft{ Integer seatCount }
+
+PassengerAircraft --|> Aircraft: inherits
+
+' Airline relationships
+Airline "1" -- "*" Aircraft: belongs to
+
+' Passenger/Ticket/Flight relationships
+Passenger "1..*" -- "*" Flight: takes part in
+Ticket "1..*" -- "1" Passenger: for
+Ticket "1..1" -- "1..1" Flight: for flight
+
+' Airport relationships (Home, Departure, Destination)
+Aircraft "0..1" -- "1..1" Airport: home airport
+Flight "1..*" -- "1..1" Airport: departure airport
+Flight "1..*" -- "1..1" Airport: destination airport
+
+' Aircraft/SeatCategory relationship
+PassengerAircraft "1..*" -- "1..*" SeatCategory: has category
+
+' Ticket/SeatCategory relationship
+Ticket "1..*" -- "1..1" SeatCategory: names
+
+' Flight Crew relationships (Complex M:N)
+FlightAttendant "0..*" -- "*" Flight: works on
+Pilot "1..3" -- "*" Flight: flies (Captain/Co-pilot roles implied by cardinality)
+
+@enduml

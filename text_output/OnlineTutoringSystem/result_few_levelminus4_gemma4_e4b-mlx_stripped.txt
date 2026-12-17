@@ -1,0 +1,55 @@
+@startuml
+class Student{
+    String name
+    String emailAddress
+}
+class Tutor{
+    String bankAccount
+    String weeklyAvailability
+}
+class Subject{
+    String subjectType
+}
+class TutoringOffer{
+    String levelOfExpertise
+    Double hourlyPrice
+}
+class TutoringRequest{
+    String levelOfTutoring
+    Date targetDateAndTimeFirstSession
+}
+class TutoringSession{
+    Date agreedTime
+}
+class Payment{}
+class CreditCard{}
+class WireTransfer{}
+class Award{
+    String awardType
+}
+
+Student <|-- Tutor
+
+Tutor "1..*" -- "0..*" TutoringOffer
+Subject "1" -- "0..*" TutoringOffer
+Student "1..*" -- "0..*" TutoringOffer
+
+Student "1..*" -- "0..*" TutoringRequest
+Tutor "1..*" -- "0..*" TutoringRequest
+Subject "1" -- "0..*" TutoringRequest
+
+TutoringRequest "1" -- "0..1" TutoringSession
+Tutor "0..*" -- "0..*" TutoringSession
+Student "0..*" -- "0..*" TutoringSession
+TutoringSession "0..*" -- "0..*" TutoringSession
+
+Student "1" -- "0..*" Payment
+TutoringSession "1" -- "1" Payment
+
+Payment "0..*" -- "0..*" CreditCard
+Payment "0..*" -- "0..*" WireTransfer
+
+Tutor "0..*" -- "0..*" Award
+Subject "1" -- "0..*" Award
+
+@enduml

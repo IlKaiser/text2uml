@@ -1,0 +1,34 @@
+@startuml
+class Hospital{ String Name }
+class Doctor{ String Name }
+class Patient{ String Name }
+class Examination{ String Description }
+class ExaminationType{ String TypeName}
+class AdvisedExamination{ String Details }
+class AdvisedExaminationType{ String Detail}
+class FreeExamination{ String Details}
+class Permission{ String ID}
+class ProblemType{ String Code}
+class TreatmentPlan{ String PlanID}
+class ActualTreatment{ String ActionDetails}
+class Diagnosis{ String Description}
+class Consultation{ String Date}
+
+Doctor "0..*" -- "1..*" Patient : prescribes >
+Doctor "1..*" -- "0..*" ProblemType : poses >
+Patient "1..*" -- "0..*" Hospital : visits >
+Doctor "0..*" -- "0..*" Hospital : Affiliation
+Hospital "1..*" -- "0..*" ExaminationType : applies >
+
+TreatmentPlan "1..*" -- "1..*" AdvisedExaminationType : lists >
+ProblemType "1..1" -- "0..*" TreatmentPlan : per >
+
+Doctor "1..*" -- "0..*" ActualTreatment : defines >
+TreatmentPlan "1..1" -- "0..*" ActualTreatment : deviates from >
+
+Permission "1..*" -- "0..*" ExaminationType : applies to >
+Examination "0..*" -- "1..*" Permission : only per >
+
+Doctor "0..*" -- "0..*" Hospital : sends patient to (if no permission)
+
+@enduml

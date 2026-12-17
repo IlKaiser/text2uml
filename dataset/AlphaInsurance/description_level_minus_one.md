@@ -1,0 +1,32 @@
+## Classes
+- AlphaInsurance
+- Customer/Client: name, profile, trustworthy, account
+- Broker: first account manager, registered
+- Helpdesk
+- Headoffice
+- InsurancePolicy/product: type, monthlyprice, yearlyprice, coverage, status
+- Contract: preliminary offer, signed both parties, invoicefrequency (monthly/yearly)
+- Invoice
+- Insuredevent
+- Claim: compensation
+- ClaimCase: approved, status; material damage, physical damage
+- Casefile: complete
+- Estimator: areaofexpertise
+- Report: stored ≥1yr after paymentdate
+- CompensationDecision: eligible costs, (partial) refund, compensationtotal
+- CompensationPayment: paymentdate
+- Supplied documents
+
+## Relationships
+- AlphaInsurance provides InsurancePolicy to Client
+- Broker assigned to Customer/file; follows file
+- Helpdesk traces account manager via Contract
+- Broker assesses profile OR sends file to Headoffice
+- Offer to customer (person/email), also existing customers
+- Customer agrees → Contract signed
+- Client invoiced per product price
+- Customer sends Claim → opens ClaimCase(s)
+- Casefile sent to Estimator for assessment
+- Estimator issues Report → ClaimCase approved
+- Approval registers CompensationDecision
+- CompensationTotal calculated for supplied documents → CompensationPayment to account

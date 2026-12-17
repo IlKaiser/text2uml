@@ -1,0 +1,34 @@
+@startuml
+class User{ String username, String password, String role, String loginModeSelection }
+class Game{ String name, String publishedStatus, Boolean savedState, Boolean pausedState }
+class Block{ String color, Int pointValue, String gridPosition, Boolean visibilityState }
+class Level{ Int sequenceNumber, String blockArrangement, Boolean randomSelectionFlag, Int initialBlockCount, String speedLengthParameters }
+class HallOfFame{ List<Integer> storedTotalScores }
+class Ball{ Double movementSpeed, String direction, String bounceBehavior, String centerStartPosition, String straightDropTrajectory }
+class Paddle{ Double maxAdjustableLength, Double minAdjustableLength, String horizontalPosition, String bottomMiddlePlacement }
+class Life{ Int remainingCount }
+class Score{ Int accumulatedPoints }
+class GridPosition{ Int row, Int column }
+class PlayArea{ String gameBoundaries }
+class Wall{ String edges, String bounceTrigger, String outOfBoundsTrigger }
+class SaveState{ Boolean levelCompletionTrigger, Boolean playerResumeCapability, Boolean manualLevelAdvancement }
+class Player{}
+class Admin{}
+
+Admin "1" -- "0..*" Game
+Game "1" -- "0..*" Block
+Game "1" -- "1..*" Level
+Game "1" -- "1" HallOfFame
+Player "0..*" -- "0..*" Game
+Player "1" -- "1" Paddle
+Ball "1" -- "0..*" Block
+Ball "1" -- "1..4" Wall
+Player "1" -- "1..3" Life
+Player "1" -- "1" Score
+Game "1" -- "0..1" SaveState
+Level "1" -- "1" Ball
+Level "1" -- "1" Paddle
+Block "1" -- "1" GridPosition
+PlayArea "1" -- "1" Game
+
+@enduml

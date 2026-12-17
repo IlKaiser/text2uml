@@ -1,0 +1,39 @@
+@startuml
+class Tile{ ColorState, hasRightConnection, hasLeftConnection, hasTopConnection, hasBottomConnection }
+class RegularTile {
+}
+class HiddenTile {
+}
+class ActionTile { TurnsRemaining }
+
+class GameDesigner{ Name, ... }
+class Board{ LayoutDefinition, ... }
+class Player{ PlayerID, ... }
+class PlayingPiece{ Color, ... }
+class Die{ RollValue, ... }
+class ConnectionPiece{ SpareCount, ... }
+class Deck{ Capacity, ... }
+class ActionCard{ InstructionType, ... }
+
+' Relationships (Inheritance)
+Tile <|-- RegularTile
+Tile <|-- HiddenTile
+Tile <|-- ActionTile
+
+' Relationships (Associations)
+GameDesigner "1" -- "0..*" Board : defines
+GameDesigner "1" -- "1" Deck : defines
+
+Player "1" -- "1" PlayingPiece : has
+Player "1" -- "0..*" Tile : movesAlong
+
+PlayingPiece "1" -- "0..*" Tile : isLocatedOn
+
+Tile "0..*" -- "0..1" Tile : connectedTo (Self-relation)
+
+ActionTile "1" -- "1" Deck : drawsFrom
+Player "1" -- "0..*" ActionCard : takes
+
+ConnectionPiece "0..*" -- "0..*" Tile : connectsVia
+
+@enduml

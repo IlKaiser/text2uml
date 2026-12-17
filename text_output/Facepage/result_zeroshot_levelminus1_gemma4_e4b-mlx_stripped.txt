@@ -1,0 +1,33 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class User{ String userid, String name, String email, Date birthdate }
+class Account{ String accountnumber, String typeofprivilege }
+class businessaccount{ String companyname, double monthlyFee }
+class personalaccount{}
+class Page{ String pagename, int numberOfVisits }
+class personalpage{}
+class advertisementpage{ double bouncerate, double clickthroughrate, double conversionRate }
+class friendrequest{ String receiver }
+
+' 3 & 4. Extract Relations and Inheritance (Subtypes)
+businessaccount --|> Account
+personalaccount --|> Account
+advertisementpage --|> Page
+
+' 5. Assign Cardinality to the relations
+' R1: User creates Account (one only; multiple violates Terms of Use)
+User "0..*" -- "0..1" Account : creates
+
+' R2: Account creates several Page; Page administrated by exactly one Account
+Account "1" -- "1..*" Page : administers
+
+' R3: personalaccount granted privileges to pages of other personalaccount
+personalaccount "1..*" -- "0..*" Page : manages
+
+' R4: personalaccount send/receive friendrequest
+personalaccount "0..*" -- "0..*" friendrequest : sends/receives
+
+' R5: businessaccount creates advertisementpage
+businessaccount "1" -- "0..*" advertisementpage : creates
+
+@enduml

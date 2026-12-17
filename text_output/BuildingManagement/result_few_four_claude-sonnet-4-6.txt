@@ -1,0 +1,56 @@
+@startuml
+
+class WebPortal {
+    String VersionNumber
+    String URL
+}
+class Catalog {}
+class Building {
+    String UniqueID
+    String Name
+    String EnergyClass
+    String Address
+    Int YearOfConstruction
+}
+class Image {
+    String FileName
+    Boolean IsProfilePhoto
+}
+class AdditionalEntry {
+    String Name
+    Boolean IsPublic
+}
+class TextEntry {
+    String TextContent
+}
+class NumericEntry {
+    Float Value
+    String Unit
+}
+class User {
+    String UserName
+    String Email
+    String Password
+    Boolean IsActivated
+}
+class Administrator {
+    String IDCardNumber
+}
+class Comment {}
+class Visitor {}
+
+WebPortal "1" -- "1" Catalog
+Catalog "1" -- "0..*" Building
+Building "1" -- "0..*" Image
+Building "1" -- "0..*" AdditionalEntry
+Building "0..*" -- "1" User
+AdditionalEntry "1" -- "0..*" Comment
+Building "0..*" -- "0..*" Comment
+User "1" -- "0..*" Comment
+Visitor "0..*" -- "1" WebPortal
+User --|> Visitor
+Administrator --|> User
+TextEntry --|> AdditionalEntry
+NumericEntry --|> AdditionalEntry
+
+@enduml

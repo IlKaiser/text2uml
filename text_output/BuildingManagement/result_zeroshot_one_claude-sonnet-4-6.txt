@@ -1,0 +1,28 @@
+```plantuml
+@startuml
+
+class WebPortal { String VersionNumber, String URL }
+class Building { String UniqueID, String Name, String EnergyClass, String Address, int YearOfConstruction }
+class Image { String FileName, Boolean IsProfilePhoto }
+class ExtraEntry { String Name, Boolean IsPublic }
+class TextualEntry { String TextContent }
+class NumericEntry { float Value, String Unit }
+class User { String UserName, String Email, String Password, Boolean IsActivated }
+class Administrator { String IDCardNumber }
+class Comment { String Content }
+class Visitor {}
+
+WebPortal "1..1" -- "0..*" Building
+WebPortal "0..*" -- "0..*" User
+Building "1..1" -- "1..*" Image
+Building "1..1" -- "0..*" ExtraEntry
+Building "0..*" -- "1..1" User
+Building "1..1" -- "0..*" Comment
+Comment "0..*" -- "1..1" User
+ExtraEntry <|-- TextualEntry
+ExtraEntry <|-- NumericEntry
+User <|-- Administrator
+Visitor <|-- User
+
+@enduml
+```

@@ -1,0 +1,15 @@
+A transport company wants to modernize its operations. The company wants a computerized solution. People held a meeting. People discussed the company structure. People discussed the company organization. The managing director joined the meeting. The following minutes are available to you.
+
+The company employs around 60 drivers. The company also employs 6 to 7 other employees. These other employees are planners. These other employees are administrative staff. Each employee has a name. The system stores this name. Each employee has a social security number. The system stores this number. A planner logs into the system. A planner uses a username. A planner uses a password. An administrative staff member also logs into the system. An administrative staff member uses a username. An administrative staff member uses a password. Each administrative staff member has a field of activity. The system stores this field of activity.
+
+The system stores each customer detail. Each customer has a name. The system stores this name. Each customer has a billing address. The system stores this billing address.
+
+The company manages its vehicles. Each vehicle has a type. One vehicle type is the refrigerated truck. One vehicle type is the small van. One vehicle type is the loading platform. One vehicle type is the box truck. Each vehicle has a license plate number. The system stores this license plate number. Each vehicle has a mileage. The system stores this mileage.
+
+A vehicle sometimes needs a repair. A vehicle sometimes needs an inspection. A repair shop performs a repair. The repair shop has a name. The system stores this name. The repair shop has an address. The system stores this address. One employee takes the vehicle to the repair shop. The system links this employee to the repair. The repair has a duration. The system stores this duration. The repair has a cost. The system stores this cost.
+
+A planner assigns orders to each driver. A customer calls the company. The customer needs a transport vehicle at a time. The customer tells the company this time. The package has a size. The customer tells the company this size. The planner determines the vehicle type for the order. A planner assigns an order to a vehicle. The company always knows this planner for the order.
+
+Each order can hold a comment. The comment gives extra information about the order. The driver starts the order at a time. The company knows this start time. The driver finishes the order at a time. The company knows this finish time. A driver completes an order with a vehicle. The company always knows this driver for the order. The company always knows this vehicle for the order.
+
+Each order always has one customer. This customer is the client. Each order has a pick-up address. Each order has a delivery address. A customer places an order with an administrative staff member. A customer also places an order with a partner company. The partner company has a name. The system stores this name. The partner company has an address. The system stores this address.

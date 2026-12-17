@@ -1,0 +1,41 @@
+@startuml
+class club{}
+class employee{ String name }
+class head_coach{ String specialization }
+class director{ String department }
+class scout{ String specialty}
+class head_scout{ String expertise}
+class designated_player_profile{ String target_position, String player_attribute}
+class player{ String name, String value}
+class long_list{}
+class short_list{}
+class scouting_assignment{}
+class scouting_report{ String pros, String cons, Recommendation recommendation}
+class official_offer{}
+
+employee <|-- head_coach
+employee <|-- director
+employee <|-- scout
+employee <|-- head_scout
+
+club "1" -- "0..*" employee
+
+head_coach "1" -- "0..*" designated_player_profile
+
+designated_player_profile "1" -- "0..1" player
+
+scout "1" -- "0..*" long_list
+long_list "1" -- "0..*" player
+
+head_scout "1" -- "0..*" scouting_assignment
+scouting_assignment "1" -- "1..*" scout
+scouting_assignment "1" -- "1" scouting_report
+scouting_report "1" -- "0..1" player
+
+player "0..*" -- "0..*" short_list
+head_coach "1" -- "0..*" short_list
+head_scout "1" -- "0..*" player
+director "1" -- "0..*" official_offer
+official_offer "1" -- "0..1" player
+
+@enduml

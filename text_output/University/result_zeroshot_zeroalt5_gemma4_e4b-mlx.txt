@@ -1,0 +1,25 @@
+@startuml
+class University{}
+class Faculty{ name }
+class Institute{ name, address }
+class Employee{ social security number, name, email address }
+class ResearchStaff{ }
+class AdministrativeStaff{ }
+class ResearchAssistant{ field of research }
+class Project{ name, start date, end date }
+class Course{ unique number (ID), name, weekly duration in hours }
+
+ResearchStaff <|-- Employee
+AdministrativeStaff <|-- Employee
+ResearchAssistant <|-- ResearchStaff
+
+University "1" -- "1..*" Faculty
+Faculty "1" -- "1..*" Institute
+University "1" -- "0..*" Employee
+Faculty "1" -- "1" Employee
+
+ResearchAssistant "1" -- "1..*" Institute
+ResearchAssistant "1" -- "0..*" Project
+ResearchAssistant "1" -- "0..*" Course
+
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+class Person{ String personID, String phoneNumber, List<String> keywords }
+class Institution{ String institutionCode }
+class Article{ String DOI, String title }
+class PeerReviewPaper{ Integer citationCount }
+class TechnicalReport{}
+class Publisher{ String name }
+class Journal{ String name, Double impactFactor }
+
+' Inheritance
+Article <|-- PeerReviewPaper
+Article <|-- TechnicalReport
+
+' Relationships and Associations
+
+' Person works for Institution (Mandatory link)
+Person "1" -- "0..*" Institution : works at
+
+' Article Authorship (Many-to-many with attribute 'position')
+ArticleAuthor { String position }
+Article "*" -- "*" ArticleAuthor
+Person "*" -- "*" ArticleAuthor
+
+' Reviewer relationship (PeerReviewPaper is reviewed by a Person)
+PeerReviewPaper "*" -- "1" Person : reviewed by
+
+' Technical Report Publication (Institution publishes TR)
+Institution "1" -- "0..*" TechnicalReport : publishes
+
+' Journal/Publisher Relationship
+Publisher "1" -- "0..*" Journal : publishes
+
+' Article Publication in Journal (Only Peer-Reviewed Papers are published in journals)
+Journal "1" -- "0..*" PeerReviewPaper : contains
+
+' Institution Subscription to Journal
+Institution "0..*" -- "0..*" Journal : subscribes to
+
+@enduml

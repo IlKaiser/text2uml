@@ -1,0 +1,32 @@
+@startuml
+class HBMS {}
+class Traveller{ String Name, BillingDetails BillingInfo, OptionalPreferences Preferences, CreditCardInfo CardDetails, Float ReliabilityRating }
+class Search{ String City, Date ArrivalDate, Date DepartureDate, Integer NumberOfRooms, RoomType RoomType, Float MinHotelRating, Money TentativeBudget, OptionalPreferences Preferences }
+class Offer{ String City, Date StartDate, Date EndDate, RoomType RoomType, Float Rating, Money Price }
+class Booking{ Date TravelPeriodStart, Date TravelPeriodEnd, Integer Rooms, Date CancellationDeadline, BookingStatus Status, PaymentDetails PaymentMethod }
+class PreliminaryBooking{ Money Price, String CityArea, Float HotelRating, OptionalPreferences Preferences, String UniqueIdentifier }
+class SpecialOffer{ Money OfferPrice, Date OfferDate }
+class Hotel{ String Name, Address LocationAddress }
+class HotelChain{ String ChainName }
+class City{ String CityName }
+class RoomType{ String TypeDescription }
+class CreditCard{ String CardNumber }
+
+' Relations
+Traveller "1" -- "0..*" Search: specifies
+Search "1" -- "0..*" Offer: lists
+Traveller "1" -- "0..*" Booking: creates
+Booking "1" -- "1" PreliminaryBooking: specializes
+HBMS "1" -- "0..*" Hotel: forwards parameters to
+Hotel "1" -- "0..*" SpecialOffer: provides
+HBMS "1" -- "5" SpecialOffer: sends best offers
+Traveller "1" -- "0..1" SpecialOffer: switches to
+Booking "1" -- "1" CreditCard: requires
+Hotel "1" -- "0..*" Booking: confirms
+HBMS "1" -- "0..*" Booking: manages/stores
+Hotel "1" -- "0..*" Traveller: offers compensation to
+City "1" -- "1" Hotel: located in
+HotelChain "0..*" -- "0..1" Hotel: possibly runs
+Hotel "1" -- "0..*" RoomType: announces types for
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+class Customer{ String CustomerID, String Name }
+class CarOwner{ String OwnerID, String Name }
+class Vehicle{ String VIN, String Make, String Model }
+class Accident{ Date AccidentDate, String Location, Float DamageAmount }
+class RideHailService{ TimePickUp, TimeDropOff, LocationPickUp, LocationDropOff, RideDuration, Distance, NumPassengers, Fee, RequestType, LeadCustomerName, LeadCustomerID }
+class RideShareService{ TimePickUp, TimeDropOff, LocationPickUp, LocationDropOff, RideDuration, Distance, CustomerNamesList, UpfrontNegotiatedFee }
+
+CarOwner "1" -- "0..*" Vehicle
+Vehicle "1" -- "0..*" Accident
+
+Customer "1" -- "1..*" RideHailService : is lead customer for >
+Customer "1..*" -- "0..*" RideShareService : participates in
+
+RideHailService "1" -- "1" Vehicle
+RideShareService "1" -- "1" Vehicle
+
+@enduml

@@ -1,0 +1,65 @@
+@startuml
+
+class Aircraft {
+    String Name
+    String Type
+    Int ManufactureYear
+    Date NextInspectionDate
+}
+class PassengerAircraft {
+    Int SeatCount
+}
+class Flight {
+    String FlightNumber
+    Date Date
+}
+class Passenger {
+    String Name
+    String PassportNumber
+}
+class Ticket {
+    String TicketNumber
+    Double Price
+    Boolean UpgradeWish
+}
+class SeatCategory {
+    String Designation
+    String EntertainmentProgram
+    Int SeatCount
+}
+class Airline {
+    String Name
+}
+class FlightAttendant {
+    String Name
+    Date EmploymentDate
+    Boolean IsChiefSteward
+}
+class Pilot {
+    String Name
+    Date EmploymentDate
+    String License
+}
+class Airport {
+    String Name
+    String Address
+    Int RunwayCount
+}
+
+Aircraft <|-- PassengerAircraft
+Aircraft "0..*" -- "0..1" Airline
+Aircraft "0..*" -- "0..1" Airport
+Aircraft "1..1" -- "0..*" Flight
+Passenger "0..*" -- "0..*" Flight
+Ticket "1..1" -- "1..1" Passenger
+Ticket "1..1" -- "1..1" Flight
+Ticket "0..*" -- "1..1" SeatCategory
+PassengerAircraft "1..1" -- "0..*" SeatCategory
+Airline "1..1" -- "0..*" FlightAttendant
+Airline "1..1" -- "0..*" Pilot
+FlightAttendant "0..*" -- "0..*" Flight
+Pilot "1..1" -- "0..*" Flight
+Airport "1..1" -- "0..*" Flight
+Airport "1..1" -- "0..*" Flight
+
+@enduml

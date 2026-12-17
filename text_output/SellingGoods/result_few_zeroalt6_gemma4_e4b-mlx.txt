@@ -1,0 +1,40 @@
+@startuml
+class Company{}
+class InformationSystem{}
+class Customer{ String VATNumber, String InvoicePaymentChoice }
+class Address{}
+class Warehouse{}
+class Product{ Int CurrentStock, Boolean Availability }
+class Order{ Date PaidAt, Date ShippedAt, Enum ShipmentState, Boolean FullyShippedMark }
+class OrderLine{ Int QuantityOrdered, Enum LineShipmentState }
+class Invoice{ String PaymentOption, Boolean FullPaymentStatus }
+class Payment{ Date PaidAt, Boolean FullOrderCoverage }
+class ToBeShippedList{}
+class Watchlist{}
+class Delivery{ Enum Status, String IssueEvidence}
+class DeliveryService{}
+
+Company "1" -- "0..*" Customer
+InformationSystem "1" -- "0..*" Product
+InformationSystem "1" -- "0..*" Customer
+InformationSystem "1" -- "0..*" Order
+Customer "1" -- "1" Address
+Customer "1" -- "0..*" Warehouse
+Warehouse "1" -- "1" Address
+Customer "1" -- "0..*" Order
+Order "1" -- "1" Address
+Order "1" -- "1..*" OrderLine
+Product "1" -- "0..*" OrderLine
+Order "1" -- "0..1" Payment
+Invoice "1" -- "0..1" Payment
+Customer "1" -- "0..*" Invoice
+Order "1" -- "1" Invoice
+Order "1" -- "0..1" Delivery
+Order "1" -- "0..*" Delivery
+OrderLine "1" -- "0..1" Delivery
+ToBeShippedList "1" -- "0..*" OrderLine
+Watchlist "1" -- "0..*" Order
+Delivery "1" -- "1..*" OrderLine
+Delivery "0..*" -- "1" DeliveryService
+
+@enduml

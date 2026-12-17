@@ -1,0 +1,63 @@
+@startuml
+abstract class BuildingMaterial{
+}
+class Wood{
+}
+class Brick{
+}
+class Concrete{
+}
+
+class House{
+  String address
+  BuildingMaterial buildingMaterial
+}
+class SemiDetachedHouse{
+  Boolean hasOwnGarden
+  Integer numberOfWindows
+}
+class Basement{
+  String size
+  String name
+}
+class EarthBasement{
+  Float humidityLevel
+}
+class ConcreteBasement{
+}
+
+class Carport{
+  Boolean isDouble
+  Boolean hasFlatRoof
+}
+class Garage{
+  Boolean hasAutomaticDoor
+}
+
+class Company{
+  String name
+  String address
+}
+class JobLog{
+  Integer hoursWorked
+  Float agreedPrice
+}
+
+' Inheritance
+House <|-- SemiDetachedHouse
+BuildingMaterial <|-- Wood
+BuildingMaterial <|-- Brick
+BuildingMaterial <|-- Concrete
+Basement <|-- EarthBasement
+Basement <|-- ConcreteBasement
+
+' Relations
+House "1" -- "1" BuildingMaterial
+House "0..*" -- "0..*" Basement
+SemiDetachedHouse "1" -- "2" Carport
+SemiDetachedHouse "1" -- "1" Garage
+House "1..*" -- "0..*" Company
+JobLog "*" -- "1" House
+JobLog "*" -- "1" Company
+
+@enduml

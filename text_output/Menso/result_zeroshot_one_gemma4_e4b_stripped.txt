@@ -1,0 +1,21 @@
+@startuml
+class Bus{ String VehicleID }
+class Line{ Integer LineNumber }
+class Trajectory{ String RouteName }
+class Authority{ String Name }
+class Approval{ Date SubmissionDate, Status}
+class OperationalPeriod{ Date StartDate, Date EndDate}
+class Customer{ String PersonalData, String HomeAddress, String OfficeAddress, String WorkingHours}
+class Trip{ DateTime TimeAndDate, LineID LineIdentifier}
+class Invoice{ Decimal TotalAmount, Decimal DiscountApplied}
+class Category{ String CategoryName}
+
+Line "1" -- "0..*" Bus
+Line "1" -- "0..*" Trajectory: groups >
+Trajectory "1" -- "0..*" Approval
+Authority "1" -- "0..*" Approval
+Customer "1" -- "0..*" Trip
+Trip "1" -- "1" Invoice
+Line "1" -- "1" Category
+
+@enduml

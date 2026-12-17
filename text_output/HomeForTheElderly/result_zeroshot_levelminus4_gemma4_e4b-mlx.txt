@@ -1,0 +1,50 @@
+@startuml
+' Step 1 & 2: Define Classes and Attributes
+class Home{ String name, String location }
+class Department{}
+class Room{}
+class Bed{}
+class Category{ Decimal price}
+class TypeOfStay {
+    abstract
+}
+class RestHome extends TypeOfStay {}
+class RestNursingHome extends TypeOfStay {}
+class ServiceFlat extends TypeOfStay {}
+class Person{ String identificationdata, Date registrationdate}
+class Stay{ Date dateofintake, Date effectivestart, Boolean suspended}
+class Registration{ String questions}
+class Assessment{ String questions, Needs needs; Date reassessmentDate}
+class WaitingList{ Integer position}
+class Proposal{ Boolean validated, Boolean invalidated}
+class Invoice{ Decimal outstandingamount, Decimal remainingamount, Decimal amountpaid, Boolean paid, List<Item> items}
+class Payment{}
+class CreditNote{ Decimal refundAmount}
+class Representative{}
+
+' Step 3, 4 & 5: Define Relations and Cardinality
+Home "1" -- "0..*" Department
+Department "1" -- "0..*" Room
+Room "1" -- "0..*" Bed
+Bed "0..*" -- "1" Category
+Bed "0..*" -- "1..*" TypeOfStay
+
+Person "0..*" -- "1..*" Stay
+Stay "1" -- "1" TypeOfStay
+
+Person "0..*" -- "1" Registration
+Assessment "0..*" -- "1..*" Person
+WaitingList "1" -- "1..*" TypeOfStay
+Person "0..*" -- "0..1" WaitingList
+
+Proposal "0..*" -- "1" Bed
+Proposal "0..*" -- "1..*" Person
+Home "0..*" -- "0..*" Proposal ' (Inhabitant informs Home)
+
+Invoice "1" -- "1..*" Stay
+Payment "0..*" -- "1" Invoice
+CreditNote "0..*" -- "1" Invoice
+Person "0..*" -- "0..*" Invoice ' (Complains/Corrects items)
+TypeOfStay "1" -- "0..*" Invoice
+
+@enduml

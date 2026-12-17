@@ -1,0 +1,61 @@
+@startuml
+abstract class Sensor {
+    String vendorId
+    String description
+    String unit
+    Float lastValue
+}
+class TemperatureSensor {
+    Int minRange
+    Int maxRange
+}
+class PowerSensor {
+    Float totalPowerConsumption
+    Boolean plugAndPlaySocket
+}
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+class SensorController {
+    String apartmentInfo
+}
+class Apartment {
+    String address
+    String emailAddress
+    Int minimumRooms
+}
+class Room {
+    String description
+}
+class Inhabitant {
+    String username
+    String password
+    Boolean administrativeRights
+}
+class Value {
+    Date timestamp
+    Float value
+}
+class EMonitor {
+    String externalStatus
+}
+
+' Relationships:
+' Sensor has measured Values
+Sensor "1" -- "0..*" Value
+
+' Apartment has inhabitants (0..*) and rooms (>=2)
+Apartment "1" -- "0..*" Inhabitant
+Apartment "1" -- "2..*" Room
+
+' Sensor assigned exactly one Room. A room can have 0..* sensors.
+Room "1" -- "0..*" Sensor
+
+' Inhabitant interacts with SensorController (logs on, queries values)
+Inhabitant "0..*" -- "1" SensorController
+
+' E-Monitor checks thresholds for Sensors
+Sensor "0..*" -- "0..*" EMonitor
+
+@enduml

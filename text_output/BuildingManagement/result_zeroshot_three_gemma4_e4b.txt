@@ -1,0 +1,50 @@
+@startuml
+class WebPortal{
+  String versionNumber
+  String urlAddress
+}
+
+class Building{
+  String id
+  String name
+  String energyClass
+  String address
+  Integer yearOfConstruction
+}
+
+class User{
+  String username
+  String emailAddress
+  String password
+}
+
+class Administrator{
+  String idCardNumber
+}
+
+class Entry{
+  String name
+  String content
+  Boolean isPubliclyReleased
+}
+
+class Image{
+  String fileName
+}
+
+class Comment{
+  String content
+}
+
+' Inheritance
+Administrator --|> User
+
+' Relations
+WebPortal "1" -- "0..*" Building: provides catalog of >
+User "1" -- "0..*" Building: owns >
+Building "1" -- "0..*" Entry: contains >
+Building "1" -- "1..*" Image: has >
+User "1" -- "0..*" Comment: writes >
+Building "1" -- "0..*" Comment: is commented on by >
+
+@enduml

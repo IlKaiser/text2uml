@@ -1,0 +1,80 @@
+@startuml
+class Aircraft{
+    String name
+    String type
+    Integer yearOfManufacture
+    Date dateNextInspection
+}
+
+class PassengerAircraft {
+    Integer seatsCount
+}
+
+class SeatCategory{
+    String designation
+    Boolean offersEntertainmentProgram
+    Integer categorySeatsCount
+}
+
+class Flight{
+    String flightNumber
+    Date date
+}
+
+class Ticket{
+    String ticketNumber
+    Float price
+    Boolean upgradeDesired
+}
+
+class Passenger{
+    String name
+    String passportNumber
+}
+
+class Airline{
+    String name
+}
+
+class Airport{
+    String name
+    String address
+    Integer numberOfRunways
+}
+
+class FlightAttendant{
+    String name
+    Date dateEmployment
+    Boolean isChiefSteward
+}
+
+class Pilot{
+    String name
+    Date dateEmployment
+    String license
+}
+
+' Inheritance
+PassengerAircraft --|> Aircraft
+
+' Relations
+Airline "1" -- "0..*" Aircraft: employs
+Airport "1" -- "0..*" Aircraft: home_airport
+Airport "1" -- "0..*" Flight: departure
+Airport "1" -- "0..*" Flight: destination
+
+Aircraft "1" -- "0..*" Flight: performs
+
+' Passenger/Ticket/SeatCategory relations
+Passenger "1" -- "0..*" Ticket: takes_part
+Flight "1" -- "0..*" Ticket: for
+SeatCategory "1" -- "0..*" Ticket: assigned_to
+
+' PA/SC relation
+Aircraft "1" -- "1..*" SeatCategory: has_category
+
+' Crew relations (Modeling the required minimums on the association)
+FlightAttendant "1..*" -- "1..*" Flight: works_on
+Pilot "2..3" -- "1..*" Flight: crewed_by
+
+@enduml

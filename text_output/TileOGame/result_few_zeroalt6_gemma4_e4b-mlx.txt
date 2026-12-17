@@ -1,0 +1,63 @@
+@startuml
+class Tile{ String sides, String color }
+class HiddenTile {
+}
+class ActionTile {
+}
+class RegularTile {
+}
+class GameDesigner{}
+class BoardGame{}
+class GameBoard{}
+class ConnectionPiece{}
+class SpareConnectionPile{}
+class ActionCardDeck{}
+class ActionCard{}
+class Player{}
+class PlayingPiece{ String color, String currentTile }
+class Die{}
+class Turn{ String currentPlayer, String dieRoll }
+
+' Inheritance (Roles)
+Tile <|-- HiddenTile
+Tile <|-- ActionTile
+Tile <|-- RegularTile
+
+' Relations
+TileOApplication "1" -- "0..1" BoardGame
+GameDesigner "1" -- "1" BoardGame
+GameDesigner "1" -- "0..*" Tile
+GameDesigner "1" -- "0..*" ConnectionPiece
+GameBoard "1" -- "1..*" Tile
+ConnectionPiece "1" -- "2" Tile
+GameBoard "1" -- "0..*" ConnectionPiece
+
+BoardGame "1" -- "1" HiddenTile
+BoardGame "1" -- "0..*" ActionTile
+BoardGame "1" -- "2..4" Player
+Player "1" -- "1" PlayingPiece
+Player "1" -- "1" Tile
+PlayingPiece "1" -- "1" Tile
+
+BoardGame "1" -- "1" Die
+BoardGame "1" -- "0..*" Turn
+Turn "1" -- "1" Player
+Turn "1" -- "1" Die
+Turn "1" -- "1" PlayingPiece
+
+Player "1" -- "0..*" Tile
+Player "1" -- "0..1" HiddenTile
+Player "1" -- "0..*" ActionTile
+
+ActionTile "1" -- "1" RegularTile
+
+GameDesigner "1" -- "1" ActionCardDeck
+ActionCardDeck "1" -- "32" ActionCard
+
+ActionCard "0..*" -- "1" Die
+ActionCard "0..*" -- "1" ConnectionPiece
+ActionCard "0..*" -- "1" PlayingPiece
+ActionCard "0..*" -- "1" Turn
+
+SpareConnectionPile "1" -- "32" ConnectionPiece
+@enduml

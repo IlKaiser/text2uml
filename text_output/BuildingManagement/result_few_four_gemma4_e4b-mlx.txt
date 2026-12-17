@@ -1,0 +1,48 @@
+@startuml
+class WebPortal{
+    String versionNumber
+    String URLAddress
+}
+abstract class User{
+    String username
+    String emailAddress
+    String password
+}
+class Owner {
+    // Inherits attributes from User
+}
+class Administrator {
+    String idCardNumber
+    // Inherits attributes from User
+}
+class Building{
+    Integer buildingID
+    String name
+    String energyClass
+    String address
+    Integer constructionYear
+}
+class Image{
+    String fileName
+}
+class AdditionalEntry{
+    String name
+    Double value
+    String unit
+}
+class Comment{
+    // Attributes related to the comment itself (e.g., content, date)
+}
+
+User <|-- Owner
+User <|-- Administrator
+
+WebPortal "1" -- "0..*" Building : provides_catalog_for
+
+Building "1" -- "1..*" Image
+Owner "1" -- "0..*" AdditionalEntry
+Owner "1" -- "1..*" Building
+Comment "1" -- "1..*" Building
+Comment "1" -- "1..*" User
+
+@enduml

@@ -1,0 +1,59 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes (including inheritance)
+class Person{ String name, String emailAddress }
+class Student {
+}
+class Tutor {
+    String bankAccount
+}
+class Subject{
+}
+class Offer{
+    String expertiseLevel, double hourlyPrice
+}
+class Availability{
+    String weeklySchedule
+}
+class TutoringRequest{
+    String level, DateTime targetDate
+}
+class TutoringSession{
+    double price, DateTime agreedSlot, boolean followUpSession
+}
+class Payment{
+    String paymentMethod
+}
+class TutorOfTheMonthAward {
+    String awardType
+}
+
+' Inheritance relationships (Tutor and Student are types of Person)
+Person <|-- Student
+Person <|-- Tutor
+
+' 3, 4 & 5. Extract Relations and Assign Cardinality
+' R1: Tutor offers Offer in Subject
+Tutor "1..*" -- "0..*" Offer
+Offer "0..*" -- "1" Subject
+
+' R2: Tutor specifies Availability
+Tutor "1" -- "0..*" Availability
+
+' R3: Student browses Offers by Subject (Student interacts with Offer)
+Student "0..*" -- "0..*" Offer
+
+' R4: Student makes TutoringRequest to Tutor
+Student "1..*" -- "0..*" TutoringRequest
+Tutor "1..*" -- "0..*" TutoringRequest
+
+' R5: Tutor handles TutoringSession (A session is managed by a tutor)
+Tutor "1" -- "0..*" TutoringSession
+
+' R6: Student pays Payment after Session (Payment relates to the session and the student)
+TutoringSession "1" -- "1..*" Payment
+Student "1" -- "0..*" TutoringSession
+
+' R8: Award best Tutor per Subject monthly
+Subject "1" -- "0..*" TutorOfTheMonthAward
+
+@enduml

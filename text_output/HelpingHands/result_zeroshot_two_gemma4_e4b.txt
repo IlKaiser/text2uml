@@ -1,0 +1,59 @@
+@startuml
+class Resident{
+  String Name
+  String StreetAddress
+  String PhoneNumber
+  String Email
+  String ItemDescription
+}
+
+class PickupRequest{
+  Date DateRequested
+  TimeWindow TimeSlot
+}
+
+class SecondHandArticle{
+  String RFIDTag
+  String Category
+  String QualityStatus
+  String Description
+}
+
+class FoodItem{
+}
+
+class Vehicle{
+  Float StorageSpace
+  String Dimensions
+  Float WeightCapacity
+}
+
+class VolunteerDriver{
+  List<String> AvailableDays
+}
+
+class PickupRoute{
+  DateOfRoute
+}
+
+class Client{
+  String HomeAddress
+  List<String> NeededCategoriesList
+}
+
+class Category{
+  String Name
+}
+
+' Relations
+Resident "1..1" -- "0..*" PickupRequest: places
+PickupRequest "1..1" -- "0..*" SecondHandArticle: yields
+PickupRequest "1..1" -- "0..*" FoodItem: includes
+
+VolunteerDriver "1..*" -- "0..*" PickupRoute: drives
+Vehicle "1..*" -- "0..*" PickupRoute: used_in
+SecondHandArticle "1..1" -- "1..*" Category: belongs_to
+
+Client "1..*" -- "0..*" Category: needs
+
+@enduml

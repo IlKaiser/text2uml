@@ -1,0 +1,36 @@
+@startuml
+' 1 & 2: Classes and Attributes
+class Student{ String name, String emailAddress }
+class Tutor{ String name, String emailAddress, String bankAccount }
+class OTS{}
+class Subject{ String name }
+class ExpertiseLevel{ String levelName }
+class TutoringOffer{ double hourlyPrice }
+class Availability{ DayOfWeek day, Time startTime, Time endTime }
+class TutoringRequest{ Date targetDate, Time targetTime }
+class TutoringSession{ Date actualDate, Time actualTime }
+class Payment{ double amountPaid, String paymentMethod }
+
+' 3 & 4: Relations and Inheritance
+Tutor --|> Student
+
+' Tutor/Offer relationships
+Tutor "1" -- "0..*" TutoringOffer : offers
+TutoringOffer "1" -- "1" Subject : covers
+TutoringOffer "1" -- "1" ExpertiseLevel : has_level
+Tutor "1" -- "0..*" Availability : specifies
+
+' Student/Request relationships
+Student "1" -- "0..*" TutoringRequest : makes
+TutoringRequest "1" -- "1" Subject : covers
+
+' Session flow
+TutoringRequest "1" -- "0..1" TutoringSession : leads_to (initial request)
+Tutor "1" -- "0..*" TutoringSession : participates
+Student "1" -- "0..*" TutoringSession : participates
+TutoringSession "1" -- "1" Payment : results_in
+
+' Follow-up relationship
+TutoringSession "0..*" -- "0..1" TutoringSession : follow_up
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+
+class Game { Boolean isActive }
+class Board { }
+class Tile { String color, Boolean isHidden, Boolean isVisited, Boolean isAction, Int actionCooldown }
+class ConnectionPiece { }
+class Side { String position }
+class PlayingPiece { String color }
+class Player { Int playerNumber }
+class Die { Int value }
+class Deck { Int size }
+class ActionCard { String instruction }
+class SpareConnectionPile { Int count }
+
+Game "1..1" -- "1..1" Board
+Game "1..1" -- "2..4" Player
+Game "1..1" -- "1..1" Die
+Game "1..1" -- "1..1" Deck
+Game "1..1" -- "1..1" SpareConnectionPile
+Board "1..1" -- "0..*" Tile
+Board "1..1" -- "0..*" ConnectionPiece
+Tile "1..1" -- "4..4" Side
+Side "0..1" -- "0..1" ConnectionPiece
+ConnectionPiece "1..1" -- "2..2" Tile
+Player "1..1" -- "1..1" PlayingPiece
+Player "0..1" -- "0..1" Tile
+Deck "1..1" -- "0..32" ActionCard
+SpareConnectionPile "1..1" -- "0..32" ConnectionPiece
+
+@enduml

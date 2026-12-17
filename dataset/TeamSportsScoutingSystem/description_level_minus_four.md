@@ -1,0 +1,32 @@
+## Classes
+- Club
+- Employee
+- HeadCoach
+- Director
+- Scout
+- HeadScout
+- Player
+- PlayerProfile: designated
+- TargetPosition: GK, LB
+- PlayerAttribute: name, value
+- LongList
+- ShortList
+- ScoutingAssignment
+- ScoutingReport: pros, cons, recommendation (key/first team/reserve team/prospective player, not good signing)
+- Offer: official
+
+## Relationships
+- Club employs Employee: HeadCoach, Director, Scout
+- HeadScout is Scout
+- HeadCoach identifies PlayerProfile for signings
+- PlayerProfile includes TargetPosition
+- PlayerProfile includes PlayerAttribute
+- Scout notes Player on LongList matching PlayerProfile
+- HeadScout evaluates LongList, sets ScoutingAssignment
+- ScoutingAssignment investigates Player
+- Scout submits ScoutingReport completing ScoutingAssignment
+- ScoutingReport about Player
+- HeadCoach + HeadScout move Player to ShortList
+- ShortList Player: rounds of ScoutingAssignment by HeadScout
+- HeadScout recommends Player for signing
+- Director makes Offer for Player

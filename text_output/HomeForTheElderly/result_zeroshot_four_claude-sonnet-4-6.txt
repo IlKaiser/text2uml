@@ -1,0 +1,53 @@
+@startuml
+
+class Home { String name }
+class Department { String name }
+class Room { String number }
+class Bed { String identifier }
+class Category { String name, Double price }
+class TypeOfStay { String name }
+class RestHome { }
+class RestAndNursingHome { }
+class ServiceFlat { }
+class Inhabitant { String firstName, String lastName, Date birthDate }
+class Stay { Date startDate, Date endDate, String status, Boolean discountApplied }
+class WaitingList { }
+class WaitingListEntry { Date registrationDate, Integer position }
+class Proposal { Date proposalDate, String status }
+class Assessment { Date assessmentDate }
+class Question { String content }
+class IdentificationData { String firstName, String lastName, Date birthDate, String address }
+class RegistrationProcess { Date registrationDate }
+class BasicActivity { String name }
+class Invoice { Date issueDate, Double totalAmount, Double outstandingAmount, String status }
+class CreditNote { Date issueDate, Double amount }
+class Representative { String firstName, String lastName }
+
+TypeOfStay <|-- RestHome
+TypeOfStay <|-- RestAndNursingHome
+TypeOfStay <|-- ServiceFlat
+TypeOfStay <|-- Category
+
+Home "1..1" -- "1..*" Department
+Department "1..1" -- "1..*" Room
+Room "1..1" -- "1..*" Bed
+Bed "1..1" -- "0..*" Stay
+Bed "1..*" -- "1..1" Category
+Inhabitant "1..1" -- "1..*" Stay
+Stay "1..*" -- "1..1" TypeOfStay
+Stay "0..*" -- "0..*" Invoice
+Invoice "0..*" -- "0..1" CreditNote
+Inhabitant "0..1" -- "0..*" Representative
+Inhabitant "1..1" -- "0..1" RegistrationProcess
+RegistrationProcess "1..1" -- "1..1" IdentificationData
+RegistrationProcess "1..1" -- "0..*" Assessment
+Assessment "1..1" -- "0..*" Question
+Assessment "1..1" -- "0..1" TypeOfStay
+Assessment "0..*" -- "0..*" BasicActivity
+Inhabitant "0..*" -- "0..1" WaitingListEntry
+WaitingListEntry "0..*" -- "1..1" WaitingList
+WaitingList "1..1" -- "1..1" TypeOfStay
+WaitingListEntry "1..1" -- "0..*" Proposal
+Proposal "0..*" -- "1..1" Bed
+
+@enduml

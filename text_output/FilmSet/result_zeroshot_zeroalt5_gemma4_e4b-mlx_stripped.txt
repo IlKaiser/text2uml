@@ -1,0 +1,49 @@
+@startuml
+' 1 & 2. Extract Classes and Attributes
+class Employee{ name: String, socialSecurityNumber: String }
+class CreativeEmployee { }
+class Director{ assistantName: String, hasOscar: Boolean }
+class Actor{ educationCompleted: String, hasOscar: Boolean }
+class Technician{ fieldOfActivity: String }
+class FilmSet{ location: String }
+class Film{ title: String, yearOfRelease: Integer }
+class Genre { }
+class Screenwriter{ name: String, mostSuccessfulFilm: String }
+class Screenplay{ title: String, version: String, date: Date, numberOfScenes: Integer, plot: String }
+class Novel{ title: String, author: String }
+class Concept { }
+
+' 3 & 4. Extract Relations and Inheritance (Generalization)
+Employee <|-- Technician
+CreativeEmployee <|-- Director
+CreativeEmployee <|-- Actor
+
+' 5. Assign Cardinality to Relations
+' FilmSet - Employee (1 -> several)
+FilmSet "1" -- "1..*" Employee
+
+' FilmSet - Film (0..* -> 0..*)
+FilmSet "0..*" -- "0..*" Film
+
+' Film - Genre (1 -> 1)
+Film "1" -- "1" Genre
+
+' Screenwriter - Screenplay (1 -> several; reverse exactly 1)
+Screenwriter "1" -- "1..*" Screenplay
+
+' Screenplay - Novel (1 -> 0..1, XOR Concept)
+Screenplay "1" -- "0..1" Novel
+
+' Screenplay - Concept (1 -> 0..1, XOR Novel)
+Screenplay "1" -- "0..1" Concept
+
+' Film - Screenplay (1 -> 1)
+Film "1" -- "1" Screenplay
+
+' Film - Actor (1 -> 0..*)
+Film "1" -- "0..*" Actor
+
+' Film - Director (1 -> 1)
+Film "1" -- "1" Director
+
+@enduml

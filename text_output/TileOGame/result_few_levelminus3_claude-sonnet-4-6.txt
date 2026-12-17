@@ -1,0 +1,54 @@
+@startuml
+
+class Application {
+    Int MaxGames
+}
+class Designer {
+    String Name
+}
+class BoardGame {
+    String Layout
+}
+class Player {
+    Int Order
+}
+class PlayingPiece {
+    String Color
+}
+class Die {
+    Int Value
+}
+class Board {}
+class Tile {
+    String Color
+}
+class RegularTile {}
+class HiddenTile {}
+class ActionTile {
+    Int TurnsActive
+}
+class ConnectionPiece {}
+class Deck {
+    Int Size
+}
+class ActionCard {
+    String Instructions
+}
+
+Application "1" -- "0..1" BoardGame
+Designer "1" -- "1" BoardGame
+Designer "1" -- "1" Deck
+BoardGame "1" -- "1" Board
+BoardGame "2..4" -- "1" Player
+Player "1" -- "1" PlayingPiece
+BoardGame "1" -- "1" Die
+Board "1" -- "0..*" Tile
+Tile "0..1" -- "0..1" Tile
+Tile "1" -- "0..*" ConnectionPiece
+RegularTile --|> Tile
+HiddenTile --|> Tile
+ActionTile --|> Tile
+Deck "1" -- "0..32" ActionCard
+ActionTile "1" -- "0..*" ActionCard
+
+@enduml

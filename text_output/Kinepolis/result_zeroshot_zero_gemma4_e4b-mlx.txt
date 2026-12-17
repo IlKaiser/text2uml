@@ -1,0 +1,38 @@
+@startuml
+class Kinepolis{ owner, publisherOfPrograms, cancellerOfShows }
+class Cinema{ town, holderOfCopies }
+class Theatre{ numberOfSeats, hostsShows }
+class Show{ programmedPerDay, publishedPeriod, cancellable, startingTime }
+class Movie{ title }
+class Copy{ instanceAtPremise, movableToAnotherCinema }
+class Program{ publicationCycle }
+class Reservation{ online, seatNumbered, creditCardPaid, cancellableUntilStart, madeBeforeStart }
+class CreditCard{ debitedAfterCancellation }
+class Offer{ newSeatInfo, acceptableOrDeclinable, expiryTime }
+class Ticket{ seatNumbered, anonymous, nonCancellable, nonRefundable, freeSentHome }
+class Customer{ reservationHolder, offerAccepterDecliner, ticketBuyer }
+class Display{ atTicketingDesk, availableSeats }
+
+Kinepolis "1" -- "1..*" Cinema
+Cinema "1" -- "1..*" Theatre
+Theatre "1" -- "0..*" Show
+Cinema "1" -- "1..*" Copy
+Movie "1" -- "0..*" Copy
+Program "1" -- "0..*" Show
+
+Kinepolis "1" -- "1" Program
+Program "1" -- "0..*" Show
+
+Show "1" -- "0..*" Reservation
+Customer "1" -- "0..*" Reservation
+Reservation "0..*" -- "1" CreditCard
+
+Reservation "1" -- "0..1" Offer
+Customer "1" -- "0..*" Offer
+
+Customer "1" -- "0..1" Ticket
+Customer "1" -- "0..*" Ticket
+
+Show "1" -- "1" Display
+
+@enduml

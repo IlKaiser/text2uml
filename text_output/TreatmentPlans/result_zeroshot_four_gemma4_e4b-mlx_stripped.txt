@@ -1,0 +1,32 @@
+@startuml
+class Hospital{ String Name, String Location }
+class Doctor{ String Name, String Specialization }
+class Patient{ String Name, String DOB }
+class ExaminationType{ String TypeName }
+class Permission{ String DateGranted }
+class Examination{ String InstanceID, String Result }
+class TreatmentPlan{ String PlanID, String Description }
+class Diagnosis{ String Code, String Severity}
+class ActualTreatment{ String TreatmentLogID }
+class MedicalAction{ String ActionCode, String Details}
+
+Doctor "1" -- "0..*" Hospital : works in
+Hospital "0..*" -- "0..*" Permission : grants
+Permission "1" -- "1" ExaminationType : covers
+
+Patient "1" -- "0..*" Examination : undergoes
+Examination "1" -- "1" ExaminationType : is_of_type
+
+Doctor "1" -- "0..*" TreatmentPlan : defines
+TreatmentPlan "0..*" -- "0..*" ExaminationType : advises
+
+Doctor "1" -- "0..*" Diagnosis : poses
+Patient "1" -- "0..*" Diagnosis : has
+
+Diagnosis "1" -- "0..*" TreatmentPlan : relates_to
+
+Doctor "1" -- "0..*" ActualTreatment : defines
+ActualTreatment "0..*" -- "0..*" Examination : includes
+ActualTreatment "0..*" -- "0..*" MedicalAction : consists_of
+
+@enduml

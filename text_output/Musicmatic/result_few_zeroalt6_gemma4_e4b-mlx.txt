@@ -1,0 +1,40 @@
+@startuml
+class Musicmatic{}
+class Song{ title, year, length, genre }
+class Artist{ name, dateOfBirth, informationURL }
+class User{ ID, name, address }
+class RegularUser {
+}
+class BusinessUser { VAT number }
+class Single {
+}
+class Hit {
+}
+class Album{ trackNumber per Hit position }
+class Suggestion{}
+
+User <|-- RegularUser
+User <|-- BusinessUser
+Song <|-- Single
+Song <|-- Hit
+
+Musicmatic "1" -- "0..*" Song
+Musicmatic "1" -- "0..*" User
+
+Artist "1" -- "0..*" Song
+Song "1" -- "1" Artist
+
+BusinessUser "1" -- "0..*" Song
+
+RegularUser "0..*" -- "0..*" Single
+RegularUser "1" -- "0..*" Album
+Album "1" -- "1" RegularUser
+
+Album "1" -- "2..*" Hit
+Hit "1" -- "0..*" Album
+
+Album "1" -- "0..1" Suggestion
+Suggestion "1" -- "1..*" RegularUser
+RegularUser "1" -- "0..*" Suggestion
+
+@enduml

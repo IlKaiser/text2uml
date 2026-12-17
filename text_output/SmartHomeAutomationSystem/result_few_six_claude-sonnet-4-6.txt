@@ -1,0 +1,71 @@
+@startuml
+
+class SHAS {
+    Boolean Operational
+}
+class User {
+    String Name
+}
+class Owner {
+    String Name
+}
+class SmartHome {
+    String Address
+}
+class Room {
+    String Name
+}
+class SensorDevice {
+    String DeviceIdentifier
+    String Type
+    Boolean Active
+}
+class ActuatorDevice {
+    String DeviceIdentifier
+    String Type
+    Boolean Active
+}
+class SensorReading {
+    Double MeasuredValue
+    Date Timestamp
+}
+class ControlCommand {
+    String Name
+    Date Timestamp
+    String Status
+}
+class ActivityLog {}
+class AutomationRule {
+    Boolean Active
+    Date TriggeredTimestamp
+}
+class BooleanExpression {
+    String BooleanOperator
+}
+class RelationalTerm {
+    String Expression
+}
+
+SHAS "1" -- "0..*" User
+SHAS "1" -- "0..*" SmartHome
+SHAS "1" -- "0..*" ActivityLog
+SmartHome "1" -- "1" ActivityLog
+SmartHome "1" -- "0..*" Room
+SmartHome "1" -- "1" Owner
+Room "1" -- "0..*" SensorDevice
+Room "1" -- "0..*" ActuatorDevice
+SensorDevice "1" -- "0..*" SensorReading
+ActuatorDevice "1" -- "0..*" ControlCommand
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+Owner "1" -- "0..*" AutomationRule
+AutomationRule "1" -- "1" BooleanExpression
+AutomationRule "0..*" -- "0..*" AutomationRule
+BooleanExpression "1" -- "0..*" RelationalTerm
+RelationalTerm "0..*" -- "0..*" SensorDevice
+RelationalTerm "0..*" -- "0..*" ActuatorDevice
+RelationalTerm "0..*" -- "0..*" SensorReading
+RelationalTerm "0..*" -- "0..*" ControlCommand
+RelationalTerm "0..*" -- "0..*" Room
+
+@enduml

@@ -1,0 +1,36 @@
+## Classes
+- Tile-O: one game at a time; no pause/save; objective find hidden tile
+- Designer: defines game, board layout
+- Player: 2–4; takes turns; color; starting position; Player1 starts, then Player2, Player3, Player4
+- PlayingPiece: different color
+- Board
+- Tile: color white→black when visited; sides right/left/top/bottom, ≤1 tile per side
+- HiddenTile: landing wins/ends game
+- ActionTile: turns regular for number of turns (set by designer); unknown until landed
+- Die: rolled to move
+- ConnectionPiece
+- SpareConnectionPile: 32 spare pieces
+- Deck: 32 action cards
+- ActionCard: instructions; (i) roll die extra turn (ii) connect two adjacent tiles w/ connection piece from pile (iii) remove connection piece to spare pile (iv) move piece to arbitrary non-current tile (v) lose next turn
+
+## Relationships
+- Designer designs Tile-O game
+- Player plays Tile-O game
+- Designer places Tile on Board
+- Designer connects Tile with ConnectionPiece
+- Tile connected to Tile via ConnectionPiece (≤1/side)
+- Board has ConnectionPiece
+- Designer indicates HiddenTile on Board
+- Designer sets Player starting position
+- Designer places ActionTile on Board
+- Designer defines Deck of 32 ActionCard
+- game has Deck
+- game has Die
+- Player has PlayingPiece
+- PlayingPiece moves along connected Tile
+- Player rolls Die
+- ConnectionPiece from SpareConnectionPile
+- ConnectionPiece removed to SpareConnectionPile
+- Player lands HiddenTile → wins game
+- Player lands ActionTile → takes ActionCard from Deck
+- Deck contains ActionCard

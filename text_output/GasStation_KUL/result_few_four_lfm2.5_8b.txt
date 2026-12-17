@@ -1,0 +1,66 @@
+@startuml
+class Customer {
+    String Name;
+    String email
+}
+class InsurancePolicy {
+    String Type;
+    Double MonthlyPrice;
+    Double YearlyPrice
+}
+class Contract {
+    String Status;
+    String InvoiceFrequency
+}
+class Invoice {
+    Int Number;
+    Double Discount;
+    String status
+}
+class Broker {
+    String Name
+}
+class Claim {
+    Double CompensationTotal;
+    Double calculateCompensationSum()
+}
+class ClaimCase {
+    String Status;
+    String CompensationDecision
+}
+class Report {}
+class Estimator {
+    String AreaOfExpertise
+}
+class CompensationPayment {
+    Date PaymentDate
+}
+class GasStation {
+    String Name
+}
+class Pump {
+    String Type;
+    Boolean InUse;
+    Double RefillThreshold;
+    Boolean Blocked
+}
+class RefuelTurn {
+    Int RefuelTurnNumber
+}
+class CashTurn {}
+
+Customer "1" -- "0..*" CardHolder
+Customer "1" -- "0..*" Invoice
+InsurancePolicy "1" -- 0..* Contract
+Contract "1" -- 0..* ClaimCase
+Claim -- 0..* Customer
+Invoice "1" -- 0..* Claim
+ClaimLine "1" -- 0..* Pump
+Pump "1" -- 0..* GasStation
+GasStation "1" -- 0..* Pump
+RefuelTurn "1" -- 0..* InvoiceLine
+InvoiceLine "1" -- 0..* Pump
+ClaimCase "1" -- 0..* Report
+Estimator "0..*" ClaimCase
+CompensationPayment "0..*" Customer
+@enduml

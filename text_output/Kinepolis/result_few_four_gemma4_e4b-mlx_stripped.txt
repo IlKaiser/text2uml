@@ -1,0 +1,31 @@
+@startuml
+class Cinema{ String Town }
+class Theatre{ Int TotalSeats }
+class Movie{ String Title }
+class MovieCopy{ String CopyID }
+class Program{ Date StartDate }
+class Show{ DateTime StartingTime }
+class Customer{ String Name }
+class SeatReservation{ Double Price }
+class Payment{ Double Amount }
+class SeatOffer{ Date ExpiryDate }
+class Ticket{ String TicketNumber }
+
+Cinema "1" -- "0..*" Theatre
+Movie "1" -- "0..*" MovieCopy
+Cinema "1" -- "0..*" MovieCopy
+Theatre "1" -- "0..*" Show
+Program "1" -- "0..*" Show
+MovieCopy "1" -- "0..*" Show
+
+Customer "1" -- "0..*" SeatReservation
+Show "1" -- "0..*" SeatReservation
+SeatReservation "1" -- "1" Payment
+
+Show "1" -- "0..*" SeatOffer
+Customer "1" -- "0..*" SeatOffer
+
+Show "1" -- "0..*" Ticket
+Customer "0..*" -- "0..*" Ticket
+
+@enduml

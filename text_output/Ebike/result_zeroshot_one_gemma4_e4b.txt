@@ -1,0 +1,44 @@
+@startuml
+class EBike{
+}
+class Frame{
+    Material: Steel
+}
+class DriveSystem{
+}
+class Motor{
+}
+class Controller{
+    State: On, Off, Charging
+}
+class BasicController{
+}
+class AdvancedController{
+}
+class Battery{
+    EnergyUnit: Watt-hours (Wh)
+}
+class Wheel{
+}
+class Date{
+}
+
+' Inheritance
+Controller <|-- BasicController
+Controller <|-- AdvancedController
+
+' Relations
+EBike "1" -- "1" Frame
+EBike "1" -- "1" DriveSystem
+EBike "1" -- "1" Controller
+EBike "0..1" -- "0..1" Battery
+
+Frame "1" -- "2" Wheel
+
+DriveSystem "1" -- "1" Motor
+
+Controller "1" -- "0..1" Battery
+Controller "1" -- "1" DriveSystem
+
+AdvancedController "1" -- "1" Date
+@enduml

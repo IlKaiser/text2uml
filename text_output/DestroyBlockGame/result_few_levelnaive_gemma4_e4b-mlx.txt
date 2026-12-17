@@ -1,0 +1,39 @@
+@startuml
+abstract class User {
+    String username
+    String password
+}
+class Player {
+    Int currentLives
+    Double totalScore
+}
+class Admin {
+    // No unique attributes specified beyond role
+}
+
+User <|-- Player
+User <|-- Admin
+
+class Game {
+    String name
+    List<Block> hallOfFame
+    Double minimumSpeed
+    Double speedIncreaseFactor
+    Double maximumPaddleLength
+    Double minimumPaddleLength
+}
+class Level {
+    Int levelNumber
+    Boolean isRandom
+}
+class Block {
+    String color
+    Int pointValue
+}
+
+Game "1" -- "1..*" Level
+Admin "1" -- "0..*" Game
+Player "0..*" -- "0..*" Game
+Level "1" -- "0..*" Block
+
+@enduml

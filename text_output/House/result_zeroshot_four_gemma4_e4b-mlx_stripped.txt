@@ -1,0 +1,39 @@
+@startuml
+
+class House{ String Address }
+class Basement{ String Size, String Name }
+class EarthBasement{ Double HumidityLevel }
+class ConcreteBasement{}
+class SemiDetachedHouse{ Boolean HasGarden, Integer NumberOfWindows }
+class Carport{ Boolean IsDoubleCarport, Boolean HasFlatRoof }
+class Garage{ Boolean HasAutomaticDoor }
+class Company{ String Name, String Address }
+class Job{ Integer Hours, Double AgreedPrice }
+class JobLog{}
+
+' Inheritance
+Basement <|-- EarthBasement
+Basement <|-- ConcreteBasement
+House <|-- SemiDetachedHouse
+
+' Relationships (Associations)
+' House and Basement
+House "0..1" -- "1..1" Basement
+
+' Semi-detached house alternatives (Carport/Garage)
+SemiDetachedHouse "1..2" -- "1..*" Carport
+SemiDetachedHouse "0..1" -- "0..1" Garage
+
+' Company and House (Many-to-many)
+Company "1..*" -- "1..*" House
+
+' Job location (Job in a house)
+House "1" -- "0..*" Job
+
+' Company and Job (Many-to-many)
+Company "1..*" -- "1..*" Job
+
+' Job and Log
+Job "1..*" -- "1..*" JobLog
+
+@enduml

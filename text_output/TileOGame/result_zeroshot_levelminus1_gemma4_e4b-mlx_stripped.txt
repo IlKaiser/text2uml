@@ -1,0 +1,55 @@
+@startuml
+class TileO{
+}
+class Game{
+String mode
+}
+class Designer{
+}
+class Player{
+String currentPlayer, String wins, ActionCard currentcard
+}
+class PlayingPiece{
+String color
+}
+class Board{
+}
+class Tile{
+String color, Boolean hasBeenVisited, Integer sideRightMax1, Integer sideLeftMax1, Integer sideTopMax1, Integer sideBottomMax1
+}
+class ActionTile{
+String location, Integer turnsUntilActive
+}
+class HiddenTile{
+}
+class ConnectionPiece{
+List<PlayingPiece> currentConnections, Integer spareCount
+}
+class Die{
+}
+class Deck{
+Integer numberOfActionCards
+}
+class ActionCard{
+String type
+}
+
+Designer "1" -- "0..*" Game
+Designer "1" -- "0..*" Board
+Designer "0..*" -- "0..*" ConnectionPiece
+Designer "0..*" -- HiddenTile
+Designer "0..*" -- ActionTile
+
+Board "1" -- "1..*" Tile
+Tile "1..*" -- "0..*" ConnectionPiece
+
+Player "1" -- "1" PlayingPiece
+Player "0..*" -- "0..*" Tile
+Player "0..*" -- HiddenTile
+Player "0..*" -- ActionTile
+Player "0..*" -- Die
+
+ActionTile "1" -- "1" ActionCard
+Deck "1" -- "1..*" ActionCard
+
+@enduml

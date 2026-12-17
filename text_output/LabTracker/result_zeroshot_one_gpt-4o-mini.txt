@@ -1,0 +1,24 @@
+```
+@startuml
+
+class LabTracker{ }
+class Doctor{ String PractitionerNumber, String FullName, String Address, String PhoneNumber, Image DigitalSignature, Date ValidFrom }
+class Patient{ String HealthNumber, String FirstName, String LastName, Date DateOfBirth, String Address, String PhoneNumber }
+class Requisition{ String Details }
+class Test{ String Duration, Boolean RequiresAppointment }
+class Result{ String Outcome, Report TestReport }
+class Appointment{ String ConfirmationNumber, Date AppointmentDate, Time StartTime, Time EndTime }
+class Lab{ String Address, String BusinessHours, Float Fee, String RegistrationNumber }
+
+LabTracker "1..1" -- "0..*" Doctor
+LabTracker "1..1" -- "0..*" Patient
+Doctor "1..*" -- "0..*" Requisition
+Requisition "1..*" -- "0..*" Test
+Patient "1..*" -- "0..*" Appointment
+Requisition "1..1" -- "0..*" Patient
+Requisition "1..1" -- "0..*" Result
+Test "0..*" -- "0..*" Result
+Appointment "1..1" -- "1..1" Lab
+
+@enduml
+```

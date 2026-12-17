@@ -1,0 +1,26 @@
+```plantuml
+@startuml
+class Apartment{ String address }
+class Room{ String description }
+class Inhabitant{ String username, String password }
+
+class Sensor{ String vendorId, String description, String unit }
+class TemperatureSensor{ Float min, Float max }
+class PowerSensor{}
+
+class Measurement{ Date timestamp, Float value }
+class Threshold{ Float thresholdValue }
+
+' Inheritance
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+' Relations
+Apartment "1" -- "1..*" Room
+Room "1" -- "1..*" Sensor
+Sensor "1" -- "1..*" Measurement
+Inhabitant "0..*" -- "0..*" Threshold
+Sensor "1" -- "0..*" Threshold
+
+@enduml
+```

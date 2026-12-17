@@ -1,0 +1,39 @@
+```plantuml
+@startuml
+
+class Doctor{ String Name }
+class Patient{ String ID }
+class Examination{ String Description }
+class ExaminationType{ String TypeName }
+class Permission{ String AllowanceID }
+class Problem{ String ProblemCode }
+class TreatmentPlan{ String PlanID }
+class ActualTreatment{ String AT_ID }
+class MedicalAction{ String ActionDescription }
+class Hospital{ String HospitalID }
+
+' Relationships
+
+Hospital "1" -- "0..*" Patient : visits >
+Doctor "1" -- "0..*" Hospital : affiliated to >
+ExaminationType "1" -- "0..*" Examination : is of type >
+Hospital "1" -- "0..*" Permission : applies for >
+ExaminationType "1" -- "0..*" Permission : allows >
+
+TreatmentPlan "1" -- "1" Problem : defines >
+TreatmentPlan "1" -- "0..*" ExaminationType : lists advised >
+
+Doctor "1" -- "0..*" ActualTreatment : defines >
+ActualTreatment "0..*" -- "1" TreatmentPlan : based on >
+ActualTreatment "0..*" -- "1" Patient : deviates from >
+
+ActualTreatment "1" -- "0..*" Examination : consists of advised >
+ActualTreatment "1" -- "0..*" MedicalAction : plus freely chosen >
+
+' Specific interactions mentioned in the text
+Doctor "1" -- "0..*" Examination : prescribes for >
+Patient "1" -- "0..*" Examination : undergoes >
+Doctor "1" -- "0..*" Hospital : sends to (referral) >
+
+@enduml
+```

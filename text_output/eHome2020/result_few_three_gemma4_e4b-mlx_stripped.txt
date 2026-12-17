@@ -1,0 +1,40 @@
+@startuml
+class Apartment {
+    String Address
+}
+class Room {
+    String Description
+}
+class Sensor {
+    String VendorId
+    String Description
+    String Unit
+}
+class TemperatureSensor extends Sensor {
+    Double MinValue
+    Double MaxValue
+}
+class PowerSensor extends Sensor {}
+class Inhabitant {
+    String Username
+    String Password
+}
+class Value {
+    Date Timestamp
+    Double MeasuredValue
+}
+class SensorController {
+    // No specific attributes mentioned, but it is a key entity.
+}
+
+Apartment "1" -- "2..*" Room
+Room "1" -- "0..*" Sensor
+Sensor "1" -- "0..*" Value
+Inhabitant "0..*" -- "0..*" Sensor
+Apartment "1" -- "1..*" SensorController
+Inhabitant "0..*" -- "1..*" SensorController
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+@enduml

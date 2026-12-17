@@ -1,0 +1,30 @@
+@startuml
+class User{ String username, String password }
+class Player{ Int lives, Int totalscore }
+class Admin{}
+class Game{ String name, Double minimumspeed, Double speedIncreaseFactor, Double maximumlength, Double minimumlength }
+class HallOfFame{ Int highScoreEntry, Int totalscore }
+class Block{ String color, Int points }
+class Level{ Int levelnumber, Int maximumnumberoflevels, String startingArrangement, Boolean random, Int numberofblocks }
+class Grid{ String cell, String gridPosition }
+class Ball{ Double speed, String direction }
+class Paddle{ Double maximumlength, Double minimumlength }
+class PlayArea{}
+
+User <|-- Player
+User <|-- Admin
+
+Admin "1" -- "0..*" Game
+Game "1" -- "1" HallOfFame
+Player "0..*" -- "0..*" Game
+Admin "0..*" -- "0..*" Block
+Game "1" -- "1..*" Level
+Level "1" -- "1" Grid
+Level "0..*" -- "0..*" Block
+
+Game "1" -- "1" Ball
+Game "1" -- "1" Paddle
+Player "1" -- "1" Paddle
+Ball "1" -- "1" PlayArea
+Player "0..*" -- "0..*" Block
+@enduml

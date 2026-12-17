@@ -1,0 +1,40 @@
+## Classes
+- Kinepolis
+- Cinema
+- Town
+- Theatre
+- Seat: seat number
+- Show: day, starting time, publication date(Sun, next week Wed–Tue)
+- Movie
+- Copy: location
+- Reservation: ≤1h before start, paid credit card, cancellable by customer ≤24h before start, debited after cancellation period
+- Ticket: anonymous, bought at entrance, non-cancellable, non-refundable
+- Offer: expires 24h before start, accept/decline
+- FreeTicket: sent home
+- Customer
+- CreditCard
+- TicketingDesk
+- Display: seats available
+
+## Relationships
+- Kinepolis owns Cinema: 1 — several
+- Cinema in Town: several — different
+- Cinema has Theatre: 1 — several
+- Theatre has Seat: 1 — many
+- Theatre programs Show: 1 — several/day
+- Cinema needs Copy of Movie: each — one or more
+- Movie has Copy: 1 — many
+- Copy shown in Theatre same premise, movable to Cinema: 1 — several
+- Show published enables Reservation: 1 — 0..*
+- Reservation by Customer: 0..* — 1
+- Reservation for Seat: 0..* — 1
+- Reservation paid CreditCard: 1 — 1
+- Kinepolis cancels Show if no Reservation: 1 — 0..*
+- Cancelled Show gives Offer(new seat, same Movie, another Theatre) to Customer: 1 — 1
+- Offer declined/expired/none → Customer receives FreeTicket: 1 — 1
+- Customer buys Ticket: 1 — 0..*
+- Ticket for Seat: 0..* — 1
+- Ticket for Show: 0..* — 1
+- TicketingDesk has Display: 1 — 1
+- Display shows Show seats available: 1 — 1
+- TicketingDesk issues Ticket for Show: 1 — many

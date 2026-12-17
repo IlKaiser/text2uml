@@ -1,0 +1,66 @@
+```plantuml
+@startuml
+
+class Person{
+  String personID
+  String phoneNumber
+}
+
+class Institution{
+  String institutionCode
+}
+
+class Article{
+  String DOI
+  String title
+}
+
+class PeerReviewedPaper{
+  Integer citationCount
+}
+
+class TechnicalReport
+
+class Publisher{
+  String name
+}
+
+class Journal{
+  String name
+  Float impactFactor
+}
+
+class Authorship{
+  Integer authorPosition
+}
+
+' --- Relations ---
+
+' Person works at Institution (1:1 mandatory)
+Person "1" -- "1" Institution : works at
+
+' Article Hierarchy
+Article <|-- PeerReviewedPaper
+Article <|-- TechnicalReport
+
+' Institution publishes Technical Reports (1..* to 0..*)
+Institution "1..*" -- "0..*" TechnicalReport : publishes
+
+' Publisher publishes Journals (1 to 0..*)
+Publisher "1" -- "0..*" Journal : publishes
+
+' Institution subscribes to Journals (Many-to-Many)
+Institution "0..*" -- "0..*" Journal : subscribes to
+
+' Authorship links Person and Article (Author role, position)
+Person "1" -- "0..*" Authorship
+Article "1" -- "1..*" Authorship : has author
+
+' Reviewer relationship (PeerReviewedPaper reviewed by Person)
+PeerReviewedPaper "1" -- "0..*" Person : reviewed by
+
+' Article published in Journal (Only PeerReviewedPapers can be published in journals)
+PeerReviewedPaper "0..1" -- "0..*" Journal : published in
+
+@enduml
+```

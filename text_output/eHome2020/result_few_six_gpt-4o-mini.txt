@@ -1,0 +1,50 @@
+```plantuml
+@startuml
+
+class Sensor {
+    String VendorId
+    String Description
+    String Unit
+}
+class TemperatureSensor {
+    Double MinRange
+    Double MaxRange
+}
+class PowerSensor {
+    Double TotalPowerConsumption
+}
+class SensorController {
+    String ApartmentInfo
+}
+class Apartment {
+    String Address
+}
+class Room {
+    String Description
+}
+class Inhabitant {
+    String Username
+    String Password
+    Boolean AdminRights
+}
+class EMonitor {
+    String AlertEmail
+}
+class MeasuredValue {
+    Date Timestamp
+    Double Value
+}
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+
+Apartment "1" -- "2..*" Room
+Apartment "1" -- "0..1" EMonitor
+SensorController "1" -- "0..*" Sensor
+Sensor "1" -- "0..1" Room
+SensorController "1" -- "0..*" Inhabitant
+Inhabitant "0..*" -- "0..*" MeasuredValue
+Sensor "0..*" -- "0..*" MeasuredValue
+
+@enduml
+```

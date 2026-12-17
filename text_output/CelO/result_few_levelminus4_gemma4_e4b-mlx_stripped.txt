@@ -1,0 +1,58 @@
+@startuml
+class Person {
+    String firstName
+    String lastName
+}
+class Organizer {
+    String email
+    String postalAddress
+    String phonenumber
+    String password
+}
+class Attendee {
+    String email
+    String password
+    String attendancestatus
+}
+class Event {
+    Date startDateTime
+    Date endDateTime
+    String occasion
+    String invitationStatus
+}
+class EventType {
+    String name
+    String description
+}
+class Invitation {
+    String firstName
+    String lastName
+    String email
+}
+class Location {
+    String name
+    String address
+}
+class Checklist {}
+class Task {
+    String taskstatus
+    String forAttendee
+}
+
+Person <|-- Organizer
+Person <|-- Attendee
+
+Organizer "1" -- "0..*" Event
+Event "1" -- "1" EventType
+Event "1" -- "1" Location
+Organizer "0..*" -- "0..*" Invitation
+Attendee "1" -- "0..*" Invitation
+
+Event "1" -- "1..*" Checklist
+EventType "1" -- "1..*" Checklist
+Checklist "1" -- "0..*" Task
+
+Organizer "0..*" -- "0..*" Task
+Attendee "0..*" -- "0..*" Task
+
+@enduml

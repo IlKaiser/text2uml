@@ -1,0 +1,43 @@
+@startuml
+abstract class Type_of_Stay{ String TypeName }
+class RestHome extends Type_of_Stay
+class RestAndNursingHome extends Type_of_Stay
+class ServiceFlat extends Type_of_Stay
+
+class Home{ String Name }
+class Department{ String DepartmentName }
+class Room{ String RoomNumber }
+class Bed{ String BedID, Date AvailabilityDate }
+class Inhabitant{ String ID, String Name, Date RegistrationDate }
+class Category{ String CategoryName, Currency Price }
+class Stay{ Date StartDate, Date EndDate }
+class WaitingList{ Integer Position }
+class Proposal{ String ProposalID }
+class Ability{ String AbilityName }
+class NeedsForHelp{ String NeedDescription }
+class Invoice{ String InvoiceID, Currency OutstandingAmount, Currency PaidAmount }
+class Payment{ String PaymentID, Date PaymentDate, Currency AmountPaid }
+class CreditNote{ String CreditNoteID, Currency AmountCredited }
+class Complaint{ String ComplaintID }
+class Staff{ String StaffID }
+
+Home "1" -- "1..*" Department
+Department "1" -- "1..*" Room
+Room "1" -- "1..*" Bed
+Bed "1" -- "1" Category
+Inhabitant "0..*" -- "0..*" Stay
+Stay "1" -- "1..*" Bed
+Type_of_Stay "1" -- "0..*" Stay
+Inhabitant "1" -- "0..*" Ability
+Inhabitant "1" -- "0..*" NeedsForHelp
+Ability "1..*" -- "1" Type_of_Stay
+Inhabitant "1" -- "0..*" WaitingList
+Type_of_Stay "1" -- "0..*" WaitingList
+Inhabitant "0..*" -- "0..*" Proposal
+Bed "0..*" -- "0..*" Proposal
+Invoice "1" -- "0..*" Payment
+Invoice "1" -- "0..*" CreditNote
+Inhabitant "1..*" -- "0..*" Complaint
+Staff "1..*" -- "0..*" Invoice
+
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+class Customer{ String Address, String VATNumber, String HeadOfficeAddress }
+class Product{ String ProductID, String Name, Integer CurrentStock }
+class Order{ String OrderID, Date PaymentTime, Date ShippingTime, String DeliveryAddress, String Status }
+class Invoice{ String InvoiceID, Date IssueDate, Currency AmountDue, Boolean IsPaid }
+class OrderLine{ String LineID, Integer QuantityOrdered, Integer ShippedQuantity, String ShipmentStatus }
+class Delivery{ String DeliveryID, Enum DeliveryStatus}
+
+Customer "1" -- "0..*" Order : places >
+Order "1" -- "1..*" OrderLine : contains >
+Product "1" -- "0..*" OrderLine : for >
+Order "1" -- "0..*" Invoice : generates >
+Order "1" -- "0..*" Delivery : results in >
+
+@enduml

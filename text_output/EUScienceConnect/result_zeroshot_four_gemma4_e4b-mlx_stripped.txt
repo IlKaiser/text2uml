@@ -1,0 +1,41 @@
+@startuml
+' Classes Definition
+class Person{ String personID, String phoneNumber }
+class Institution{ String institutionCode }
+class Topic{}
+class Keyword{}
+class ScientificArticle{ String DOI, String title }
+class PeerReviewedPaper { String citationCount }
+class TechnicalReport{}
+class Journal{ String journalName, Float impactFactor }
+class Publisher{ String name }
+
+' Inheritance (Generalization)
+Person <|-- Researcher
+
+ScientificArticle <|-- PeerReviewedPaper
+ScientificArticle <|-- TechnicalReport
+
+' Relations and Cardinality
+' R1: Person works for Institution
+Person "1" -- "1" Institution
+
+' R2: Article has Authors (Many-to-Many between ScientificArticle and Person)
+ScientificArticle "0..*" -- "0..*" Person
+
+' R3: Topics belong to Person
+Topic "0..*" -- "0..*" Person
+
+' R4: Technical Report is published by Institution (1:1 mandatory)
+Institution "1" -- "1" TechnicalReport
+
+' R5: Journal publishes PeerReviewedPaper (1:Many, Paper belongs to one Journal)
+Journal "1" -- "0..*" PeerReviewedPaper
+
+' R6: Publisher has Journals (1:Many, Journal belongs to one Publisher)
+Publisher "1" -- "0..*" Journal
+
+' R7: Institution subscribes to Journal (Many-to-Many)
+Institution "0..*" -- "0..*" Journal
+
+@enduml

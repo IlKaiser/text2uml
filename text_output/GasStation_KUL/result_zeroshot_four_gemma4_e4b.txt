@@ -1,0 +1,77 @@
+```plantuml
+@startuml
+
+class Customer{
+    String CustomerID
+    String Name
+}
+
+class FuelCard{
+    String CardNumber
+    String Status
+}
+
+class RefuelTurn{
+    Integer TurnID
+    Date TurnDate
+    Float Amount
+}
+
+class Payment{
+    String PaymentID
+    String Method
+}
+
+class Invoice{
+    String InvoiceID
+    Date BillingMonth
+    Float TotalAmount
+    Float DiscountApplied
+}
+
+class Month{
+    Integer Year
+    Integer MonthNumber
+}
+
+class GasStation{
+    String StationID
+    String Location
+}
+
+class Pump{
+    String PumpID
+    String Status
+}
+
+class Reservoir{
+    Float Capacity
+    Float CurrentLevel
+    Float ReorderLevel
+}
+
+class GasolineType{
+    String TypeName
+    String Description
+}
+
+class StorageTank{
+    Float CriticalLevel
+    Float CurrentLevel
+}
+
+' Relations
+Customer "1" -- "1" FuelCard
+Customer "1" -- "0..*" Invoice
+RefuelTurn "0..*" -- "1" Customer
+Invoice "0..*" -- "1" Month
+RefuelTurn "0..*" -- "1" Invoice
+Payment "0..*" -- "1" RefuelTurn
+
+GasStation "1" -- "1..*" Pump
+Pump "1" -- "1" Reservoir
+Pump "0..*" -- "1" GasolineType
+GasStation "1" -- "1" StorageTank
+
+@enduml
+```

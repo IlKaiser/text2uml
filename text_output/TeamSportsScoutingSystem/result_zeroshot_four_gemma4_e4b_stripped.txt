@@ -1,0 +1,98 @@
+@startuml
+abstract class Employee{
+}
+
+class HeadCoach{
+}
+class Director{
+}
+class Scout{
+}
+class HeadScout{
+}
+
+class Player{
+    String Name
+    String ID
+}
+
+class Position{
+    String Type (e.g., GK, LB)
+}
+
+class Attribute{
+    String name
+    String value
+}
+
+class PlayerProfile{
+    // Attributes defining the profile itself
+}
+
+class LongList{
+    Date DateCreated
+}
+
+class ScoutingAssignment{
+    Date AssignmentDate
+}
+
+class ShortList{
+    Date DateCompiled
+}
+
+class ScoutingReport{
+    Date ReportDate
+}
+
+class Pro{
+    String detail
+}
+
+class Con{
+    String detail
+}
+
+class Recommendation{
+    // Types: Key Player, First Team Player, etc.
+}
+
+class Offer{
+    String Details
+}
+
+' Inheritance
+Employee <|-- HeadCoach
+Employee <|-- Director
+Employee <|-- Scout
+HeadScout --|> Scout : (Specialization)
+
+' Attributes and Relationships
+PlayerProfile "1" -- "*" Position : applies to
+PlayerProfile "1" -- "*" Attribute : includes
+
+LongList "1" o-- "0..*" Player : contains
+
+HeadCoach "1" --> "0..*" PlayerProfile : identifies
+
+Scout "1" -- "0..*" LongList : notes players on
+
+HeadScout "1" -- "0..*" ScoutingAssignment : sets up
+
+Player "1" -- "1" ScoutingAssignment : investigated by
+Player "1" -- "0..*" ShortList : included in
+
+ScoutingReport "1" -- "1" Player : concerns
+ScoutingAssignment "1" -- "1" ScoutingReport : results from
+
+Pro "0..*" -- "1" ScoutingReport : includes
+Con "0..*" -- "1" ScoutingReport : includes
+
+PlayerProfile "1" -- "0..*" ScoutingReport : compared against
+
+Recommendation "0..*" -- "1" Player : for signing
+
+Director "1" --> "0..*" Offer : makes official offer for
+
+' Note: The relationship between HeadScout and scouting rounds/assignments is covered by the above links.
+@enduml

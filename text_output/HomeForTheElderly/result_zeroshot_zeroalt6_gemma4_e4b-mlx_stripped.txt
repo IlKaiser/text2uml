@@ -1,0 +1,54 @@
+@startuml
+class Home{ String contact }
+class Department{ }
+class Room{ }
+class Bed{ String state}
+class Category{ String price}
+class Person{ String registrationDate, String abilities, String requestedStayType, String waitingListStatus}
+class Inhabitant{ }
+class Stay{ String status, String endReasons}
+class RegistrationProcess{ }
+class Question{ String scope}
+class AbilityAssessment{ String resultType}
+class WaitingList{ }
+class Proposal{ String status}
+class Invoice{ }
+class PaymentEvent{ }
+class CreditNote{ }
+class Representative{ }
+class ComplaintEvent{ }
+
+Home "1" -- "1..*" Department
+Department "1" -- "1..*" Room
+Room "1" -- "1..*" Bed
+Home "1" -- "3" Category
+Bed "0..*" -- "1" Category
+Category "1" -- "1" WaitingList
+
+Person "1" -- "1" RegistrationProcess
+RegistrationProcess "1" -- "1..*" Question
+RegistrationProcess "1" -- "1" AbilityAssessment
+AbilityAssessment "1" -- "1..*" Question
+Person "1" -- "0..*" AbilityAssessment
+AbilityAssessment "1" -- "1" Category
+
+WaitingList "1" -- "0..*" Person
+WaitingList "1" -- "0..*" Proposal
+Proposal "0..*" -- "1" Person
+Proposal "0..*" -- "1" Bed
+Proposal "1" -- "0..1" AbilityAssessment
+Proposal "1" -- "0..1" Stay
+
+Person "1" -- "0..1" Inhabitant
+Inhabitant "1" -- "0..*" Stay
+Stay "1" -- "1" Bed
+Stay "0..*" -- "1" Category
+Stay "1" -- "0..*" Invoice
+
+Invoice "1" -- "0..*" PaymentEvent
+Invoice "1" -- "0..1" CreditNote
+Invoice "1" -- "0..*" ComplaintEvent
+
+Inhabitant "1" -- "0..1" Representative
+
+@enduml

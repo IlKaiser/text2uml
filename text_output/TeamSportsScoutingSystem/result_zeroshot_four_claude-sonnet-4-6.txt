@@ -1,0 +1,53 @@
+@startuml
+
+class ClubEmployee { String Name }
+class HeadCoach { }
+class Director { }
+class Scout { }
+class HeadScout { }
+class PlayerProfile { }
+class Position { String Code, String Description }
+class Attribute { String Name, String Value }
+class Player { String Name }
+class LongList { Date CreationDate }
+class ScoutingAssignment { Date AssignedDate }
+class ScoutingReport { String Pros, String Cons, String Recommendation }
+class ShortList { Date CreationDate }
+class ScoutingRound { Date RoundDate }
+class Offer { Date OfferDate }
+
+ClubEmployee <|-- HeadCoach
+ClubEmployee <|-- Director
+ClubEmployee <|-- Scout
+Scout <|-- HeadScout
+
+HeadCoach "1..1" -- "0..*" PlayerProfile
+PlayerProfile "0..*" -- "1..*" Position
+Position "0..*" -- "0..*" Player
+PlayerProfile "1..1" -- "0..*" Attribute
+
+Scout "0..*" -- "0..*" Player
+Player "0..*" -- "1..1" LongList
+
+HeadScout "1..1" -- "0..*" ScoutingAssignment
+ScoutingAssignment "1..1" -- "1..1" Player
+
+Scout "0..*" -- "0..*" ScoutingAssignment
+ScoutingAssignment "1..1" -- "1..1" ScoutingReport
+ScoutingReport "1..1" -- "1..1" Player
+
+HeadCoach "0..*" -- "0..*" ShortList
+HeadScout "0..*" -- "0..*" ShortList
+ShortList "0..*" -- "0..*" Player
+PlayerProfile "1..1" -- "0..*" ShortList
+
+ScoutingAssignment "1..1" -- "1..*" ScoutingRound
+HeadScout "1..1" -- "0..*" ScoutingRound
+Scout "0..*" -- "0..*" ScoutingRound
+ShortList "0..*" -- "0..*" ScoutingRound
+
+HeadScout "1..1" -- "0..*" Offer
+Director "1..1" -- "0..*" Offer
+Offer "1..1" -- "1..1" Player
+
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+class Employee { name, social security number }
+class FilmSet { location }
+class Film { title, year of release }
+class Genre {}
+class Screenwriter { name, most successful film }
+class Screenplay { title, version, date, number of scenes, plot }
+class Novel { title, author }
+class Concept {}
+
+' Specialized Classes (Inheritance)
+Employee <|-- CreativeEmployee
+CreativeEmployee <|-- Director
+CreativeEmployee <|-- Actor
+Employee <|-- Technician
+
+' OscarWinner is a base class/trait for specialization
+OscarWinner { has oscar }
+Director <|-- OscarWinner
+Actor <|-- OscarWinner
+
+class CreativeEmployee {}
+class OscarWinner {}
+class Director { assistant name }
+class Actor { education }
+class Technician { field of activity }
+
+
+' Relations (Association)
+Employee "0..*" -- "0..*" FilmSet
+Film "0..*" -- "0..*" FilmSet
+Film "0..*" -- "0..*" Genre
+
+Screenwriter "1" -- "0..*" Screenplay
+Screenplay "0..1" -- "0..1" Novel
+Screenplay "0..1" -- "0..1" Concept
+Screenplay "0..*" -- "1" Film
+
+Actor "0..*" -- "0..*" Screenplay
+Director "0..*" -- "0..*" Screenplay
+
+@enduml

@@ -1,0 +1,45 @@
+## Classes
+- Traveller: name, travel preferences (breakfast included, free wifi, 24/7 front desk), reliabilityrating
+- BillingInformation: company name
+- Address
+- CreditCardInformation
+- HBMS
+- Search: city, date of arrival, date of departure, number of rooms, room type, minimum hotel rating (stars), budget (max cost per night), travel preferences
+- Offer
+- SpecialOffer: 24h deadline, 5 best
+- Booking: unique booking identifier, price, city area, hotel rating, key preferences, cancellation deadline; confirmed(24h); 1-night charge if cancelled after deadline
+- PreliminaryBooking
+- FinalizedBooking: pre-paid | paid at hotel
+- Hotel: rating(stars)
+- City
+- HotelChain
+- RoomType: single, double, twin; available period; fully booked flag
+- Confirmation
+- FinancialCompensation
+
+## Relationships
+- Traveller 1..* — registers/uses — HBMS 1
+- Traveller 1 — has — BillingInformation 1
+- BillingInformation 1 — has — Address 1
+- Traveller 1 — provides — CreditCardInformation 1
+- Booking 1 — finalized with — CreditCardInformation 1
+- Traveller 1 — performs — Search 0..*
+- HBMS 1 — lists — Offer 0..*
+- Offer 0..* — from — Hotel 1..*
+- Traveller 1 — creates — Booking 0..*
+- Booking 1 — is a — PreliminaryBooking 0..1
+- Booking 1 — is a — FinalizedBooking 0..1
+- Booking 0..* — for — Hotel 1
+- HBMS 1 — forwards — PreliminaryBooking 0..* — to competitor Hotel 0..* (with preferences, reliabilityrating)
+- PreliminaryBooking 1 — triggers — SpecialOffer 0..* from competitor Hotel 0..*
+- HBMS 1 — sends 5 best — SpecialOffer 5 — to Traveller 1
+- Hotel 1 — confirms within 24h via Confirmation 1 — Booking 0..*
+- Hotel 1 — sends — Confirmation 1 — to Traveller 1
+- HBMS 1 — cancels+reimburses (pre-paid) unconfirmed — FinalizedBooking 0..*
+- Hotel 1 — cancels confirmed — Booking 0..*
+- Hotel 1 — offers — FinancialCompensation 1 — to Traveller 1
+- Hotel 1..* — located in — City 1
+- Hotel 1..* — located at — Address 1
+- Hotel 0..* — run by — HotelChain 0..1
+- Hotel 1 — announces/updates fully-booked — RoomType 1..* — to HBMS 1
+- HBMS 1 — stores past — Booking 0..* — per Traveller 1

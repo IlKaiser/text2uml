@@ -1,0 +1,31 @@
+@startuml
+class House{ String address, String buildingmaterial }
+class Basement{ String size, String name, String quality }
+class EarthBasement{ String humidity}
+class ConcreteBasement{}
+class SemiDetachedHouse{ String garden, String windows}
+class SemiDetachedWithCarport{}
+class SemiDetachedWithGarage{}
+class Carport{ String doubleport, String flatroof}
+class Garage{ String automatic garage door}
+class Company{ String name, String address}
+class JobLog{ Integer hours, Float agreed price}
+
+House "0..1" -- "0..1" Basement
+Basement <|-- EarthBasement
+Basement <|-- ConcreteBasement
+SemiDetachedHouse <|-- SemiDetachedWithCarport
+SemiDetachedHouse <|-- SemiDetachedWithGarage
+
+' Modeling the XOR constraint (SDH is associated with either Carport or Garage)
+SemiDetachedHouse "1..*" -- "0..1" Carport
+SemiDetachedHouse "1..*" -- "0..1" Garage
+
+' House serviced by several Companies (Many-to-Many)
+House "0..*" -- "0..*" Company
+
+' JobLog: Company carries out job in House (Ternary relationship modeled as two binary links)
+JobLog "0..*" -- "1..1" Company
+JobLog "0..*" -- "1..1" House
+
+@enduml

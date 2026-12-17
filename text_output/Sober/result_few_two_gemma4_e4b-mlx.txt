@@ -1,0 +1,33 @@
+@startuml
+abstract class Ride {
+    DateTime PickUpTime
+    DateTime DropOffTime
+    Location PickupLocation
+    Location DropOffLocation
+    Double Duration
+    Double Distance
+    Double Fee
+}
+class Customer{
+    String Name
+}
+class CarOwner{
+    String Name
+}
+class Accident{
+    Date AccidentDate
+    Location Location
+    Double DamageAmount
+}
+class RideHailing extends Ride {
+    String RequestType
+    Customer LeadCustomerName
+}
+class RideSharing extends Ride {}
+
+CarOwner "1" -- "0..*" RideSharing
+Customer "1" -- "0..1" RideHailing
+Customer "1..*" -- "1..*" RideSharing
+Ride "1" -- "0..*" Accident
+
+@enduml

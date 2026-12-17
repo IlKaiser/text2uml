@@ -1,0 +1,23 @@
+@startuml
+abstract class Person{ String firstName, String lastName }
+class Student{ String firstName, String lastName }
+class Teacher{ String firstName, String lastName, String email }
+class School{ String name }
+abstract class Room{ String name }
+class Classroom{ String name, double capacity }
+class OtherRoom{ String name, double size }
+class ClassGroup{ String name }
+
+Student --|> Person
+Teacher --|> Person
+Classroom --|> Room
+OtherRoom --|> Room
+
+Student "1..1" -- "0..*" School
+Teacher "0..*" -- "0..3" School
+School "1..1" -- "0..1" Teacher
+School "1..*" -- "0..*" Room
+ClassGroup "1..1" -- "10..31" Student
+ClassGroup "1..1" -- "1..1" Classroom
+
+@enduml
